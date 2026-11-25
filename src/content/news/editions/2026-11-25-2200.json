@@ -1,0 +1,255 @@
+{
+  "schema_version": "aoi.news.edition.v1",
+  "edition_id": "2026-11-25-2200",
+  "edition_date": "2026-11-25",
+  "publication_status": "review-only",
+  "title": "検証用 AOIFUTURE News: FSA Context ストリーム骨格",
+  "dek": "本番公開を意図しない。8本のFSA軸Contextとwatch Signalの参照クロージャ検証用。",
+  "edition_note": "各軸は編集方針ページを根拠にストリーム枠だけを立ち上げ、外部ニュースの捏造はしない。",
+  "generated_at": "2026-11-25T22:00:00+09:00",
+  "published_at": "2026-11-25T22:00:00+09:00",
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-11-25T22:00:00+09:00",
+  "topics": [
+    {
+      "id": "research",
+      "label_en": "Research",
+      "label_ja": "研究",
+      "description": "FSA軸の更新追跡。"
+    }
+  ],
+  "items": [
+    {
+      "id": "sig-fsa-bootstrap-ai-math-proof-verification",
+      "role": "watch",
+      "language": "ja",
+      "title": "AI Math Proof Verification — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「AI Math Proof Verification」（id 3）を /news/context/ai-math-proof-verification/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-ai-math-proof-verification"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-physical-layer-security-genai-covert",
+      "role": "watch",
+      "language": "ja",
+      "title": "Physical Layer Security & GenAI Covert — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「Physical Layer Security & GenAI Covert」（id 4）を /news/context/physical-layer-security-genai-covert/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-physical-layer-security-genai-covert"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-ai-agent-economy-trust-tradeoff",
+      "role": "watch",
+      "language": "ja",
+      "title": "AI Agent Economy Trust Tradeoff — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「AI Agent Economy Trust Tradeoff」（id 5）を /news/context/ai-agent-economy-trust-tradeoff/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-ai-agent-economy-trust-tradeoff"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-llm-eval-contamination",
+      "role": "watch",
+      "language": "ja",
+      "title": "LLM Eval Contamination — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「LLM Eval Contamination」（id 6）を /news/context/llm-eval-contamination/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-llm-eval-contamination"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-llm-domain-eval-robustness",
+      "role": "watch",
+      "language": "ja",
+      "title": "LLM Domain Eval Robustness — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「LLM Domain Eval Robustness」（id 7）を /news/context/llm-domain-eval-robustness/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-llm-domain-eval-robustness"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-genai-provenance-audit",
+      "role": "watch",
+      "language": "ja",
+      "title": "GenAI Provenance Audit — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「GenAI Provenance Audit」（id 8）を /news/context/genai-provenance-audit/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-genai-provenance-audit"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-llm-structural-limits-eval-validity",
+      "role": "watch",
+      "language": "ja",
+      "title": "LLM Structural Limits & Eval Validity — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「LLM Structural Limits & Eval Validity」（id 9）を /news/context/llm-structural-limits-eval-validity/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-llm-structural-limits-eval-validity"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    },
+    {
+      "id": "sig-fsa-bootstrap-multimodal-domain-ai-trends",
+      "role": "watch",
+      "language": "ja",
+      "title": "Multimodal Domain AI Trends — Contextストリーム起動",
+      "source_title": "AOIFUTURE News Editorial policy",
+      "source_url": "https://aoifuture.com/news/editorial-policy/",
+      "source_domain": "aoifuture.com",
+      "source_kind": "official",
+      "source_fact": "AOIFUTURE Newsは、FSA研究軸「Multimodal Domain AI Trends」（id 10）を /news/context/multimodal-domain-ai-trends/ で継続追跡する。初期状態はレビュー専用。",
+      "published_at": "2026-11-25T22:00:00+09:00",
+      "observed_at": "2026-11-25T22:00:00+09:00",
+      "selection_reason": "FSA公開軸のContext参照クロージャを検証するためのbootstrap watch。",
+      "aoi_note": "deltaは新着があるときだけ提案し、無新着は沈黙する。",
+      "caveat": "一次ソースは編集方針の固定記述。外部記事の事実は含まない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [
+        "ctx-multimodal-domain-ai-trends"
+      ],
+      "topics": [
+        "research"
+      ],
+      "verification": {
+        "status": "verified",
+        "checked_at": "2026-11-25T22:00:00+09:00"
+      }
+    }
+  ]
+}

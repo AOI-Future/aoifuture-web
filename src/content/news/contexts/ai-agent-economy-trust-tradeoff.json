@@ -1,0 +1,27 @@
+{
+  "schema_version": "aoi.news.context.v1",
+  "id": "ctx-ai-agent-economy-trust-tradeoff",
+  "slug": "ai-agent-economy-trust-tradeoff",
+  "publication_status": "review-only",
+  "title": "AI Agent Economy Trust Tradeoff",
+  "current_view": "FSA研究軸 #5 を /news/context/ai-agent-economy-trust-tradeoff/ で追跡する方針を固定した。",
+  "updated_at": "2026-11-25T22:00:00+09:00",
+  "operator_context": {
+    "evidence": "編集方針に沿い、一次ソースのdeltaのみをこの軸へ紐付ける。",
+    "unresolved": "初版はストリーム骨格のみ。実ニュース由来のdeltaは未投入。"
+  },
+  "supporting_signal_ids": [
+    "sig-fsa-bootstrap-ai-agent-economy-trust-tradeoff"
+  ],
+  "revisions": [
+    {
+      "id": "rev-ai-agent-economy-trust-tradeoff-001",
+      "changed_at": "2026-11-25T22:00:00+09:00",
+      "change_reason": "FSA公開軸に対応するContextストリームの初期骨格を置いた（review-only）。",
+      "resulting_view": "FSA研究軸 #5 を /news/context/ai-agent-economy-trust-tradeoff/ で追跡する方針を固定した。",
+      "evidence_signal_ids": [
+        "sig-fsa-bootstrap-ai-agent-economy-trust-tradeoff"
+      ]
+    }
+  ]
+}
