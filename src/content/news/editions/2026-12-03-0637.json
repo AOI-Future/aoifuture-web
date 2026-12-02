@@ -1,0 +1,289 @@
+{
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-03T06:37:00+09:00",
+  "dek": "音声AIの進化、継続して動くエージェント、攻撃の実像から、開発・政策・創作の一次情報を読み解く。",
+  "edition_date": "2026-12-03",
+  "edition_id": "2026-12-03-0637",
+  "edition_note": "2026年11月30日〜12月2日に公表された一次情報を直接確認した。各社の性能主張は独立検証していない。12月1日と11月30日の項目は公開日を明示し、公開・配信の判断は別の担当に委ねる。",
+  "generated_at": "2026-12-03T06:37:00+09:00",
+  "items": [
+    {
+      "aoi_note": "音声AIを対話だけでなく通訳・映像理解・アクセシビリティに組み込む選択肢が広がる。",
+      "caveat": "速度・精度はGoogleの発表に基づく。製品別に提供時期と機能が異なる。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "gemini-4-live-translate",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:05+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "lead",
+      "selection_reason": "音声AIを対話だけでなく通訳・映像理解・アクセシビリティに組み込む選択肢が広がる。",
+      "source_domain": "blog.google",
+      "source_fact": "GoogleはGemini 4 LiveとGemini 4 Live Translateを発表。音声応答の初動を従来比3倍以上高速化したとし、翻訳は70以上の言語、開発者向けには2000以上のプリセット音声を提供する。",
+      "source_kind": "release",
+      "source_title": "Google、音声対話と同時通訳を刷新　Gemini 4 Liveを発表",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "title": "Google、音声対話と同時通訳を刷新　Gemini 4 Liveを発表",
+      "topics": [
+        "models",
+        "creative-ai"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:05+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "一回きりの回答から継続タスクに移ると、接続権限と重要操作の承認設計が一層重要になる。",
+      "caveat": "購入・外部サービス連携はプランや地域で条件が異なり、機能例のすべてが即時利用可能とは限らない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "openai-dots-more-people",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:05+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "major",
+      "selection_reason": "一回きりの回答から継続タスクに移ると、接続権限と重要操作の承認設計が一層重要になる。",
+      "source_domain": "openai.com",
+      "source_fact": "OpenAIは継続的な仕事を担うdotsをChatGPT Plusの世界向けに広げ、Pro・Business各プランやEnterpriseにも提供すると発表した。外部アプリとの連携や購入時のユーザー承認などを説明している。",
+      "source_kind": "release",
+      "source_title": "OpenAI、継続して動く「dots」をChatGPT Plusへ拡大",
+      "source_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "title": "OpenAI、継続して動く「dots」をChatGPT Plusへ拡大",
+      "topics": [
+        "agents",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:05+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "攻撃の速さを把握するとともに、観測した操作とAIの寄与についての推定を分けて読む必要がある。",
+      "caveat": "調査対象の事案に基づく観測であり、全ての侵入やAIの全面的自律性を示すものではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "microsoft-cyberstrike-isp-investigation",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:06+09:00",
+      "published_at": "2026-12-01T00:00:00Z",
+      "role": "major",
+      "selection_reason": "攻撃の速さを把握するとともに、観測した操作とAIの寄与についての推定を分けて読む必要がある。",
+      "source_domain": "www.microsoft.com",
+      "source_fact": "MicrosoftはISPへの侵入でCyberStrikeAIのインスタンスにつながる基盤を確認し、最初のコマンドから約7分後に加入者記録への照会があったと報告した。テレメトリはAI支援を示唆するが、完全な自律運用までは立証していない。",
+      "source_kind": "advisory",
+      "source_title": "Microsoft、AI支援型のLinux侵入事案を分析　全工程の自律化とは区別",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "title": "Microsoft、AI支援型のLinux侵入事案を分析　全工程の自律化とは区別",
+      "topics": [
+        "security",
+        "agents"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:06+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "学習手順まで公開することで、Webエージェントの検証と独自用途への適応を進めやすくする。",
+      "caveat": "ベンチマーク結果は開発者側の評価であり、実サイトでの安全性や成功率を保証しない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "allenai-molmoweb2",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:06+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "学習手順まで公開することで、Webエージェントの検証と独自用途への適応を進めやすくする。",
+      "source_domain": "huggingface.co",
+      "source_fact": "Ai2は視覚的なWebエージェントMolmoWeb 2の4Bから27Bまでのモデル、学習データ、訓練・評価コードを公開した。",
+      "source_kind": "official",
+      "source_title": "Ai2、視覚的なWeb操作を学ぶMolmoWeb 2の重みと学習データを公開",
+      "source_url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "title": "Ai2、視覚的なWeb操作を学ぶMolmoWeb 2の重みと学習データを公開",
+      "topics": [
+        "open-source",
+        "agents"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:06+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "生成物の削除だけでなく、提供・配布経路にも責任が及ぶ政策動向として注目される。",
+      "caveat": "適用範囲や個別案件の判断は法文と当局の解釈に依存し、法的助言ではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "eu-ai-nonconsensual-content-ban",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:07+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "生成物の削除だけでなく、提供・配布経路にも責任が及ぶ政策動向として注目される。",
+      "source_domain": "digital-strategy.ec.europa.eu",
+      "source_fact": "欧州委員会は12月2日、非同意の性的・親密なコンテンツや児童性的虐待素材を生成するAIシステムへの禁止が適用されたと発表した。アプリストア等には情報提供を求めている。",
+      "source_kind": "regulator",
+      "source_title": "EU、非同意の性的画像を生成するAIの禁止を適用開始",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+      "title": "EU、非同意の性的画像を生成するAIの禁止を適用開始",
+      "topics": [
+        "policy",
+        "security"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:07+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "生成だけで完結させず、共同で方向を固めてから既存の編集工程につなぐ実例になる。",
+      "caveat": "単一イベントの制作事例であり、作業時間短縮を一般化する根拠ではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "adobe-max-sneaks-firefly-boards",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:08+09:00",
+      "published_at": "2026-12-01T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "生成だけで完結させず、共同で方向を固めてから既存の編集工程につなぐ実例になる。",
+      "source_domain": "blog.adobe.com",
+      "source_fact": "AdobeのイベントデザインチームはFirefly Boardsで参考素材と方向性を共有し、3Dシーンを構築した後、PhotoshopやAfter Effectsで会場映像を仕上げた制作過程を紹介した。",
+      "source_kind": "official",
+      "source_title": "Adobe’s design team used Firefly Boards and Photoshop to create the vivid world of MAX Sneaks",
+      "source_url": "https://blog.adobe.com/en/publish/2026/12/01/let-them-cook-how-adobes-designers-built-world-behind-max-sneaks",
+      "title": "Adobe、MAX会場の世界観づくりにFirefly Boardsを使った制作過程を公開",
+      "topics": [
+        "creative-ai",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:08+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "企業のモデル権限設定を先に棚卸しして、移行後の許可状態を確認する契機になる。",
+      "caveat": "対象は当該プレビュー機能の利用企業であり、すべてのCopilot組織に設定変更が必要なわけではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "github-copilot-targeted-rules-sunset",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:09+09:00",
+      "published_at": "2026-12-01T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "企業のモデル権限設定を先に棚卸しして、移行後の許可状態を確認する契機になる。",
+      "source_domain": "github.blog",
+      "source_fact": "GitHubはCopilot Business・Enterprise向けの組織指定モデルルールのプレビューを終了し、2027年1月12日に既存ルールを移行・削除すると案内した。",
+      "source_kind": "release",
+      "source_title": "GitHub、Copilotの組織別モデル指定ルールを2027年1月に終了",
+      "source_url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview",
+      "title": "GitHub、Copilotの組織別モデル指定ルールを2027年1月に終了",
+      "topics": [
+        "tools",
+        "policy"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:09+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "大量の文献をそのままプロンプトに詰める代わりに、根拠と課題を検査可能な形で整理する発想が参考になる。",
+      "caveat": "プレプリントの著者らによるLLM判定の評価であり、実際の科学的発見の改善を実証したものではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "arxiv-insightpro-research-ideation",
+      "language": "en",
+      "observed_at": "2026-12-03T06:36:09+09:00",
+      "published_at": "2026-11-30T11:40:51Z",
+      "role": "brief",
+      "selection_reason": "大量の文献をそのままプロンプトに詰める代わりに、根拠と課題を検査可能な形で整理する発想が参考になる。",
+      "source_domain": "arxiv.org",
+      "source_fact": "InsightProの著者らは、文献から洞察と未解決課題を整理したデータベースを使い、38研究領域・5生成モデルの着想評価で複数の品質指標の改善を報告した。",
+      "source_kind": "paper",
+      "source_title": "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research",
+      "source_url": "https://arxiv.org/abs/2611.40962",
+      "title": "研究の着想前に文献知識を圧縮するInsightProを提案",
+      "topics": [
+        "research",
+        "agents"
+      ],
+      "verification": {
+        "checked_at": "2026-12-03T06:36:09+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-03T06:37:00+09:00",
+  "schema_version": "aoi.news.edition.v1",
+  "title": "AOIFUTURE News：声でつながるAIと、その権限を考える",
+  "topics": [
+    {
+      "description": "基盤モデルの能力と提供・適応の条件。",
+      "id": "models",
+      "label_en": "Models",
+      "label_ja": "モデル"
+    },
+    {
+      "description": "自律的に作業するエージェントの設計・評価・統制。",
+      "id": "agents",
+      "label_en": "Agents",
+      "label_ja": "エージェント"
+    },
+    {
+      "description": "開発・業務・運用を支える実装と道具、実行基盤。",
+      "id": "tools",
+      "label_en": "Tools",
+      "label_ja": "ツール"
+    },
+    {
+      "description": "攻撃・防御・脆弱性と安全設計。",
+      "id": "security",
+      "label_en": "Security",
+      "label_ja": "セキュリティ"
+    },
+    {
+      "description": "能力・評価・基盤に関する研究開発。",
+      "id": "research",
+      "label_en": "Research",
+      "label_ja": "研究"
+    },
+    {
+      "description": "公開されたモデル・基盤と利用条件。",
+      "id": "open-source",
+      "label_en": "Open Source",
+      "label_ja": "オープンソース"
+    },
+    {
+      "description": "利用規則・標準・制度とその運用。",
+      "id": "policy",
+      "label_en": "Policy",
+      "label_ja": "政策・統制"
+    },
+    {
+      "description": "創作・文化資料とAIの関わり。",
+      "id": "creative-ai",
+      "label_en": "Creative AI",
+      "label_ja": "クリエイティブAI"
+    }
+  ]
+}

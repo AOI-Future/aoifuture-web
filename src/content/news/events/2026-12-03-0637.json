@@ -1,0 +1,24 @@
+[
+  {
+    "changed_signal_ids": [
+      "adobe-max-sneaks-firefly-boards",
+      "allenai-molmoweb2",
+      "arxiv-insightpro-research-ideation",
+      "eu-ai-nonconsensual-content-ban",
+      "gemini-4-live-translate",
+      "github-copilot-targeted-rules-sunset",
+      "microsoft-cyberstrike-isp-investigation",
+      "openai-dots-more-people"
+    ],
+    "edition_date": "2026-12-03",
+    "edition_id": "2026-12-03-0637",
+    "edition_url": "https://aoifuture.com/news/2026-12-03-0637/",
+    "event_id": "aoi-news-2026-12-03-0637-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-03T06:37:00+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "音声AIの進化、継続して動くエージェント、攻撃の実像から、開発・政策・創作の一次情報を読み解く。",
+    "title": "AOIFUTURE News：声でつながるAIと、その権限を考える"
+  }
+]
