@@ -32,6 +32,8 @@ export interface NewsSignal {
   source_fact: string;
   selection_reason: string;
   aoi_note: string;
+  /** v2: single AOI note. When present it replaces aoi_note/selection_reason on the page. */
+  note?: string;
   caveat?: string;
   topics: string[];
   role: NewsSignalRole;

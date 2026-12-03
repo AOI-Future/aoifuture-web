@@ -44,13 +44,6 @@ const coverageLabel = edition.coverage_kind === 'selection-window'
 
   <NewsShareBox edition={edition} />
 
-  {edition.edition_note && (
-    <aside class="news-edition-note" aria-labelledby={`${editionPrefix}-note-heading`}>
-      <h2 id={`${editionPrefix}-note-heading`}>Edition note</h2>
-      <p>{edition.edition_note}</p>
-    </aside>
-  )}
-
   <nav class="news-signal-index" aria-labelledby={`${editionPrefix}-index-heading`}>
     <div>
       <p class="news-kicker">SCAN INDEX</p>

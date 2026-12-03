@@ -25,7 +25,7 @@ const EDITION_KEYS = new Set([
 const SIGNAL_KEYS = new Set([
   'id', 'title', 'source_url', 'source_title', 'source_domain', 'source_kind',
   'language', 'published_at', 'observed_at', 'context_ids', 'change', 'source_fact', 'selection_reason',
-  'aoi_note', 'caveat', 'topics', 'role', 'verification', 'corrected_at', 'correction_note',
+  'aoi_note', 'note', 'caveat', 'topics', 'role', 'verification', 'corrected_at', 'correction_note',
 ]);
 const CHANGE_KEYS = new Set(['kind', 'previous_signal_ids']);
 const VERIFICATION_KEYS = new Set(['status', 'checked_at']);
@@ -110,6 +110,7 @@ function validateEdition(value: unknown, index: number): NewsEdition {
     text(item.source_fact, `${itemPath}.source_fact`);
     text(item.selection_reason, `${itemPath}.selection_reason`);
     text(item.aoi_note, `${itemPath}.aoi_note`);
+    if (item.note !== undefined) text(item.note, `${itemPath}.note`);
     text(item.role, `${itemPath}.role`);
     const verification = record(item.verification, `${itemPath}.verification`);
     exactKeys(verification, VERIFICATION_KEYS, `${itemPath}.verification`);

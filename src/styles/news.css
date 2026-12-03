@@ -978,6 +978,40 @@ html {
   font-size: 0.9rem;
   margin: 0 0 18px;
 }
+.news-summary__body {
+  display: grid;
+  gap: 14px;
+  max-width: 52em;
+}
+.news-summary__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.news-summary__dek {
+  margin: 0;
+  color: var(--news-muted);
+  line-height: 1.8;
+}
+.news-summary__text {
+  margin: 0;
+  color: var(--news-text);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.news-summary__lead {
+  margin: 0;
+  color: var(--news-muted);
+}
+.news-summary__label {
+  margin-right: 10px;
+  color: var(--news-cyan);
+  font: 600 12px/1.6 var(--news-mono);
+  letter-spacing: 0.06em;
+}
+.news-summary__lead a {
+  color: inherit;
+}
 .news-share__card img {
   display: block;
   width: 100%;
