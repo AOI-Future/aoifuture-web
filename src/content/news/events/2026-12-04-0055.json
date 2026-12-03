@@ -1,0 +1,24 @@
+[
+  {
+    "changed_signal_ids": [
+      "github-ai-usage-tokens",
+      "google-gemini-builders",
+      "microsoft-unlearning-evaluation",
+      "nvidia-alpamayo-robotics",
+      "openai-frontier-demand",
+      "openai-salesforce-dots",
+      "uk-india-ai-pilots",
+      "uk-sovereign-ai-contracts"
+    ],
+    "edition_date": "2026-12-04",
+    "edition_id": "2026-12-04-0055",
+    "edition_url": "https://aoifuture.com/news/2026-12-04-0055/",
+    "event_id": "aoi-news-2026-12-04-0055-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-04T00:55:09+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "ロボットの移動判断から、業務エージェントの実証、企業での推論AI利用まで。一次資料から使いどころと限界を読む。",
+    "title": "AOIFUTURE News：ロボット、業務、創作に広がるAIの実装"
+  }
+]
