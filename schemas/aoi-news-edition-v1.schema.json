@@ -78,6 +78,7 @@
         "source_fact": { "$ref": "#/$defs/text1000" },
         "selection_reason": { "$ref": "#/$defs/text500" },
         "aoi_note": { "$ref": "#/$defs/text1000" },
+        "note": { "$ref": "#/$defs/text1000" },
         "caveat": { "$ref": "#/$defs/text500" },
         "topics": { "$ref": "#/$defs/idList" },
         "role": { "enum": ["lead", "major", "brief", "detour", "watch"] },
