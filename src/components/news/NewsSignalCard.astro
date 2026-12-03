@@ -17,6 +17,13 @@ const formatDate = (value: string) => new Intl.DateTimeFormat('ja-JP', {
 }).format(new Date(value));
 const isHistorical = signal.verification.status !== 'verified' || signal.change?.kind === 'withdrawn';
 const sourceLanguage = signal.language === 'other' ? 'und' : signal.language;
+const normalizeNote = (value: string | undefined) => (value ?? '').replace(/\s+/g, ' ').trim();
+const aoiNote = normalizeNote(signal.note) || normalizeNote(signal.aoi_note);
+const selectionReason = normalizeNote(signal.selection_reason);
+// v1 editions often carry the same text in selection_reason and aoi_note; render one AOI note only.
+const showSelectionReason = Boolean(selectionReason)
+  && !aoiNote.includes(selectionReason)
+  && !selectionReason.includes(aoiNote);
 ---
 
 <article
@@ -49,11 +56,18 @@ const sourceLanguage = signal.language === 'other' ? 'und' : signal.language;
 
   <details class="news-signal__details" data-news-order="details">
     <summary>Why this signal matters</summary>
-    <section class="news-reading-note news-selection-reason" aria-labelledby={`${id}-selection`}>
-      <h4 id={`${id}-selection`}>Why selected</h4>
-      <p>{signal.selection_reason}</p>
+    <section class="news-reading-note news-aoi-note" aria-labelledby={`${id}-note`}>
+      <h4 id={`${id}-note`}>AOIの見立て</h4>
+      <p>{aoiNote || selectionReason}</p>
       <a class="news-policy-link" href="/news/editorial-policy/">選定方針</a>
     </section>
+
+    {showSelectionReason && aoiNote && (
+      <section class="news-reading-note news-selection-reason" aria-labelledby={`${id}-selection`}>
+        <h4 id={`${id}-selection`}>Why selected</h4>
+        <p>{signal.selection_reason}</p>
+      </section>
+    )}
 
     {signal.caveat && (
       <aside class="news-reading-note news-caveat" aria-labelledby={`${id}-caveat`}>
@@ -61,11 +75,6 @@ const sourceLanguage = signal.language === 'other' ? 'und' : signal.language;
         <p>{signal.caveat}</p>
       </aside>
     )}
-
-    <section class="news-reading-note" aria-labelledby={`${id}-note`}>
-      <h4 id={`${id}-note`}>AOI note</h4>
-      <p>{signal.aoi_note}</p>
-    </section>
   </details>
 
   <footer class="news-signal__footer" data-news-order="metadata">

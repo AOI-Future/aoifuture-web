@@ -407,9 +407,9 @@ test('Signal cards have defined boundaries, semantic regions, and source-first o
     await expect(firstSignal.locator('[data-news-order="fact"], [data-news-order="details"], [data-news-order="metadata"]')).toHaveCount(3);
     await expect(firstSignal.locator('details summary')).toHaveCSS('min-height', '44px');
     await firstSignal.locator('summary').click();
-    await expect(firstSignal.getByText('Why selected', { exact: true })).toBeVisible();
+    await expect(firstSignal.getByText('AOIの見立て', { exact: true })).toBeVisible();
+    await expect(firstSignal.locator('.news-aoi-note')).toHaveCount(1);
     await expect(firstSignal.getByText('Caveat', { exact: true })).toBeVisible();
-    await expect(firstSignal.getByText('AOI note', { exact: true })).toBeVisible();
   }
 });
 

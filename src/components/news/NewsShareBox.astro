@@ -8,7 +8,6 @@ interface Props {
 
 const { edition } = Astro.props;
 const canonical = `https://www.aoifuture.com/news/${edition.edition_id}/`;
-const ogX = `/og/news/${edition.edition_id}-x.png`;
 
 const lead = edition.items.find((i) => i.role === 'lead') ?? edition.items[0];
 const truncate = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
@@ -19,25 +18,32 @@ const shareText = [
 
 const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(canonical + '?utm_source=x&utm_medium=share&utm_campaign=edition-share')}`;
 const linkedinIntent = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical + '?utm_source=linkedin&utm_medium=share&utm_campaign=edition-share')}`;
-const altText = `${displayEditionTitle(edition.title)} — 今日のニュースまとめ画像`;
+const summaryTitle = displayEditionTitle(edition.title);
+const summaryDek = edition.dek?.trim() ?? '';
+const summaryNote = edition.edition_note?.trim() ?? '';
+const leadAnchor = lead ? `#edition-${edition.edition_id}-${lead.id}` : undefined;
 ---
 
-<aside class="news-share" aria-label="今日のまとめ">
+<aside class="news-share news-summary" aria-labelledby={`news-summary-${edition.edition_id}`}>
   <div class="news-share__head">
     <p class="news-kicker">EXECUTIVE SUMMARY</p>
-    <h2>今日のまとめ</h2>
-    <p class="news-share__hint">今日の重要ニュースを1枚にまとめました。SNSにシェアしたり、画像として保存できます。</p>
+    <h2 id={`news-summary-${edition.edition_id}`}>今日のまとめ</h2>
   </div>
 
-  <div class="news-share__card">
-    <a href={canonical}>
-      <img src={ogX} width="1200" height="630" loading="lazy" alt={altText} />
-    </a>
+  <div class="news-summary__body">
+    <h3 class="news-summary__title">{summaryTitle}</h3>
+    {summaryDek && <p class="news-summary__dek">{summaryDek}</p>}
+    {summaryNote && summaryNote !== summaryDek && <p class="news-summary__text">{summaryNote}</p>}
+    {lead && (
+      <p class="news-summary__lead">
+        <span class="news-summary__label">Lead</span>
+        <a href={leadAnchor}>{lead.title}</a>
+      </p>
+    )}
   </div>
 
   <div class="news-share__actions">
     <a class="news-share__btn news-share__btn--x" href={xIntent} target="_blank" rel="noopener noreferrer">Xでシェア</a>
     <a class="news-share__btn news-share__btn--li" href={linkedinIntent} target="_blank" rel="noopener noreferrer">LinkedInでシェア</a>
-    <a class="news-share__btn" href={ogX} download>画像を保存</a>
   </div>
 </aside>
