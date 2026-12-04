@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aoifuture.com/schemas/aoi-news-review-candidate-v1.schema.json",
   "title": "AOIFUTURE News review-only candidate v1",
-  "description": "Public-safe staging artifact. It is not an authorization to publish.",
+  "description": "Public-safe staging artifact. It is not an authorization to publish. The inner edition may be Edition v1 or v2; full Edition validation, including v2 axes, runs through validatePublicCatalog.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "publication_status", "edition"],
@@ -14,7 +14,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "edition_id", "edition_date", "coverage_kind", "coverage_observed_at", "publication_status", "generated_at", "published_at", "title", "items", "topics"],
       "properties": {
-        "schema_version": { "const": "aoi.news.edition.v1" },
+        "schema_version": { "enum": ["aoi.news.edition.v1", "aoi.news.edition.v2"] },
         "edition_id": { "type": "string" },
         "edition_date": { "type": "string" },
         "coverage_kind": { "const": "selection-snapshot" },
@@ -26,7 +26,10 @@
         "dek": { "type": "string" },
         "edition_note": { "type": "string" },
         "items": { "type": "array", "minItems": 1 },
-        "topics": { "type": "array", "minItems": 1 }
+        "topics": { "type": "array", "minItems": 1 },
+        "headline_ja": { "type": "string" },
+        "axes": { "type": "array" },
+        "axis_candidates": { "type": "array" }
       }
     }
   }

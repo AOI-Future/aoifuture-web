@@ -16,6 +16,16 @@ const approvalFor = (candidate, overrides = {}) => ({
   ...overrides,
 });
 
+const v2Candidate = () => {
+  const candidate = reviewCandidate();
+  const [axis] = JSON.parse(readFileSync(new URL('../src/content/news/editions/2026-07-20-0900.json', import.meta.url), 'utf8')).axes;
+  candidate.edition.schema_version = 'aoi.news.edition.v2';
+  candidate.edition.headline_ja = 'エージェント運用の統制が評価軸になった';
+  candidate.edition.axes = [{ ...axis, item_ids: candidate.edition.items.map((item) => item.id) }];
+  candidate.edition.axis_candidates = [];
+  return candidate;
+};
+
 function catalog(rootDirectory) {
   const directory = join(rootDirectory, 'catalog');
   for (const path of ['editions', 'events', 'contexts']) {
@@ -240,6 +250,36 @@ describe('AOIFUTURE News reviewed candidate promotion', () => {
         'scripts/news-promotion/promote-reviewed-candidate.mjs', '--packet', join(directory, 'candidate.json'),
         '--approval', join(directory, 'approval.json'), '--catalog-dir', outputDirectory,
       ], { cwd: root, encoding: 'utf8', stdio: 'pipe' })).toThrow();
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it('accepts an Edition v2 inner edition and carries headline and axes into the public Edition', () => {
+    const candidate = v2Candidate();
+    const directory = mkdtempSync(join(tmpdir(), 'news-reviewed-promotion-v2-'));
+    try {
+      const outputDirectory = catalog(directory);
+      const promoted = promoteReviewedCandidate(candidate, approvalFor(candidate), outputDirectory);
+      expect(promoted.ok, JSON.stringify(promoted.errors, null, 2)).toBe(true);
+      expect(promoted.edition.schema_version).toBe('aoi.news.edition.v2');
+      expect(promoted.edition.headline_ja).toBe(candidate.edition.headline_ja);
+      expect(promoted.edition.axes).toEqual(candidate.edition.axes);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects an Edition v2 inner edition whose axes do not resolve', () => {
+    const candidate = v2Candidate();
+    candidate.edition.axes[0].axis_id = 'not-a-known-axis';
+    const directory = mkdtempSync(join(tmpdir(), 'news-reviewed-promotion-v2-bad-'));
+    try {
+      const outputDirectory = catalog(directory);
+      const promoted = promoteReviewedCandidate(candidate, approvalFor(candidate), outputDirectory);
+      expect(promoted.ok).toBe(false);
+      expect(promoted.errors.map((entry) => entry.code)).toContain('unknown_axis');
+      expectNoOutput(outputDirectory, candidate.edition.edition_id);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
