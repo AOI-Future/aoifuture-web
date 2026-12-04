@@ -209,6 +209,25 @@ test('reviewed Connected AI Context links all six supporting Signals to the new 
   }
 });
 
+test('v2 Edition renders the headline and four-axis question blocks without changing v1', async ({ page }) => {
+  test.skip(production, 'review-only v2 Edition');
+  await page.goto('/news/2026-07-20-0900/');
+  await expect(page.locator('[data-news-headline]')).toHaveText('価値は計算資源と運用契約へ寄り、評価への信頼は一段下がった');
+  const axes = page.locator('[data-news-axes]');
+  await expect(axes.getByRole('heading', { name: '今日動いた問い' })).toBeVisible();
+  await expect(axes.locator('[data-news-axis]')).toHaveCount(4);
+  await expect(axes.locator('[data-axis-movement="strengthened"]')).toHaveCount(1);
+  await expect(axes.locator('[data-axis-movement="weakened"]')).toHaveCount(1);
+  await expect(axes.locator('[data-news-axis-candidate]')).toHaveCount(1);
+  const evidence = axes.locator('a[href="#edition-2026-07-20-0900-microsoft-unlearning-evaluation-v2fx"]');
+  await expect(evidence).toHaveCount(1);
+  await expect(page.locator('#edition-2026-07-20-0900-microsoft-unlearning-evaluation-v2fx')).toHaveCount(1);
+
+  await page.goto('/news/2026-07-23-0900/');
+  await expect(page.locator('[data-news-axes]')).toHaveCount(0);
+  await expect(page.locator('[data-news-headline]')).toHaveCount(0);
+});
+
 test('archive exposes bounded Edition, Context, topic, and source entry points', async ({ page }) => {
   await page.goto('/news/archive/');
   if (production) await expect(page.getByRole('heading', { name: 'AOIFUTURE News index' })).toBeVisible();
@@ -217,7 +236,7 @@ test('archive exposes bounded Edition, Context, topic, and source entry points',
     await expect(page.getByRole('heading', { name: label })).toBeVisible();
   }
   const editionTimes = page.locator('section[aria-labelledby="archive-editions"] time');
-  await expect(editionTimes).toHaveCount(production ? 4 : 5);
+  await expect(editionTimes).toHaveCount(production ? 4 : 6);
   await expect(editionTimes.first()).toHaveAttribute('datetime', '2026-07-24');
   await expect(editionTimes.first()).toContainText('JST');
   const retainedSignals = [

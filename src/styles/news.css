@@ -308,6 +308,107 @@ html {
   color: var(--news-muted);
 }
 
+.news-headline {
+  max-width: 46em;
+  margin: 24px 0 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--news-cyan);
+  background: var(--news-card-surface);
+  color: var(--news-text);
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.news-axes {
+  min-width: 0;
+  margin: 0 0 56px;
+}
+
+.news-axes__board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.news-axes__board a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--news-card-border);
+  background: var(--news-card-surface);
+  color: var(--news-text);
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.news-axis-movement {
+  font: 600 13px/1.5 var(--news-mono);
+  white-space: nowrap;
+}
+
+.news-axis-movement--strengthened { color: #5fe39a; }
+.news-axis-movement--weakened { color: #ff8a73; }
+.news-axis-movement--unchanged { color: var(--news-muted); }
+
+.news-axis {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 2px solid var(--news-rule);
+}
+
+.news-axis h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.4;
+}
+
+.news-axis h4 {
+  margin: 20px 0 8px;
+  color: var(--news-cyan);
+  font: 600 13px/1.5 var(--news-mono);
+  letter-spacing: 0.06em;
+}
+
+.news-axis__question {
+  margin: 0 0 6px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.news-axis__hypothesis,
+.news-axis__reason {
+  margin: 0 0 6px;
+  color: var(--news-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.news-axis__items,
+.news-axis__list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.8;
+}
+
+.news-axis__items .news-signal-index__domain {
+  margin-left: 6px;
+}
+
+.news-axis__candidate + .news-axis__candidate {
+  margin-top: 18px;
+}
+
 .news-signal-list {
   min-width: 0;
   display: grid;

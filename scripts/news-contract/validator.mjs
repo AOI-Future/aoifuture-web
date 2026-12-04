@@ -1,5 +1,7 @@
 import { isIP } from 'node:net';
 import editionSchema from '../../schemas/aoi-news-edition-v1.schema.json' with { type: 'json' };
+import editionV2Schema from '../../schemas/aoi-news-edition-v2.schema.json' with { type: 'json' };
+import axesRegistry from '../../src/content/news/axes.json' with { type: 'json' };
 import contextSchema from '../../schemas/aoi-news-context-v1.schema.json' with { type: 'json' };
 import receiptSchema from '../../schemas/aoi-news-source-read-v1.schema.json' with { type: 'json' };
 import editionEventSchema from '../../schemas/aoi-news-edition-event-v1.schema.json' with { type: 'json' };
@@ -103,9 +105,19 @@ function validateSchemaNode(value, node, schema, path, errors) {
   }
 }
 
+export const EDITION_V2 = 'aoi.news.edition.v2';
+export const AXIS_MOVEMENTS = Object.freeze(['strengthened', 'weakened', 'unchanged']);
+const knownAxisIds = new Set(axesRegistry.axes.map((axis) => axis.id));
+
+function schemaFor(kind, value) {
+  if (kind === 'edition' && isObject(value) && value.schema_version === EDITION_V2) return editionV2Schema;
+  return schemas[kind];
+}
+
 export function validateDocument(kind, value, path = '') {
   const errors = [];
-  validateSchemaNode(value, schemas[kind], schemas[kind], path, errors);
+  const schema = schemaFor(kind, value);
+  validateSchemaNode(value, schema, schema, path, errors);
   return result(errors);
 }
 
@@ -250,6 +262,32 @@ function checkEdition(edition, path, errors) {
   } else if (edition.corrected_at) {
     errors.push(error('edition_correction_coherence', `${path}/corrected_at`, 'Edition corrected_at requires a corrected public Signal'));
   }
+  if (edition.schema_version === EDITION_V2) checkEditionAxes(edition, path, errors);
+}
+
+function checkEditionAxes(edition, path, errors) {
+  const itemIds = new Set(edition.items.map((item) => item.id));
+  const covered = new Set();
+  const seenAxes = new Set();
+  (edition.axes ?? []).forEach((axis, index) => {
+    const axisPath = `${path}/axes/${index}`;
+    if (seenAxes.has(axis.axis_id)) errors.push(error('duplicate_axis', `${axisPath}/axis_id`, `duplicate axis ${axis.axis_id}`));
+    seenAxes.add(axis.axis_id);
+    if (!knownAxisIds.has(axis.axis_id)) errors.push(error('unknown_axis', `${axisPath}/axis_id`, `axis ${axis.axis_id} is not defined in src/content/news/axes.json`));
+    for (const itemId of axis.item_ids ?? []) {
+      if (!itemIds.has(itemId)) errors.push(error('unresolved_axis_item', `${axisPath}/item_ids`, `unknown item ${itemId}`));
+      covered.add(itemId);
+    }
+  });
+  (edition.axis_candidates ?? []).forEach((candidate, index) => {
+    for (const itemId of candidate.item_ids ?? []) {
+      if (!itemIds.has(itemId)) errors.push(error('unresolved_axis_item', `${path}/axis_candidates/${index}/item_ids`, `unknown item ${itemId}`));
+      covered.add(itemId);
+    }
+  });
+  edition.items.forEach((item, index) => {
+    if (!covered.has(item.id)) errors.push(error('item_without_axis', `${path}/items/${index}`, `item ${item.id} must belong to an axis or an axis candidate`));
+  });
 }
 
 export function validateEditionSnapshot(edition, path = '/edition') {

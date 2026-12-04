@@ -1,0 +1,107 @@
+---
+import type { NewsAxis, NewsAxisCandidate, NewsAxisMovement, NewsSignal } from '../../lib/news/types';
+
+interface Props {
+  editionPrefix: string;
+  axes: NewsAxis[];
+  candidates: NewsAxisCandidate[];
+  items: NewsSignal[];
+}
+
+const { editionPrefix, axes, candidates, items } = Astro.props;
+const itemById = new Map(items.map((item) => [item.id, item]));
+const movementLabel: Record<NewsAxisMovement, string> = {
+  strengthened: '▲ 強まった',
+  weakened: '▼ 弱まった',
+  unchanged: '― 変化なし',
+};
+const axisAnchor = (axisId: string) => `${editionPrefix}-axis-${axisId}`;
+const candidatesAnchor = `${editionPrefix}-axis-candidates`;
+---
+
+<section class="news-axes" aria-labelledby={`${editionPrefix}-axes-heading`} data-news-axes>
+  <div class="news-section-heading">
+    <p class="news-kicker">QUESTIONS THAT MOVED</p>
+    <h2 id={`${editionPrefix}-axes-heading`}>今日動いた問い</h2>
+  </div>
+  <ul class="news-axes__board">
+    {axes.map((axis) => (
+      <li>
+        <a href={`#${axisAnchor(axis.axis_id)}`}>
+          <span>{axis.label}</span>
+          <span class={`news-axis-movement news-axis-movement--${axis.movement}`} data-axis-movement={axis.movement}>{movementLabel[axis.movement]}</span>
+        </a>
+      </li>
+    ))}
+    {candidates.length > 0 && (
+      <li>
+        <a href={`#${candidatesAnchor}`}>
+          <span>新しい軸の候補</span>
+          <span class="news-axis-movement news-axis-movement--unchanged">{candidates.length}件</span>
+        </a>
+      </li>
+    )}
+  </ul>
+
+  {axes.map((axis) => (
+    <section class="news-axis" id={axisAnchor(axis.axis_id)} data-news-axis={axis.axis_id} aria-labelledby={`${axisAnchor(axis.axis_id)}-heading`}>
+      <h3 id={`${axisAnchor(axis.axis_id)}-heading`}>
+        {axis.label}
+        <span class={`news-axis-movement news-axis-movement--${axis.movement}`}>{movementLabel[axis.movement]}</span>
+      </h3>
+      <p class="news-axis__question">問い：{axis.core_question}</p>
+      <p class="news-axis__hypothesis">作業仮説：{axis.hypothesis}</p>
+      <p class="news-axis__reason">{axis.movement_reason}</p>
+      {axis.item_ids.length > 0 && (
+        <>
+          <h4>今日の材料</h4>
+          <ul class="news-axis__items">
+            {axis.item_ids.map((itemId) => {
+              const item = itemById.get(itemId);
+              return item && (
+                <li><a href={`#${editionPrefix}-${item.id}`}>{item.title}</a> <span class="news-signal-index__domain">{item.source_domain}</span></li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      {(axis.counter_signals.length > 0 || axis.unknowns.length > 0) && (
+        <>
+          <h4>反対の材料・まだ分からないこと</h4>
+          <ul class="news-axis__list">
+            {axis.counter_signals.map((value) => <li>{value}</li>)}
+            {axis.unknowns.map((value) => <li>{value}</li>)}
+          </ul>
+        </>
+      )}
+      {axis.next_watch.length > 0 && (
+        <>
+          <h4>次に見るもの</h4>
+          <ul class="news-axis__list">
+            {axis.next_watch.map((value) => <li>{value}</li>)}
+          </ul>
+        </>
+      )}
+    </section>
+  ))}
+
+  {candidates.length > 0 && (
+    <section class="news-axis news-axis--candidates" id={candidatesAnchor} aria-labelledby={`${candidatesAnchor}-heading`}>
+      <h3 id={`${candidatesAnchor}-heading`}>新しい軸の候補</h3>
+      {candidates.map((candidate) => (
+        <div class="news-axis__candidate" data-news-axis-candidate>
+          <p class="news-axis__question">{candidate.label}</p>
+          <p class="news-axis__reason">{candidate.rationale}</p>
+          <ul class="news-axis__items">
+            {candidate.item_ids.map((itemId) => {
+              const item = itemById.get(itemId);
+              return item && (
+                <li><a href={`#${editionPrefix}-${item.id}`}>{item.title}</a> <span class="news-signal-index__domain">{item.source_domain}</span></li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
+</section>

@@ -1,0 +1,33 @@
+{
+  "schema_version": "aoi.news.axes.v1",
+  "axes": [
+    {
+      "id": "value-shift",
+      "label": "価値はどこに移るか",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "hypothesis": "価値はモデル単体の性能より、推論の利用量と費用の管理に移る",
+      "active": true
+    },
+    {
+      "id": "work-learning",
+      "label": "AIと仕事・学習",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "hypothesis": "エージェントは既存の業務手順・権限・承認の枠の中に組み込まれて広がる",
+      "active": true
+    },
+    {
+      "id": "eval-trust",
+      "label": "評価は信頼できるか",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "hypothesis": "標準的な評価で安全性・能力を実用上十分に測れている",
+      "active": true
+    },
+    {
+      "id": "china-open-models",
+      "label": "中国のオープンなモデル",
+      "core_question": "中国発のオープンウェイトのモデルは、世界の開発や業務で標準的な選択肢になるのか",
+      "hypothesis": "性能とライセンスの両面で、実用の第一候補になる場面が増える",
+      "active": true
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { importNewsBundle } from '../scripts/news-contract/importer.mjs';
 import {
   normalizeEditionForImport,
   validateContextTransition,
+  validateEditionSnapshot,
   validatePublicationBundle,
 } from '../scripts/news-contract/validator.mjs';
 
@@ -379,6 +380,7 @@ describe('deterministic import normalization', () => {
     expect(content('../src/content/news/contexts/connected-ai-boundaries.json').publication_status).toBe('public');
     expect(content('../src/content/news/editions/2026-07-23-0900.json').publication_status).toBe('review-only');
     expect(content('../src/content/news/contexts/agent-authority.json').publication_status).toBe('review-only');
+    expect(content('../src/content/news/editions/2026-07-20-0900.json').publication_status).toBe('review-only');
   });
 
   it('strips known tracking parameters and derives the source domain', () => {
@@ -431,5 +433,51 @@ describe('deterministic import normalization', () => {
     } finally {
       rmSync(output, { recursive: true, force: true });
     }
+  });
+});
+
+describe('AOIFUTURE News v2 four-axis Edition contract', () => {
+  const v2Fixture = () => JSON.parse(readFileSync(new URL('../src/content/news/editions/2026-07-20-0900.json', import.meta.url), 'utf8'));
+  const snapshotCodes = (value) => validateEditionSnapshot(value).errors.map((entry) => entry.code);
+
+  it('accepts the review-only v2 fixture and still accepts v1 Editions', () => {
+    expect(validateEditionSnapshot(v2Fixture())).toEqual({ ok: true, errors: [] });
+    expect(validateEditionSnapshot(edition())).toEqual({ ok: true, errors: [] });
+  });
+
+  it('requires a non-empty headline_ja on v2', () => {
+    const missing = v2Fixture();
+    delete missing.headline_ja;
+    expect(validateEditionSnapshot(missing).ok).toBe(false);
+    const empty = v2Fixture();
+    empty.headline_ja = '';
+    expect(validateEditionSnapshot(empty).ok).toBe(false);
+  });
+
+  it('rejects movements outside the allowed enum', () => {
+    const value = v2Fixture();
+    value.axes[0].movement = 'exploded';
+    expect(validateEditionSnapshot(value).ok).toBe(false);
+  });
+
+  it('rejects unknown and duplicate axes', () => {
+    const unknown = v2Fixture();
+    unknown.axes[0].axis_id = 'not-a-registered-axis';
+    expect(snapshotCodes(unknown)).toContain('unknown_axis');
+    const duplicate = v2Fixture();
+    duplicate.axes[1].axis_id = duplicate.axes[0].axis_id;
+    expect(snapshotCodes(duplicate)).toContain('duplicate_axis');
+  });
+
+  it('rejects axis item references that do not resolve', () => {
+    const value = v2Fixture();
+    value.axes[0].item_ids.push('missing-item-id');
+    expect(snapshotCodes(value)).toContain('unresolved_axis_item');
+  });
+
+  it('requires every item to belong to an axis or a candidate', () => {
+    const value = v2Fixture();
+    value.axis_candidates = [];
+    expect(snapshotCodes(value)).toContain('item_without_axis');
   });
 });
