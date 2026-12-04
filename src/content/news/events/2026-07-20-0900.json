@@ -1,0 +1,24 @@
+[
+  {
+    "schema_version": "aoi.news.edition-event.v1",
+    "event_id": "aoi-news-2026-07-20-0900-r001",
+    "edition_id": "2026-07-20-0900",
+    "edition_date": "2026-07-20",
+    "revision": 1,
+    "event_kind": "edition-published",
+    "title": "NON-PRODUCTION SAMPLE: 4軸v2表示 Edition",
+    "summary": "検証用 Edition に、4つの問いの軸と見出しを持つ v2 形式のSignalを掲載した。",
+    "published_at": "2026-07-20T09:00:00+09:00",
+    "edition_url": "https://aoifuture.com/news/2026-07-20-0900/",
+    "changed_signal_ids": [
+      "nvidia-alpamayo-robotics-v2fx",
+      "uk-india-ai-pilots-v2fx",
+      "openai-frontier-demand-v2fx",
+      "uk-sovereign-ai-contracts-v2fx",
+      "openai-salesforce-dots-v2fx",
+      "google-gemini-builders-v2fx",
+      "github-ai-usage-tokens-v2fx",
+      "microsoft-unlearning-evaluation-v2fx"
+    ]
+  }
+]

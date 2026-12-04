@@ -1,6 +1,7 @@
 ---
 import type { NewsContext, NewsEdition, NewsPublicationMode } from '../../lib/news/types';
 import { displayEditionTitle } from '../../lib/news/display-title.mjs';
+import NewsAxes from './NewsAxes.astro';
 import NewsShareBox from './NewsShareBox.astro';
 import NewsSignalCard from './NewsSignalCard.astro';
 
@@ -30,6 +31,7 @@ const coverageLabel = edition.coverage_kind === 'selection-window'
     {mode === 'review' && <p class="news-sample-label news-sample-label--hero">EDITORIAL REVIEW PREVIEW</p>}
     {mode === 'production' && <p class="news-kicker">ROLLING EDITION</p>}
     <h1 id={`${editionPrefix}-heading`} data-news-edition-heading>{displayEditionTitle(edition.title)}</h1>
+    {edition.headline_ja && <p class="news-headline" data-news-headline>{edition.headline_ja}</p>}
     {edition.dek && <p class="news-dek">{edition.dek}</p>}
     <dl class="news-edition__meta">
       <div><dt>Published</dt><dd><time datetime={edition.published_at}>{formatDate(edition.published_at)} JST</time></dd></div>
@@ -43,6 +45,10 @@ const coverageLabel = edition.coverage_kind === 'selection-window'
   </header>
 
   <NewsShareBox edition={edition} />
+
+  {edition.axes && edition.axes.length > 0 && (
+    <NewsAxes editionPrefix={editionPrefix} axes={edition.axes} candidates={edition.axis_candidates ?? []} items={edition.items} />
+  )}
 
   <nav class="news-signal-index" aria-labelledby={`${editionPrefix}-index-heading`}>
     <div>

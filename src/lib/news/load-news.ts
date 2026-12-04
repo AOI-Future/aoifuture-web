@@ -22,6 +22,15 @@ const EDITION_KEYS = new Set([
   'coverage_kind', 'coverage_start_at', 'coverage_end_at', 'coverage_observed_at',
   'publication_status', 'corrected_at', 'title', 'dek', 'edition_note', 'items', 'topics',
 ]);
+const EDITION_V2_KEYS = new Set([...EDITION_KEYS, 'headline_ja', 'axes', 'axis_candidates']);
+const AXIS_KEYS = new Set([
+  'axis_id', 'label', 'core_question', 'hypothesis', 'movement', 'movement_reason',
+  'item_ids', 'counter_signals', 'unknowns', 'next_watch',
+]);
+const AXIS_CANDIDATE_KEYS = new Set(['label', 'item_ids', 'rationale']);
+const AXIS_MOVEMENTS = new Set(['strengthened', 'weakened', 'unchanged']);
+const EDITION_V1 = 'aoi.news.edition.v1';
+const EDITION_V2 = 'aoi.news.edition.v2';
 const SIGNAL_KEYS = new Set([
   'id', 'title', 'source_url', 'source_title', 'source_domain', 'source_kind',
   'language', 'published_at', 'observed_at', 'context_ids', 'change', 'source_fact', 'selection_reason',
@@ -77,8 +86,11 @@ function textList(value: unknown, path: string): string[] {
 function validateEdition(value: unknown, index: number): NewsEdition {
   const path = `editions[${index}]`;
   const edition = record(value, path);
-  exactKeys(edition, EDITION_KEYS, path);
-  if (edition.schema_version !== 'aoi.news.edition.v1') throw new Error(`${path}.schema_version is unsupported`);
+  if (edition.schema_version !== EDITION_V1 && edition.schema_version !== EDITION_V2) {
+    throw new Error(`${path}.schema_version is unsupported`);
+  }
+  const isV2 = edition.schema_version === EDITION_V2;
+  exactKeys(edition, isV2 ? EDITION_V2_KEYS : EDITION_KEYS, path);
   const editionId = text(edition.edition_id, `${path}.edition_id`);
   const editionDate = text(edition.edition_date, `${path}.edition_date`);
   if (!/^\d{4}-\d{2}-\d{2}(?:-(?:[01]\d|2[0-3])[0-5]\d)?$/.test(editionId)
@@ -130,7 +142,45 @@ function validateEdition(value: unknown, index: number): NewsEdition {
     text(topic.id, `${topicPath}.id`);
     text(topic.label_ja, `${topicPath}.label_ja`);
   });
+  if (isV2) validateEditionAxes(edition, path);
   return edition as unknown as NewsEdition;
+}
+
+function validateEditionAxes(edition: Record<string, unknown>, path: string) {
+  const headline = text(edition.headline_ja, `${path}.headline_ja`);
+  if (/[<>]/.test(headline)) throw new Error(`${path}.headline_ja must not contain markup`);
+  const itemIds = new Set(list(edition.items, `${path}.items`).map((item) => String((item as Record<string, unknown>).id)));
+  const covered = new Set<string>();
+  const axes = list(edition.axes, `${path}.axes`);
+  if (!axes.length) throw new Error(`${path}.axes must not be empty`);
+  axes.forEach((axisValue, axisIndex) => {
+    const axisPath = `${path}.axes[${axisIndex}]`;
+    const axis = record(axisValue, axisPath);
+    exactKeys(axis, AXIS_KEYS, axisPath);
+    for (const key of ['axis_id', 'label', 'core_question', 'hypothesis', 'movement_reason']) text(axis[key], `${axisPath}.${key}`);
+    if (!AXIS_MOVEMENTS.has(String(axis.movement))) throw new Error(`${axisPath}.movement is invalid`);
+    textList(axis.item_ids, `${axisPath}.item_ids`).forEach((itemId) => {
+      if (!itemIds.has(itemId)) throw new Error(`${axisPath}.item_ids references unknown item ${itemId}`);
+      covered.add(itemId);
+    });
+    for (const key of ['counter_signals', 'unknowns', 'next_watch']) textList(axis[key], `${axisPath}.${key}`);
+  });
+  if (edition.axis_candidates !== undefined) {
+    list(edition.axis_candidates, `${path}.axis_candidates`).forEach((candidateValue, candidateIndex) => {
+      const candidatePath = `${path}.axis_candidates[${candidateIndex}]`;
+      const candidate = record(candidateValue, candidatePath);
+      exactKeys(candidate, AXIS_CANDIDATE_KEYS, candidatePath);
+      text(candidate.label, `${candidatePath}.label`);
+      text(candidate.rationale, `${candidatePath}.rationale`);
+      textList(candidate.item_ids, `${candidatePath}.item_ids`).forEach((itemId) => {
+        if (!itemIds.has(itemId)) throw new Error(`${candidatePath}.item_ids references unknown item ${itemId}`);
+        covered.add(itemId);
+      });
+    });
+  }
+  itemIds.forEach((itemId) => {
+    if (!covered.has(itemId)) throw new Error(`${path} item ${itemId} must belong to an axis or an axis candidate`);
+  });
 }
 
 function validateContext(value: unknown, index: number): NewsContext {

@@ -52,8 +52,35 @@ export interface NewsTopic {
   description?: string;
 }
 
+export type NewsAxisMovement = 'strengthened' | 'weakened' | 'unchanged';
+
+export interface NewsAxis {
+  axis_id: string;
+  label: string;
+  core_question: string;
+  hypothesis: string;
+  movement: NewsAxisMovement;
+  movement_reason: string;
+  item_ids: string[];
+  counter_signals: string[];
+  unknowns: string[];
+  next_watch: string[];
+}
+
+export interface NewsAxisCandidate {
+  label: string;
+  item_ids: string[];
+  rationale: string;
+}
+
 interface NewsEditionBase {
-  schema_version: 'aoi.news.edition.v1';
+  schema_version: 'aoi.news.edition.v1' | 'aoi.news.edition.v2';
+  /** v2 only */
+  headline_ja?: string;
+  /** v2 only */
+  axes?: NewsAxis[];
+  /** v2 only */
+  axis_candidates?: NewsAxisCandidate[];
   edition_id: string;
   edition_date: string;
   publication_status: NewsPublicationStatus;

@@ -1,0 +1,382 @@
+{
+  "schema_version": "aoi.news.edition.v2",
+  "edition_id": "2026-07-20-0900",
+  "edition_date": "2026-07-20",
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-07-20T09:00:00+09:00",
+  "publication_status": "review-only",
+  "generated_at": "2026-07-20T09:00:00+09:00",
+  "published_at": "2026-07-20T09:00:00+09:00",
+  "title": "検証用 AOIFUTURE News: 4軸v2表示",
+  "dek": "本番公開を意図しない契約検証専用サンプル。v2の軸ブロック表示を確認するため、既存の選定を再構成した。",
+  "edition_note": "同じ8件を、4つの問いに対する仮説の動きとして読み直す。",
+  "headline_ja": "価値は計算資源と運用契約へ寄り、評価への信頼は一段下がった",
+  "items": [
+    {
+      "aoi_note": "汎用ロボットに向けた移動判断の共通部品を、用途別の追加学習でどう使い分けるか考えられる。",
+      "caveat": "成果はNVIDIAによる評価。実機の安全性や未知の環境での成績を保証しない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "nvidia-alpamayo-robotics-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:34.071739+09:00",
+      "published_at": "2026-12-03T00:00:00Z",
+      "role": "lead",
+      "selection_reason": "汎用ロボットに向けた移動判断の共通部品を、用途別の追加学習でどう使い分けるか考えられる。",
+      "source_domain": "developer.nvidia.com",
+      "source_fact": "NVIDIAは、映像と自然言語の指示から移動経路の目標点を予測する20億パラメータのAlpamayo 2 Edgeを紹介した。人型ロボットやオフロードへの適応手順も示している。",
+      "source_kind": "release",
+      "source_title": "NVIDIA、ロボットの移動判断に使うAlpamayo 2 Edgeを公開",
+      "source_url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+      "title": "NVIDIA、ロボットの移動判断に使うAlpamayo 2 Edgeを公開",
+      "topics": [
+        "models",
+        "research",
+        "open-source"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:34.071739+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "エージェント導入を、各社の既存業務と監督手順に合わせて実証する事例となる。",
+      "caveat": "実証計画の発表であり、コスト削減や安全性の成果が確定したわけではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "uk-india-ai-pilots-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:34.883108+09:00",
+      "published_at": "2026-12-03T00:00:00Z",
+      "role": "major",
+      "selection_reason": "エージェント導入を、各社の既存業務と監督手順に合わせて実証する事例となる。",
+      "source_domain": "www.gov.uk",
+      "source_fact": "英国政府は英国のAI企業4社がインドの企業と組み、金融などの現場でAIエージェントや業務用ツールを試す計画を発表した。",
+      "source_kind": "official",
+      "source_title": "英国とインド、業務でAIエージェントを試す共同実証へ",
+      "source_url": "https://www.gov.uk/government/news/british-ai-innovators-team-up-with-leading-indian-tech-firms-to-put-ai-to-work",
+      "title": "英国とインド、業務でAIエージェントを試す共同実証へ",
+      "topics": [
+        "agents",
+        "policy"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:34.883108+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "高度なモデルの需要がどの職種で伸びるかを、実際の利用傾向から考える材料になる。",
+      "caveat": "同社のBusiness・Enterprise利用者を対象とした観察研究で、他社や全産業への外挿と因果解釈はできない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "openai-frontier-demand-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:36.079805+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "major",
+      "selection_reason": "高度なモデルの需要がどの職種で伸びるかを、実際の利用傾向から考える材料になる。",
+      "source_domain": "openai.com",
+      "source_fact": "OpenAIの企業利用データの分析では、対象のアクティブユーザー1人当たりの高度な推論モデルへの週次リクエストが4月下旬から11月下旬に3.5倍になった。",
+      "source_kind": "paper",
+      "source_title": "OpenAI調査、企業で高度な推論モデルへの利用が拡大",
+      "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+      "title": "OpenAI調査、企業で高度な推論モデルへの利用が拡大",
+      "topics": [
+        "research",
+        "models"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:36.079805+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "公共調達で小規模事業者の技術を現場で検証する仕組みに注目できる。",
+      "caveat": "採択段階の発表で、両事業の運用成績はまだ示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "uk-sovereign-ai-contracts-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:35.863208+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "公共調達で小規模事業者の技術を現場で検証する仕組みに注目できる。",
+      "source_domain": "www.gov.uk",
+      "source_fact": "英国政府はSovereign AIの研究開発調達で、Aronditeの防衛向けAI統合とDoublewordの推論コスト削減を採択した。",
+      "source_kind": "official",
+      "source_title": "英国、国産AIの調達事業で防衛と推論基盤の2件を採択",
+      "source_url": "https://www.gov.uk/government/news/british-ai-to-strengthen-defence-and-cut-government-costs",
+      "title": "英国、国産AIの調達事業で防衛と推論基盤の2件を採択",
+      "topics": [
+        "policy",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:35.863208+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "既存CRMをエージェントにつなぐ際の権限と承認の境界を考えられる。",
+      "caveat": "プラグインはベータ提供。利用可能な機能はプランと管理者設定に依存する。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "openai-salesforce-dots-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:36.236428+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "既存CRMをエージェントにつなぐ際の権限と承認の境界を考えられる。",
+      "source_domain": "openai.com",
+      "source_fact": "OpenAIはSalesforceプラグインのベータ版にMarketing CloudとRevenue Cloudの作業を加え、継続タスクを担うdotsとの連携を案内した。",
+      "source_kind": "release",
+      "source_title": "OpenAIとSalesforce、営業・マーケティング向け連携を拡張",
+      "source_url": "https://openai.com/index/expanding-our-salesforce-partnership/",
+      "title": "OpenAIとSalesforce、営業・マーケティング向け連携を拡張",
+      "topics": [
+        "agents",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:36.236428+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "完成物を見て、生成AIが制作工程のどこを助けたかを具体的に検討できる。",
+      "caveat": "選定された制作例であり、一般的な制作速度や品質を示す比較実験ではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "google-gemini-builders-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:38.227268+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "完成物を見て、生成AIが制作工程のどこを助けたかを具体的に検討できる。",
+      "source_domain": "blog.google",
+      "source_fact": "GoogleはGemini 4シリーズを用いた14件の制作例を紹介し、立体的な地球、光学実験室、対話型シミュレーションなどを挙げた。",
+      "source_kind": "official",
+      "source_title": "Google、Gemini 4を使った立体表現や対話ツールの制作例を紹介",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/",
+      "title": "Google、Gemini 4を使った立体表現や対話ツールの制作例を紹介",
+      "topics": [
+        "creative-ai",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:38.227268+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "チームのAI利用費をモデル別の実測で把握し、運用判断につなげられる。",
+      "caveat": "対象プランと権限に条件があり、収集開始前の期間は値がゼロになる。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "github-ai-usage-tokens-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:40.978241+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "チームのAI利用費をモデル別の実測で把握し、運用判断につなげられる。",
+      "source_domain": "github.blog",
+      "source_fact": "GitHubはAIクレジットの利用APIに、入出力・画像・キャッシュの6種類のトークン数を追加した。",
+      "source_kind": "release",
+      "source_title": "GitHub、AI利用APIでモデル別のトークン内訳を提供",
+      "source_url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "title": "GitHub、AI利用APIでモデル別のトークン内訳を提供",
+      "topics": [
+        "tools",
+        "models"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:40.978241+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "削除要求への応答評価と、敵対的な再抽出への耐性を分けて確認する必要がある。",
+      "caveat": "11月30日公表の背景Brief。特定のモデル・設定での実験であり、法的な削除要件の充足を判定しない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "microsoft-unlearning-evaluation-v2fx",
+      "language": "en",
+      "observed_at": "2026-12-04T00:53:40.576732+09:00",
+      "published_at": "2026-11-30T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "削除要求への応答評価と、敵対的な再抽出への耐性を分けて確認する必要がある。",
+      "source_domain": "www.microsoft.com",
+      "source_fact": "Microsoft Researchは6手法を比較し、標準評価で忘却したように見えるモデルでも敵対的な質問で対象情報が再び現れるケースを報告した。",
+      "source_kind": "paper",
+      "source_title": "Microsoft Research、モデルの「忘却」を敵対的な質問で再評価",
+      "source_url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "title": "Microsoft Research、モデルの「忘却」を敵対的な質問で再評価",
+      "topics": [
+        "security",
+        "research"
+      ],
+      "verification": {
+        "checked_at": "2026-12-04T00:53:40.576732+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "description": "基盤モデルの能力と提供・適応の条件。",
+      "id": "models",
+      "label_en": "Models",
+      "label_ja": "モデル"
+    },
+    {
+      "description": "自律的に作業するエージェントの設計・評価・統制。",
+      "id": "agents",
+      "label_en": "Agents",
+      "label_ja": "エージェント"
+    },
+    {
+      "description": "開発・業務・運用を支える実装と道具、実行基盤。",
+      "id": "tools",
+      "label_en": "Tools",
+      "label_ja": "ツール"
+    },
+    {
+      "description": "攻撃・防御・脆弱性と安全設計。",
+      "id": "security",
+      "label_en": "Security",
+      "label_ja": "セキュリティ"
+    },
+    {
+      "description": "能力・評価・基盤に関する研究開発。",
+      "id": "research",
+      "label_en": "Research",
+      "label_ja": "研究"
+    },
+    {
+      "description": "公開されたモデル・基盤と利用条件。",
+      "id": "open-source",
+      "label_en": "Open Source",
+      "label_ja": "オープンソース"
+    },
+    {
+      "description": "利用規則・標準・制度とその運用。",
+      "id": "policy",
+      "label_en": "Policy",
+      "label_ja": "政策・統制"
+    },
+    {
+      "description": "創作・文化資料とAIの関わり。",
+      "id": "creative-ai",
+      "label_en": "Creative AI",
+      "label_ja": "クリエイティブAI"
+    }
+  ],
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "label": "価値はどこに移るか",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "hypothesis": "価値はモデル単体の性能より、推論の利用量と費用の管理に移る",
+      "movement": "strengthened",
+      "movement_reason": "大手の需要開示、トークン利用量の公開、政府の調達契約がそろい、価値がモデル単体から計算資源と運用契約へ移る兆候が重なった。",
+      "item_ids": [
+        "openai-frontier-demand-v2fx",
+        "github-ai-usage-tokens-v2fx",
+        "uk-sovereign-ai-contracts-v2fx"
+      ],
+      "counter_signals": [
+        "検証用fixtureの反証シグナル。"
+      ],
+      "unknowns": [
+        "検証用fixtureの未確定事項。"
+      ],
+      "next_watch": [
+        "検証用fixtureの次に見る点。"
+      ]
+    },
+    {
+      "axis_id": "work-learning",
+      "label": "AIと仕事・学習",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "hypothesis": "エージェントは既存の業務手順・権限・承認の枠の中に組み込まれて広がる",
+      "movement": "unchanged",
+      "movement_reason": "業務パイロットと開発者向け施策は続いたが、成果指標の公開はなく、仕事や学習の形が変わったと判断できる材料は増えていない。",
+      "item_ids": [
+        "uk-india-ai-pilots-v2fx",
+        "openai-salesforce-dots-v2fx",
+        "google-gemini-builders-v2fx"
+      ],
+      "counter_signals": [
+        "検証用fixtureの反証シグナル。"
+      ],
+      "unknowns": [
+        "検証用fixtureの未確定事項。"
+      ],
+      "next_watch": [
+        "検証用fixtureの次に見る点。"
+      ]
+    },
+    {
+      "axis_id": "eval-trust",
+      "label": "評価は信頼できるか",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "hypothesis": "標準的な評価で安全性・能力を実用上十分に測れている",
+      "movement": "weakened",
+      "movement_reason": "アンラーニング評価の研究で、既存の評価手法が消去済みとみなした知識を復元できる例が示され、評価への信頼を下げる材料になった。",
+      "item_ids": [
+        "microsoft-unlearning-evaluation-v2fx"
+      ],
+      "counter_signals": [
+        "検証用fixtureの反証シグナル。"
+      ],
+      "unknowns": [
+        "検証用fixtureの未確定事項。"
+      ],
+      "next_watch": [
+        "検証用fixtureの次に見る点。"
+      ]
+    },
+    {
+      "axis_id": "china-open-models",
+      "label": "中国のオープンなモデル",
+      "core_question": "中国発のオープンウェイトのモデルは、世界の開発や業務で標準的な選択肢になるのか",
+      "hypothesis": "性能とライセンスの両面で、実用の第一候補になる場面が増える",
+      "movement": "unchanged",
+      "movement_reason": "この版では中国発のオープンモデルに関する一次情報を選定していないため、仮説は据え置く。",
+      "item_ids": [],
+      "counter_signals": [],
+      "unknowns": [
+        "検証用fixtureの未確定事項。"
+      ],
+      "next_watch": [
+        "検証用fixtureの次に見る点。"
+      ]
+    }
+  ],
+  "axis_candidates": [
+    {
+      "label": "AIは物理世界のどこから実用になるか",
+      "item_ids": [
+        "nvidia-alpamayo-robotics-v2fx"
+      ],
+      "rationale": "ロボティクス向けモデルの公開が続いており、既存4軸のどれにも収まらない問いとして候補に置く。"
+    }
+  ]
+}
