@@ -1,0 +1,383 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "hypothesis": "価値はモデル単体の性能より、推論の利用量と費用の管理に移る",
+      "item_ids": [
+        "mlx-serve-december-release",
+        "splash-december-release",
+        "agentcore-fleet-cost"
+      ],
+      "label": "価値はどこに移るか",
+      "movement": "unchanged",
+      "movement_reason": "今回の資料は関連する動きを示すが、仮説全体の方向を判定できる比較証拠はない。",
+      "next_watch": [
+        "公式の追跡データと独立検証を確認する。"
+      ],
+      "unknowns": [
+        "導入規模と独立した実測効果は未確認。"
+      ]
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "hypothesis": "エージェントは既存の業務手順・権限・承認の枠の中に組み込まれて広がる",
+      "item_ids": [
+        "video-project-workflow",
+        "microsoft-legal-aid-pilot",
+        "diffusion-novelty-reward"
+      ],
+      "label": "AIと仕事・学習",
+      "movement": "unchanged",
+      "movement_reason": "今回の資料は関連する動きを示すが、仮説全体の方向を判定できる比較証拠はない。",
+      "next_watch": [
+        "公式の追跡データと独立検証を確認する。"
+      ],
+      "unknowns": [
+        "導入規模と独立した実測効果は未確認。"
+      ]
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "hypothesis": "標準的な評価で安全性・能力を実用上十分に測れている",
+      "item_ids": [
+        "agent-benchmark-practice",
+        "cisa-cryptography-joint-statement"
+      ],
+      "label": "評価は信頼できるか",
+      "movement": "unchanged",
+      "movement_reason": "今回の資料は関連する動きを示すが、仮説全体の方向を判定できる比較証拠はない。",
+      "next_watch": [
+        "公式の追跡データと独立検証を確認する。"
+      ],
+      "unknowns": [
+        "導入規模と独立した実測効果は未確認。"
+      ]
+    },
+    {
+      "axis_id": "china-open-models",
+      "core_question": "中国発のオープンウェイトのモデルは、世界の開発や業務で標準的な選択肢になるのか",
+      "counter_signals": [],
+      "hypothesis": "性能とライセンスの両面で、実用の第一候補になる場面が増える",
+      "item_ids": [
+        "unsloth-qwen4-release"
+      ],
+      "label": "中国のオープンなモデル",
+      "movement": "unchanged",
+      "movement_reason": "今回の資料は関連する動きを示すが、仮説全体の方向を判定できる比較証拠はない。",
+      "next_watch": [
+        "公式の追跡データと独立検証を確認する。"
+      ],
+      "unknowns": [
+        "導入規模と独立した実測効果は未確認。"
+      ]
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-05T18:53:31+09:00",
+  "dek": "動画制作の編集可能性と評価設計を深掘りし、オープンなモデル、セキュリティ、公共領域の更新を短報で追う。",
+  "edition_date": "2026-12-05",
+  "edition_id": "2026-12-05-1850",
+  "edition_note": "一次資料9件。深掘り3件、短報6件。12月1日公表のAWSは文脈枠。研究結果と導入成果を混同しない。",
+  "generated_at": "2026-12-05T18:53:31+09:00",
+  "headline_ja": "動画制作と評価設計が進む一方、AI導入には権限・費用・実測の確認が残る。",
+  "items": [
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "プレプリントの著者報告。データ規模は成果物の品質や権利処理を保証しない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "video-project-workflow",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-03T12:50:09Z",
+      "role": "lead",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、素材作成と編集を専門化した構成要素を使い、編集可能な動画プロジェクトを生成するPRProducerを提案。CreativePRには注釈付き動画プロジェクト10,504件が含まれると報告した。",
+      "source_kind": "paper",
+      "source_title": "PRProducer: Automated Video Creation with a Human-Like Creative Workflow",
+      "source_url": "https://arxiv.org/abs/2612.05608",
+      "title": "編集可能な動画制作を組み立てる研究",
+      "topics": [
+        "creative-ai",
+        "research"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "プレプリント。個々の既存ベンチマークすべてに欠陥があるとの主張ではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "agent-benchmark-practice",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-03T00:00:00Z",
+      "role": "major",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らはエージェントベンチマークのタスク・検証器・結果の妥当性を点検し、不完全な検証器、実行環境の抜け穴、データ汚染、統計検定不足を論点として挙げる。",
+      "source_kind": "paper",
+      "source_title": "[2612.05127] How to Create a Benchmark: Benchmark Best Practices in the Agentic Era",
+      "source_url": "https://arxiv.org/abs/2612.05127",
+      "title": "エージェント評価の作り方を問い直す",
+      "topics": [
+        "research",
+        "security",
+        "agents"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "ベータ版。対応範囲・速度・ライセンス条件は使用するモデルと環境ごとに確認が必要。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "unsloth-qwen4-release",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-04T06:30:35Z",
+      "role": "major",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "github.com",
+      "source_fact": "Unslothの公式リリースはv0.1.929-betaを「Qwen4 is here!」と題して公開した。",
+      "source_kind": "release",
+      "source_title": "Release Qwen4 is here! · unslothai/unsloth · GitHub",
+      "source_url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta",
+      "title": "UnslothがQwen4対応のベータ版を公開",
+      "topics": [
+        "open-source",
+        "models"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "声明の詳細な技術評価や運用影響までは本短報で検証していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "cisa-cryptography-joint-statement",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "www.cisa.gov",
+      "source_fact": "CISAが暗号技術とサイバーセキュリティ能力の最近の進展について共同声明を公開した。",
+      "source_kind": "advisory",
+      "source_title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities | CISA",
+      "source_url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "title": "暗号とサイバー能力の進展に関する共同声明",
+      "topics": [
+        "security",
+        "policy"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "試行計画であり、支援品質・アクセス改善の成果を示すものではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "microsoft-legal-aid-pilot",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-02T00:00:00Z",
+      "role": "brief",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "blogs.microsoft.com",
+      "source_fact": "MicrosoftとLegal Services CorporationがAIを用いた法的支援の1年間の試行を発表した。",
+      "source_kind": "official",
+      "source_title": "Legal Services Corporation and Microsoft announce one-year AI legal aid pilot - Microsoft On the Issues",
+      "source_url": "https://blogs.microsoft.com/on-the-issues/2026/12/02/legal-services-corporation-and-microsoft-announce-one-year-ai-legal-aid-pilot/",
+      "title": "法的支援へのAI導入を1年間試す",
+      "topics": [
+        "policy",
+        "agents"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "見出しに挙げた機能の実装範囲や実機性能は未検証。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "mlx-serve-december-release",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-04T05:40:17Z",
+      "role": "brief",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "github.com",
+      "source_fact": "mlx-serveの公式v26.12.1リリースはQwen4、Ming-Image、HeartMuLa Songs、LoRAアダプターをリリース見出しに挙げる。",
+      "source_kind": "release",
+      "source_title": "Release v26.12.1 — Qwen4, Ming-Image, HeartMuLa Songs, LoRA Adapters · ddalcu/mlx-serve · GitHub",
+      "source_url": "https://github.com/ddalcu/mlx-serve/releases/tag/v26.12.1",
+      "title": "mlx-serveの新リリースが画像・音楽モデルを掲げる",
+      "topics": [
+        "open-source",
+        "models",
+        "creative-ai"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "変更内容と利用条件の詳細はこの短報では確認していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "splash-december-release",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-04T05:54:16Z",
+      "role": "watch",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "github.com",
+      "source_fact": "incoai/splashの公式リリースページにSplash 1.7.6が公開された。",
+      "source_kind": "release",
+      "source_title": "Release Splash 1.7.6 · incoai/splash · GitHub",
+      "source_url": "https://github.com/incoai/splash/releases/tag/1.7.6",
+      "title": "Splash 1.7.6が公開",
+      "topics": [
+        "open-source",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "プレプリントであり、人間による創作評価や著作権上の適合性は確立していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "diffusion-novelty-reward",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-03T18:58:47Z",
+      "role": "brief",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らはモデル由来の知覚的新規性を報酬とし、KLペナルティを加える拡散モデルの微調整を提案し、合成設定とテキスト画像生成設定で実験した。",
+      "source_kind": "paper",
+      "source_title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+      "source_url": "https://arxiv.org/abs/2612.06302",
+      "title": "生成画像の新規性を報酬に組み込む研究",
+      "topics": [
+        "creative-ai",
+        "research"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "aoi_note": "発表内容と実運用で検証が必要な条件を分けて読む。",
+      "caveat": "12月1日発表の文脈枠。費用削減の実測値や提供地域はこの短報で検証していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "agentcore-fleet-cost",
+      "language": "en",
+      "observed_at": "2026-12-05T18:53:31+09:00",
+      "published_at": "2026-12-01T00:00:00Z",
+      "role": "watch",
+      "selection_reason": "公開された一次資料から新規の動きを確認した。",
+      "source_domain": "aws.amazon.com",
+      "source_fact": "AWSはAmazon Bedrock AgentCoreで個々のエージェントと群全体のコスト可視化、および低コストの評価機能を発表した。",
+      "source_kind": "official",
+      "source_title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations - AWS",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "title": "エージェント群の費用を可視化するAgentCore更新",
+      "topics": [
+        "agents",
+        "tools"
+      ],
+      "verification": {
+        "checked_at": "2026-12-05T18:53:31+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-05T18:53:31+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "AIの制作・評価・運用に現れた新しい選択肢",
+  "topics": [
+    {
+      "id": "creative-ai",
+      "label_ja": "創作AI"
+    },
+    {
+      "id": "research",
+      "label_ja": "研究"
+    },
+    {
+      "id": "security",
+      "label_ja": "安全性"
+    },
+    {
+      "id": "agents",
+      "label_ja": "エージェント"
+    },
+    {
+      "id": "open-source",
+      "label_ja": "オープンソース"
+    },
+    {
+      "id": "models",
+      "label_ja": "モデル"
+    },
+    {
+      "id": "policy",
+      "label_ja": "政策"
+    },
+    {
+      "id": "tools",
+      "label_ja": "ツール"
+    }
+  ]
+}
