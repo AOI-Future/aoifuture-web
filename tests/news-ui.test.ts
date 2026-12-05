@@ -142,6 +142,10 @@ describe('AOIFUTURE News public loader', () => {
     laterIdentity.edition_date = catalog.editions[0].edition_date;
     laterIdentity.items = laterIdentity.items.map((signal) => ({ ...signal, id: `${signal.id}-later` }));
     laterIdentity.items.forEach((signal) => { signal.context_ids = []; });
+    // v2 Editions reference items from axes/axis_candidates; keep those references in step with the renamed IDs.
+    const laterId = (id: string) => `${id}-later`;
+    laterIdentity.axes?.forEach((axis) => { axis.item_ids = axis.item_ids.map(laterId); });
+    laterIdentity.axis_candidates?.forEach((candidate) => { candidate.item_ids = candidate.item_ids.map(laterId); });
     laterIdentity.topics = structuredClone(catalog.editions[0].topics);
     const isolated = validateNewsCatalog([catalog.editions[0], laterIdentity], [], 'review');
     expect(isolated.editions.map((item) => item.edition_id)).toEqual([laterIdentity.edition_id, catalog.editions[0].edition_id]);
