@@ -1,0 +1,25 @@
+[
+  {
+    "changed_signal_ids": [
+      "agent-benchmark-practice",
+      "agentcore-fleet-cost",
+      "cisa-cryptography-joint-statement",
+      "diffusion-novelty-reward",
+      "microsoft-legal-aid-pilot",
+      "mlx-serve-december-release",
+      "splash-december-release",
+      "unsloth-qwen4-release",
+      "video-project-workflow"
+    ],
+    "edition_date": "2026-12-05",
+    "edition_id": "2026-12-05-1850",
+    "edition_url": "https://aoifuture.com/news/2026-12-05-1850/",
+    "event_id": "aoi-news-2026-12-05-1850-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-05T18:53:31+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "動画制作の編集可能性と評価設計を深掘りし、オープンなモデル、セキュリティ、公共領域の更新を短報で追う。",
+    "title": "AIの制作・評価・運用に現れた新しい選択肢"
+  }
+]
