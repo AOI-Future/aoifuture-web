@@ -171,7 +171,7 @@ export function toVdom(node) {
   };
 }
 
-async function renderCard(edition, key) {
+export async function renderCardSvg(edition, key) {
   const size = sizes[key];
   const qr = await QRCode.toDataURL(`https://aoifuture.com/news/${edition.edition_id}/`, {
     margin: 1,
@@ -182,12 +182,24 @@ async function renderCard(edition, key) {
   const svg = await satori(dom, {
     width: size.width,
     height: size.height,
+    // Outline all text with the bundled fonts; rasterization needs no host fonts.
+    embedFont: true,
     fonts: [
       { name: 'Noto Sans JP', data: font, weight: 400, style: 'normal' },
       { name: 'Noto Sans JP', data: fontBold, weight: 700, style: 'normal' },
     ],
   });
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: size.width } }).render().asPng();
+  return svg;
+}
+
+async function renderCard(edition, key) {
+  const size = sizes[key];
+  const svg = await renderCardSvg(edition, key);
+  const png = new Resvg(svg, {
+    fitTo: { mode: 'width', value: size.width },
+    // Loading the OS font database per card dominates builds on font-rich hosts.
+    font: { loadSystemFonts: false },
+  }).render().asPng();
   const outPath = join(outDir, `${edition.edition_id}-${key}.png`);
   writeFileSync(outPath, png);
   console.log(`generated ${outPath}`);
