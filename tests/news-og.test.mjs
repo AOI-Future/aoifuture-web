@@ -1,12 +1,24 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildDom, toVdom } from '../scripts/generate-news-og.mjs';
+import { Resvg } from '@resvg/resvg-js';
+import { buildDom, toVdom, sizes, renderCardSvg } from '../scripts/generate-news-og.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const edition = JSON.parse(readFileSync(join(root, 'src/content/news/editions/2026-09-27-0550.json'), 'utf8'));
 
 describe('news OG share card generator', () => {
+  it.each(Object.entries(sizes))('renders %s identically without host fonts', async (key, size) => {
+    const svg = await renderCardSvg(edition, key);
+    // Japanese and Latin glyphs must be outlines before host fonts can be skipped.
+    expect(svg).not.toMatch(/<text\b/);
+    expect(svg).toContain('<path');
+    const options = { fitTo: { mode: 'width', value: size.width } };
+    const original = new Resvg(svg, options).render().asPng();
+    const optimized = new Resvg(svg, { ...options, font: { loadSystemFonts: false } }).render().asPng();
+    expect(optimized.equals(original)).toBe(true);
+  }, 30_000);
+
   it('builds a flex-safe vdom tree with brand, verified badge, URL and QR', () => {
     const dom = toVdom(buildDom({ edition, width: 1200, height: 630, qrDataUrl: 'data:image/png;base64,AAA' }));
     expect(dom.type).toBe('div');
