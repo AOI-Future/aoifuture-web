@@ -5,7 +5,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /consulting
 
 # AI Search Crawlers - Welcome on main site, blocked on /consulting
 User-agent: GPTBot
