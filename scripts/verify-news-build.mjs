@@ -4,6 +4,7 @@ import { renderRollingFeed, validateRevisionEvents } from './news-contract/rolli
 import { validatePublicCatalog } from './news-contract/validator.mjs';
 import { scanPublicNewsTree } from './news-bridge/public-content-privacy.mjs';
 import { resolveNewsPublicationMode } from '../src/lib/news/publication-mode.mjs';
+import { NEWS_ASSETS_PREFIX } from '../src/lib/news/origin.mjs';
 
 const clientRoot = resolve(process.argv[2] ?? 'dist/client');
 const expectedMode = process.argv[3];
@@ -106,7 +107,7 @@ for (const [relativePath, expectedCanonical, expectedType] of routes) {
       }
     } catch (cause) { failures.push(`${relativePath}: JSON-LD invalid (${cause.message})`); }
   }
-  for (const [, href] of html.matchAll(/<link\b[^>]*\bhref=["']([^"']+\.css)["'][^>]*>/gi)) cssPaths.add(join(clientRoot, href.replace(/^\//, '')));
+  for (const [, href] of html.matchAll(/<link\b[^>]*\bhref=["']([^"']+\.css)["'][^>]*>/gi)) cssPaths.add(join(clientRoot, (href.startsWith(`${NEWS_ASSETS_PREFIX}/`) ? href.slice(NEWS_ASSETS_PREFIX.length) : href).replace(/^\//, '')));
 }
 for (const route of hiddenRoutes) if (existsSync(join(clientRoot, route))) failures.push(`${route}: hidden route leaked`);
 

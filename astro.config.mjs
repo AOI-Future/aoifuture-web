@@ -9,6 +9,7 @@ import vercel from '@astrojs/vercel';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { resolveNewsPublicationMode } from './src/lib/news/publication-mode.mjs';
+import { NEWS_ASSETS_PREFIX } from './src/lib/news/origin.mjs';
 
 const newsMode = resolveNewsPublicationMode(process.env.VERCEL_ENV);
 const reviewOnlyNewsPaths = new Set();
@@ -22,6 +23,10 @@ if (newsMode === 'production') {
     if (context.publication_status !== 'public') reviewOnlyNewsPaths.add(`/news/context/${context.slug}/`);
   }
 }
+
+// The VPS news-origin build (NEWS_ORIGIN_BUILD=1) serves its hashed assets from /news/_origin/,
+// so they travel through the same /news/* rewrite and never collide with Vercel's own /_astro/.
+const newsOriginBuild = process.env.NEWS_ORIGIN_BUILD === '1';
 
 // https://astro.build/config
 export default defineConfig({
@@ -37,6 +42,7 @@ export default defineConfig({
   },
 
   devToolbar: { enabled: false },
+  ...(newsOriginBuild ? { build: { assetsPrefix: NEWS_ASSETS_PREFIX } } : {}),
   output: 'server',
   adapter: vercel()
 });
