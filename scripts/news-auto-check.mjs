@@ -7,7 +7,7 @@
 // violation. Modes:
 //   skip     - the PR touches no News path: the workflow ends here (seconds, no npm ci).
 //   failover - the PR carries the `news-failover` label: it may change only origin.json and the
-//              News rewrite block of vercel.json, exactly as scripts/news-origin-switch.mjs does.
+//              News routes of vercel.json, exactly as scripts/news-origin-switch.mjs does.
 //   news     - any other PR touching News paths: the workflow runs npm ci + test:news.
 // Automated publication labels (news-auto, news-retract, news-correct) are reserved for F3 and
 // fail closed until that phase extends this check.
@@ -47,8 +47,9 @@ export function checkFailover(files, base, head) {
   if (!originErrors.length) {
     if (head.origin.origin_url !== base.origin.origin_url) errors.push('news-failover must not change origin_url');
     if (head.origin.serve_from === base.origin.serve_from) errors.push('news-failover must change serve_from');
-    const expected = switchOrigin(base, head.origin.serve_from);
-    if (JSON.stringify(expected.vercel) !== JSON.stringify(head.vercel)) {
+    let expected;
+    try { expected = switchOrigin(base, head.origin.serve_from); } catch (error) { errors.push(`base vercel.json: ${error.message}`); }
+    if (expected && JSON.stringify(expected.vercel) !== JSON.stringify(head.vercel)) {
       errors.push('vercel.json differs from the output of news-origin-switch on the base branch');
     }
   }
@@ -61,7 +62,11 @@ export function decide({ files, labels, base, head }) {
   if (labels.includes('news-failover')) return { mode: 'failover', errors: checkFailover(files, base, head) };
   if (!touchesNews(files)) return { mode: 'skip', errors: [] };
   const errors = [];
-  if (head && !originConsistent(head)) errors.push('origin.json and vercel.json News rewrites disagree (use news-origin-switch)');
+  if (head) {
+    try {
+      if (!originConsistent(head)) errors.push('origin.json and vercel.json News routes disagree (use news-origin-switch)');
+    } catch (error) { errors.push(`vercel.json: ${error.message}`); }
+  }
   return { mode: 'news', errors };
 }
 

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   NEWS_ASSETS_PREFIX,
+  ORIGIN_AUTH_ENV,
+  ORIGIN_AUTH_HEADER,
   originConsistent,
   switchOrigin,
   validateOrigin,
@@ -14,11 +16,16 @@ const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url
 const current = { origin, vercel };
 
 describe('news origin config', () => {
-  it('ships serve_from=vercel with a consistent vercel.json (F1a: no rewrite yet)', () => {
+  it('ships serve_from=vercel with a consistent vercel.json (F1a: no News route yet)', () => {
     expect(validateOrigin(origin)).toEqual([]);
     expect(origin.serve_from).toBe('vercel');
     expect(originConsistent(current)).toBe(true);
-    expect(vercel.rewrites ?? []).toEqual([]);
+    expect(vercel.routes.filter((rule) => rule.dest)).toEqual([]);
+  });
+
+  it('uses the routes form only (Vercel rejects routes next to headers/rewrites/redirects)', () => {
+    for (const key of ['headers', 'rewrites', 'redirects', 'cleanUrls', 'trailingSlash']) expect(key in vercel).toBe(false);
+    expect(() => switchOrigin({ origin, vercel: { ...vercel, headers: [] } }, 'vps')).toThrow(/routes only/);
   });
 
   it('rejects unknown keys, bad targets and non-origin URLs', () => {
@@ -31,13 +38,34 @@ describe('news origin config', () => {
   it('switches to vps and back without touching unrelated config', () => {
     const vps = switchOrigin(current, 'vps');
     expect(vps.origin.serve_from).toBe('vps');
-    expect(vps.vercel.rewrites[0]).toEqual({ source: '/news', destination: `${new URL(origin.origin_url).origin}/news/` });
-    expect(vps.vercel.rewrites[1].source).toBe('/news/:path*');
-    expect(vps.vercel.headers.at(-1).headers).toEqual([{ key: 'x-vercel-enable-rewrite-caching', value: '0' }]);
+    const base = new URL(origin.origin_url).origin;
+    expect(vps.vercel.routes[0].src).toBe('/news');
+    expect(vps.vercel.routes[0].dest).toBe(`${base}/news/`);
+    expect(vps.vercel.routes[1]).toMatchObject({ src: '/news/(.*)', dest: `${base}/news/$1` });
+    for (const rule of vps.vercel.routes.slice(0, 2)) {
+      expect(rule.headers).toEqual({ 'x-vercel-enable-rewrite-caching': '0' });
+      expect(rule.continue).toBeUndefined();
+    }
+    expect(vps.vercel.routes.slice(2)).toEqual(vercel.routes);
     expect(originConsistent(vps)).toBe(true);
     expect(switchOrigin(vps, 'vps')).toEqual(vps);
     const back = switchOrigin(vps, 'vercel');
     expect(back).toEqual(current);
+  });
+
+  it('sets the origin auth header from the Vercel environment on every News route (Q15)', () => {
+    const vps = switchOrigin(current, 'vps');
+    for (const rule of vps.vercel.routes.filter((r) => r.dest)) {
+      expect(rule.transforms).toEqual([{
+        type: 'request.headers',
+        op: 'set',
+        target: { key: ORIGIN_AUTH_HEADER },
+        args: `$${ORIGIN_AUTH_ENV}`,
+        env: [ORIGIN_AUTH_ENV],
+      }]);
+    }
+    // the secret itself never appears in the repository config
+    expect(JSON.stringify(vps.vercel)).not.toMatch(/[0-9a-f]{32}/);
   });
 
   it('detects a hand-edited rewrite that disagrees with origin.json', () => {
@@ -88,6 +116,9 @@ describe('news-auto check', () => {
     expect(checkFailover(failoverFiles, vps, vps)).toContain('news-failover must change serve_from');
     const moved = { origin: { ...vps.origin, origin_url: 'https://evil.example', serve_from: 'vercel' }, vercel: switchOrigin(vps, 'vercel').vercel };
     expect(checkFailover(failoverFiles, vps, moved)).toContain('news-failover must not change origin_url');
+    const noAuth = switchOrigin(current, 'vps');
+    noAuth.vercel = { ...noAuth.vercel, routes: noAuth.vercel.routes.map(({ transforms, ...rule }) => rule) };
+    expect(checkFailover(failoverFiles, current, noAuth)).toContain('vercel.json differs from the output of news-origin-switch on the base branch');
   });
 
   it('fails closed on publication labels before F3', () => {

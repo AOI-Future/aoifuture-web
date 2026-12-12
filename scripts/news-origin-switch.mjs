@@ -15,7 +15,7 @@ const write = (path, value) => writeFileSync(path, `${JSON.stringify(value, null
 
 if (args.includes('--check')) {
   if (!originConsistent({ origin, vercel })) {
-    console.error(`origin.json (serve_from=${origin.serve_from}) and vercel.json rewrites disagree; run news-origin-switch --to ${origin.serve_from}`);
+    console.error(`origin.json (serve_from=${origin.serve_from}) and vercel.json News routes disagree; run news-origin-switch --to ${origin.serve_from}`);
     process.exit(1);
   }
   console.log(`news origin consistent: serve_from=${origin.serve_from}`);

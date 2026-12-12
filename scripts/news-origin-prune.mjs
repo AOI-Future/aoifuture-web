@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Runs after `astro build`. When /news/ is served from the VPS (origin.json serve_from=vps), the
-// Vercel deployment must not contain News files: Vercel serves a static file before it applies
-// vercel.json rewrites (verified on a preview deployment, 2026-12-12), so a shipped News page
-// would shadow the rewrite to the VPS.
+// Vercel deployment must not contain News files. Vercel serves a static file before it applies
+// vercel.json `rewrites` (verified on a preview deployment, 2026-12-12); the News routes now come
+// first in `routes`, and this prune keeps a shipped News page from ever shadowing the VPS.
 //
 // Only prunes on Vercel (VERCEL=1). Local builds, CI (check:news-public) and the VPS origin
 // build (NEWS_ORIGIN_BUILD=1) keep the News pages.
