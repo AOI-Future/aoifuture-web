@@ -1,0 +1,5 @@
+{
+  "schema": "aoi.news.origin.v1",
+  "serve_from": "vercel",
+  "origin_url": "https://news-origin.apps.aoifuture.com"
+}
