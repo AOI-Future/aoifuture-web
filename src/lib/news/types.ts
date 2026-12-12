@@ -31,7 +31,8 @@ export interface NewsSignal {
   };
   source_fact: string;
   selection_reason: string;
-  aoi_note: string;
+  /** Optional since 2026-12-12: new editions omit AOI's note (kept in the private AOI Nexus). */
+  aoi_note?: string;
   /** v2: single AOI note. When present it replaces aoi_note/selection_reason on the page. */
   note?: string;
   caveat?: string;
@@ -58,9 +59,10 @@ export interface NewsAxis {
   axis_id: string;
   label: string;
   core_question: string;
-  hypothesis: string;
-  movement: NewsAxisMovement;
-  movement_reason: string;
+  /** Optional since 2026-12-12: hypotheses and their movement stay in the private AOI Nexus; older editions keep them. */
+  hypothesis?: string;
+  movement?: NewsAxisMovement;
+  movement_reason?: string;
   item_ids: string[];
   counter_signals: string[];
   unknowns: string[];

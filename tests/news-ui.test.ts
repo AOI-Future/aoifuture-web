@@ -151,3 +151,19 @@ describe('AOIFUTURE News public loader', () => {
     expect(isolated.editions.map((item) => item.edition_id)).toEqual([laterIdentity.edition_id, catalog.editions[0].edition_id]);
   });
 });
+
+describe('AOIFUTURE News Editions without AOI notes, hypotheses or movement', () => {
+  it('loads a v2 Edition that omits them (owner decision 2026-12-12: AOI Nexus only)', () => {
+    const catalog = loadNewsCatalog();
+    const v2 = catalog.editions.find((edition) => edition.schema_version === 'aoi.news.edition.v2');
+    expect(v2).toBeDefined();
+    const trimmed = structuredClone(v2!);
+    for (const item of trimmed.items) delete item.aoi_note;
+    for (const axis of trimmed.axes ?? []) { delete axis.hypothesis; delete axis.movement; delete axis.movement_reason; }
+    const others = catalog.editions.filter((edition) => edition.edition_id !== trimmed.edition_id);
+    const loaded = validateNewsCatalog([...others, trimmed], catalog.contexts);
+    const found = loaded.editions.find((edition) => edition.edition_id === trimmed.edition_id);
+    expect(found?.items.every((item) => item.aoi_note === undefined)).toBe(true);
+    expect(found?.axes?.every((axis) => axis.hypothesis === undefined && axis.movement === undefined)).toBe(true);
+  });
+});

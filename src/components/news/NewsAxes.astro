@@ -22,14 +22,14 @@ const candidatesAnchor = `${editionPrefix}-axis-candidates`;
 <section class="news-axes" aria-labelledby={`${editionPrefix}-axes-heading`} data-news-axes>
   <div class="news-section-heading">
     <p class="news-kicker">QUESTIONS THAT MOVED</p>
-    <h2 id={`${editionPrefix}-axes-heading`}>今日動いた問い</h2>
+    <h2 id={`${editionPrefix}-axes-heading`}>{axes.some((axis) => axis.movement) ? '今日動いた問い' : '今日の問い'}</h2>
   </div>
   <ul class="news-axes__board">
     {axes.map((axis) => (
       <li>
         <a href={`#${axisAnchor(axis.axis_id)}`}>
           <span>{axis.label}</span>
-          <span class={`news-axis-movement news-axis-movement--${axis.movement}`} data-axis-movement={axis.movement}>{movementLabel[axis.movement]}</span>
+          {axis.movement && <span class={`news-axis-movement news-axis-movement--${axis.movement}`} data-axis-movement={axis.movement}>{movementLabel[axis.movement]}</span>}
         </a>
       </li>
     ))}
@@ -47,11 +47,11 @@ const candidatesAnchor = `${editionPrefix}-axis-candidates`;
     <section class="news-axis" id={axisAnchor(axis.axis_id)} data-news-axis={axis.axis_id} aria-labelledby={`${axisAnchor(axis.axis_id)}-heading`}>
       <h3 id={`${axisAnchor(axis.axis_id)}-heading`}>
         {axis.label}
-        <span class={`news-axis-movement news-axis-movement--${axis.movement}`}>{movementLabel[axis.movement]}</span>
+        {axis.movement && <span class={`news-axis-movement news-axis-movement--${axis.movement}`}>{movementLabel[axis.movement]}</span>}
       </h3>
       <p class="news-axis__question">問い：{axis.core_question}</p>
-      <p class="news-axis__hypothesis">作業仮説：{axis.hypothesis}</p>
-      <p class="news-axis__reason">{axis.movement_reason}</p>
+      {axis.hypothesis && <p class="news-axis__hypothesis">作業仮説：{axis.hypothesis}</p>}
+      {axis.movement_reason && <p class="news-axis__reason">{axis.movement_reason}</p>}
       {axis.item_ids.length > 0 && (
         <>
           <h4>今日の材料</h4>
