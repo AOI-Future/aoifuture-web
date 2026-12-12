@@ -65,7 +65,7 @@ export function decide({ files, labels, base, head }) {
   return { mode: 'news', errors };
 }
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const readSide = (sha) => ({
   origin: JSON.parse(git('show', `${sha}:src/content/news/origin.json`)),
   vercel: JSON.parse(git('show', `${sha}:vercel.json`)),
