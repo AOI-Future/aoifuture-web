@@ -57,7 +57,8 @@ const showSelectionReason = Boolean(selectionReason)
   <details class="news-signal__details" data-news-order="details">
     <summary>Why this signal matters</summary>
     <section class="news-reading-note news-aoi-note" aria-labelledby={`${id}-note`}>
-      <h4 id={`${id}-note`}>AOIの見立て</h4>
+      {/* Editions from 2026-12-12 omit aoi_note (AOI Nexus only); then only the selection reason is shown. */}
+      <h4 id={`${id}-note`}>{aoiNote ? 'AOIの見立て' : '選んだ理由'}</h4>
       <p>{aoiNote || selectionReason}</p>
       <a class="news-policy-link" href="/news/editorial-policy/">選定方針</a>
     </section>
