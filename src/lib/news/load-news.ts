@@ -121,7 +121,7 @@ function validateEdition(value: unknown, index: number): NewsEdition {
     textList(item.topics, `${itemPath}.topics`);
     text(item.source_fact, `${itemPath}.source_fact`);
     text(item.selection_reason, `${itemPath}.selection_reason`);
-    text(item.aoi_note, `${itemPath}.aoi_note`);
+    if (item.aoi_note !== undefined) text(item.aoi_note, `${itemPath}.aoi_note`);
     if (item.note !== undefined) text(item.note, `${itemPath}.note`);
     text(item.role, `${itemPath}.role`);
     const verification = record(item.verification, `${itemPath}.verification`);
@@ -157,8 +157,10 @@ function validateEditionAxes(edition: Record<string, unknown>, path: string) {
     const axisPath = `${path}.axes[${axisIndex}]`;
     const axis = record(axisValue, axisPath);
     exactKeys(axis, AXIS_KEYS, axisPath);
-    for (const key of ['axis_id', 'label', 'core_question', 'hypothesis', 'movement_reason']) text(axis[key], `${axisPath}.${key}`);
-    if (!AXIS_MOVEMENTS.has(String(axis.movement))) throw new Error(`${axisPath}.movement is invalid`);
+    for (const key of ['axis_id', 'label', 'core_question']) text(axis[key], `${axisPath}.${key}`);
+    // Optional since 2026-12-12 (owner decision: hypotheses and movement stay in AOI Nexus); older editions keep them.
+    for (const key of ['hypothesis', 'movement_reason']) if (axis[key] !== undefined) text(axis[key], `${axisPath}.${key}`);
+    if (axis.movement !== undefined && !AXIS_MOVEMENTS.has(String(axis.movement))) throw new Error(`${axisPath}.movement is invalid`);
     textList(axis.item_ids, `${axisPath}.item_ids`).forEach((itemId) => {
       if (!itemIds.has(itemId)) throw new Error(`${axisPath}.item_ids references unknown item ${itemId}`);
       covered.add(itemId);

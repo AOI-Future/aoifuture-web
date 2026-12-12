@@ -231,7 +231,6 @@
         "context_ids",
         "source_fact",
         "selection_reason",
-        "aoi_note",
         "topics",
         "role",
         "verification"
@@ -298,7 +297,8 @@
           "$ref": "#/$defs/text500"
         },
         "aoi_note": {
-          "$ref": "#/$defs/text1000"
+          "$ref": "#/$defs/text1000",
+          "description": "Optional. AOI's note; new editions omit it (owner decision 2026-12-12, AOI Nexus only); older editions keep it."
         },
         "note": {
           "$ref": "#/$defs/text1000"
@@ -362,9 +362,6 @@
         "axis_id",
         "label",
         "core_question",
-        "hypothesis",
-        "movement",
-        "movement_reason",
         "item_ids",
         "counter_signals",
         "unknowns",
@@ -417,7 +414,8 @@
             "$ref": "#/$defs/text500"
           }
         }
-      }
+      },
+      "description": "Lens of the edition. hypothesis, movement and movement_reason are optional: since 2026-12-12 new editions omit them (owner decision: hypotheses and their movement stay in the private AOI Nexus); older editions keep them."
     },
     "axisCandidate": {
       "type": "object",

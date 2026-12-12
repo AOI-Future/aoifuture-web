@@ -454,6 +454,13 @@ describe('AOIFUTURE News v2 four-axis Edition contract', () => {
     expect(validateEditionSnapshot(empty).ok).toBe(false);
   });
 
+  it('accepts v2 Editions without AOI notes, hypotheses or movement (AOI Nexus only since 2026-12-12)', () => {
+    const value = v2Fixture();
+    for (const item of value.items) delete item.aoi_note;
+    for (const axis of value.axes) { delete axis.hypothesis; delete axis.movement; delete axis.movement_reason; }
+    expect(validateEditionSnapshot(value)).toEqual({ ok: true, errors: [] });
+  });
+
   it('rejects movements outside the allowed enum', () => {
     const value = v2Fixture();
     value.axes[0].movement = 'exploded';
