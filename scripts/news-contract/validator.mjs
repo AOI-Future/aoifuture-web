@@ -7,6 +7,7 @@ import receiptSchema from '../../schemas/aoi-news-source-read-v1.schema.json' wi
 import editionEventSchema from '../../schemas/aoi-news-edition-event-v1.schema.json' with { type: 'json' };
 import reviewCandidateSchema from '../../schemas/aoi-news-review-candidate-v1.schema.json' with { type: 'json' };
 import publicPromotionApprovalSchema from '../../schemas/aoi-news-public-promotion-approval-v1.schema.json' with { type: 'json' };
+import articleSchema from '../../schemas/aoi-news-article-v1.schema.json' with { type: 'json' };
 
 const schemas = {
   edition: editionSchema,
@@ -15,6 +16,7 @@ const schemas = {
   editionEvent: editionEventSchema,
   reviewCandidate: reviewCandidateSchema,
   publicPromotionApproval: publicPromotionApprovalSchema,
+  article: articleSchema,
 };
 
 const error = (code, path, message) => ({ code, path, message });
@@ -89,6 +91,8 @@ function validateSchemaNode(value, node, schema, path, errors) {
       return;
     }
     if (node.minimum !== undefined && value < node.minimum) errors.push(error('schema', path, `must be at least ${node.minimum}`));
+  } else if (node.type === 'boolean') {
+    if (typeof value !== 'boolean') errors.push(error('schema', path, 'must be a boolean'));
   } else if (node.type === 'string') {
     if (typeof value !== 'string') {
       errors.push(error('schema', path, 'must be a string'));
@@ -293,6 +297,114 @@ function checkEditionAxes(edition, path, errors) {
 export function validateEditionSnapshot(edition, path = '/edition') {
   const errors = [...validateDocument('edition', edition, path).errors];
   if (errors.length === 0) checkEdition(edition, path, errors);
+  return result(errors);
+}
+
+
+// ---- aoi.news.article.v1 (FSA news-renewal design §6.2, §16) ----------------------------------
+export const ARTICLE_V1 = 'aoi.news.article.v1';
+export const PRIMARY_SOURCE_KINDS = Object.freeze(['official', 'documentation', 'release', 'repository', 'paper', 'advisory', 'regulator']);
+export const ARTICLE_MIN_SITES = 3;
+const SECOND_LEVEL = new Set(['co', 'ac', 'or', 'ne', 'go', 'com', 'org', 'gov', 'edu', 'net', 'lg', 'ed']);
+// Registrable site, approximately (no public-suffix list): blog.example.com -> example.com, a.example.co.jp -> example.co.jp.
+export function siteOf(hostname) {
+  const labels = String(hostname).toLowerCase().replace(/\.$/, '').split('.').filter(Boolean);
+  if (labels[0] === 'www') labels.shift();
+  if (labels.length >= 3 && labels.at(-1).length === 2 && SECOND_LEVEL.has(labels.at(-2))) return labels.slice(-3).join('.');
+  return labels.slice(-2).join('.');
+}
+const CLAIM_MARKER = /\[(c\d{1,2})\]/g;
+export function articleParagraphs(body) {
+  const out = [];
+  for (const block of String(body).split(/\n\s*\n/)) {
+    const lines = /^\s*[-*] /.test(block) ? block.split('\n') : [block];
+    for (const line of lines) {
+      const text = line.trim();
+      if (text && !text.startsWith('#')) out.push(text);
+    }
+  }
+  return out;
+}
+const jstDate = (value) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(value));
+
+function checkArticle(article, path, errors) {
+  if (!validDate(article.article_id.slice(0, 10)) || jstDate(article.published_at) !== article.article_id.slice(0, 10)) {
+    errors.push(error('article_date_coherence', `${path}/article_id`, 'article_id must start with the JST date of published_at'));
+  }
+  if (Date.parse(article.updated_at) < Date.parse(article.published_at)) {
+    errors.push(error('article_time_order', `${path}/updated_at`, 'updated_at must not be earlier than published_at'));
+  }
+  if (!knownAxisIds.has(article.lens_id)) errors.push(error('unknown_axis', `${path}/lens_id`, `lens ${article.lens_id} is not defined in src/content/news/axes.json`));
+
+  const kind = article.change.kind;
+  const corrected = kind === 'corrected' || article.corrected_at || article.correction_note;
+  if (corrected && (kind !== 'corrected' || !article.corrected_at || !article.correction_note)) {
+    errors.push(error('correction_semantics', path, 'corrections require corrected_at, correction_note, and corrected change state'));
+  }
+  if (article.corrected_at && Date.parse(article.corrected_at) <= Date.parse(article.published_at)) {
+    errors.push(error('correction_time_order', `${path}/corrected_at`, 'corrected_at must be later than published_at'));
+  }
+  if (kind === 'withdrawn' && !article.change.note) errors.push(error('withdrawn_semantics', `${path}/change`, 'withdrawal requires a reason in change.note'));
+
+  const sourceIds = new Set();
+  const sites = new Set();
+  let primaries = 0;
+  article.sources.forEach((source, index) => {
+    const sourcePath = `${path}/sources/${index}`;
+    if (sourceIds.has(source.id)) errors.push(error('duplicate_source_id', `${sourcePath}/id`, `duplicate source ${source.id}`));
+    sourceIds.add(source.id);
+    checkPublicUrl(source.url, `${sourcePath}/url`, errors);
+    try {
+      if (normalizeSourceUrl(source.url) !== source.url) errors.push(error('url_not_normalized', `${sourcePath}/url`, 'known tracking parameters or fragments must be removed before validation'));
+      const host = new URL(source.url).hostname.toLowerCase();
+      if (host !== source.domain) errors.push(error('source_domain_mismatch', `${sourcePath}/domain`, 'domain must be derived from url'));
+      sites.add(siteOf(host));
+    } catch { /* Schema error already reports malformed input. */ }
+    if (source.primary && !PRIMARY_SOURCE_KINDS.includes(source.source_kind)) {
+      errors.push(error('primary_kind', `${sourcePath}/primary`, `a ${source.source_kind} source cannot be primary`));
+    } else if (source.primary) primaries += 1;
+  });
+  if (sites.size < ARTICLE_MIN_SITES) errors.push(error('article_independent_sources', `${path}/sources`, `at least ${ARTICLE_MIN_SITES} sources from different sites are required`));
+  if (primaries < 1) errors.push(error('article_primary_source', `${path}/sources`, 'at least one primary source is required'));
+
+  const claimIds = new Set();
+  const cited = new Set();
+  article.claims.forEach((claim, index) => {
+    const claimPath = `${path}/claims/${index}`;
+    if (claimIds.has(claim.id)) errors.push(error('duplicate_claim_id', `${claimPath}/id`, `duplicate claim ${claim.id}`));
+    claimIds.add(claim.id);
+    for (const sourceId of claim.source_ids) {
+      if (!sourceIds.has(sourceId)) errors.push(error('unresolved_source', `${claimPath}/source_ids`, `unknown source ${sourceId}`));
+      cited.add(sourceId);
+    }
+    claim.anchors.forEach((anchor, anchorIndex) => {
+      if (!claim.source_ids.includes(anchor.source_id)) {
+        errors.push(error('anchor_source', `${claimPath}/anchors/${anchorIndex}/source_id`, 'an anchor must point into one of the claim sources'));
+      }
+    });
+  });
+  article.sources.forEach((source, index) => {
+    if (!cited.has(source.id)) errors.push(error('uncited_source', `${path}/sources/${index}`, `source ${source.id} is not cited by any claim`));
+  });
+
+  if (/https?:\/\/|\]\(/i.test(article.body)) errors.push(error('body_link', `${path}/body`, 'body must not contain links or URLs; sources are listed in sources'));
+  const used = new Set();
+  articleParagraphs(article.body).forEach((paragraph, index) => {
+    const ids = [...paragraph.matchAll(CLAIM_MARKER)].map((match) => match[1]);
+    if (!ids.length) errors.push(error('uncited_paragraph', `${path}/body`, `paragraph ${index} cites no claim`));
+    for (const id of ids) {
+      if (!claimIds.has(id)) errors.push(error('unresolved_claim', `${path}/body`, `unknown claim ${id}`));
+      used.add(id);
+    }
+  });
+  article.claims.forEach((claim, index) => {
+    if (!used.has(claim.id)) errors.push(error('claim_not_in_body', `${path}/claims/${index}`, `claim ${claim.id} is not cited in body`));
+  });
+}
+
+export function validateArticle(article, path = '/article') {
+  const errors = [...validateDocument('article', article, path).errors];
+  if (errors.length === 0) checkArticle(article, path, errors);
   return result(errors);
 }
 
