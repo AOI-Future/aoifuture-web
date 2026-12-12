@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aoifuture.com/schemas/aoi-news-article-v1.schema.json",
+  "title": "AOIFUTURE News Article v1 (deep dive)",
+  "description": "One question explained from fetched sources: facts in body and claims, each citing sources. Body markers [cN] point at claims. No AOI view, hypothesis or confidence: those stay in the private AOI Nexus (owner decision, 2026-12-12).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "article_id",
+    "lens_id",
+    "theme",
+    "title",
+    "dek",
+    "question",
+    "body",
+    "claims",
+    "sources",
+    "caveats",
+    "published_at",
+    "updated_at",
+    "change",
+    "generated_by",
+    "publication_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "aoi.news.article.v1"
+    },
+    "article_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "lens_id": {
+      "$ref": "#/$defs/slug"
+    },
+    "theme": {
+      "$ref": "#/$defs/slug"
+    },
+    "title": {
+      "$ref": "#/$defs/text80"
+    },
+    "dek": {
+      "$ref": "#/$defs/text200"
+    },
+    "question": {
+      "$ref": "#/$defs/text200"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 200,
+      "maxLength": 8000,
+      "pattern": "^(?=[^<>]*\\S)[^<>]*$",
+      "description": "Markdown written by AOIFUTURE only: paragraphs, '## ' headings and '- ' lists; no links, URLs or HTML. Every paragraph cites claims as [c1]."
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+      }
+    },
+    "next_watch": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+      }
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "corrected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correction_note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "new",
+            "corrected",
+            "withdrawn"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+        }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent",
+        "version"
+      ],
+      "properties": {
+        "agent": {
+          "const": "mirai-kensakun"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.+-]{0,63}$"
+        }
+      }
+    },
+    "publication_status": {
+      "enum": [
+        "public",
+        "review-only"
+      ]
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "text80": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+    },
+    "text200": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+    },
+    "claimId": {
+      "type": "string",
+      "pattern": "^c[0-9]{1,2}$"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^s[0-9]{1,2}$"
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "source_ids",
+        "anchors"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claimId"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/sourceId"
+          }
+        },
+        "anchors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/anchor"
+          }
+        }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "text_start"
+      ],
+      "description": "Where the claim is in the source, as a text fragment (#:~:text=start,end); never the whole passage.",
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "text_start": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "text_end": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "title",
+        "publisher",
+        "domain",
+        "source_kind",
+        "primary",
+        "retrieved_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^(?=[^<>]*\\S)[^<>]*$"
+        },
+        "domain": {
+          "type": "string",
+          "pattern": "^[a-z0-9.-]+$",
+          "maxLength": 253
+        },
+        "source_kind": {
+          "enum": [
+            "official",
+            "documentation",
+            "release",
+            "repository",
+            "paper",
+            "advisory",
+            "regulator",
+            "original-reporting",
+            "analysis"
+          ]
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

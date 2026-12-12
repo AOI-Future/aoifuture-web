@@ -1,0 +1,103 @@
+{
+  "schema_version": "aoi.news.article.v1",
+  "article_id": "2026-12-13-eval-contamination",
+  "lens_id": "eval-trust",
+  "theme": "eval-contamination",
+  "title": "非本番の見本: ベンチマークの汚染をどう確かめるか",
+  "dek": "非本番の見本。3 つの資料から、評価データの汚染を確かめる方法の違いをまとめる。",
+  "question": "公開ベンチマークの汚染は、どこまで確かめられるのか？",
+  "body": "## 何が起きているか\n\n見本の資料 A は、評価データの一部が学習データに含まれていたと報告した。報告は、評価に使う問題と学習に使った文書を突き合わせた結果として示されている。[c1]\n\n資料 B は、検出の方法として n-gram の重なりを使った。文書の中で、同じ語の並びがどれだけ重なるかを数える方法で、手順が単純で再現しやすい。[c2]\n\n## 論点\n\n- 資料 C は、重なりだけでは言い換えを見落とすと指摘した。[c3]\n- 方法の違いで、結論が変わりうる。[c2][c3]",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "資料 A は評価データの一部が学習データに含まれていたと報告した。",
+      "source_ids": [
+        "s1"
+      ],
+      "anchors": [
+        {
+          "source_id": "s1",
+          "text_start": "part of the evaluation set",
+          "text_end": "training corpus"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "資料 B は n-gram の重なりで検出した。",
+      "source_ids": [
+        "s2"
+      ],
+      "anchors": [
+        {
+          "source_id": "s2",
+          "text_start": "n-gram overlap"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "資料 C は重なりだけでは言い換えを見落とすと指摘した。",
+      "source_ids": [
+        "s3"
+      ],
+      "anchors": [
+        {
+          "source_id": "s3",
+          "text_start": "paraphrased items are missed"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://example.com/papers/contamination",
+      "title": "Example contamination report",
+      "publisher": "Example Lab",
+      "domain": "example.com",
+      "source_kind": "paper",
+      "primary": true,
+      "retrieved_at": "2026-12-13T06:00:00+09:00"
+    },
+    {
+      "id": "s2",
+      "url": "https://docs.example.org/eval/overlap",
+      "title": "Overlap detection",
+      "publisher": "Example Org",
+      "domain": "docs.example.org",
+      "source_kind": "documentation",
+      "primary": true,
+      "retrieved_at": "2026-12-13T06:00:00+09:00"
+    },
+    {
+      "id": "s3",
+      "url": "https://news.example.net/2026/12/eval",
+      "title": "Why overlap is not enough",
+      "publisher": "Example News",
+      "domain": "news.example.net",
+      "source_kind": "analysis",
+      "primary": false,
+      "retrieved_at": "2026-12-13T06:00:00+09:00"
+    }
+  ],
+  "unknowns": [
+    "言い換えた問題をどこまで検出できるか。"
+  ],
+  "next_watch": [
+    "評価の作り手が検出の手順を公開するか。"
+  ],
+  "caveats": [
+    "非本番の見本。資料はすべて架空。"
+  ],
+  "published_at": "2026-12-13T06:30:00+09:00",
+  "updated_at": "2026-12-13T06:30:00+09:00",
+  "change": {
+    "kind": "new"
+  },
+  "generated_by": {
+    "agent": "mirai-kensakun",
+    "version": "news-article-1+abc1234.def567"
+  },
+  "publication_status": "review-only"
+}
