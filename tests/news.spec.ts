@@ -214,10 +214,11 @@ test('v2 Edition renders the headline and four-axis question blocks without chan
   await page.goto('/news/2026-07-20-0900/');
   await expect(page.locator('[data-news-headline]')).toHaveText('価値は計算資源と運用契約へ寄り、評価への信頼は一段下がった');
   const axes = page.locator('[data-news-axes]');
-  await expect(axes.getByRole('heading', { name: '今日動いた問い' })).toBeVisible();
+  await expect(axes.getByRole('heading', { name: '今日の問い' })).toBeVisible();
   await expect(axes.locator('[data-news-axis]')).toHaveCount(4);
-  await expect(axes.locator('[data-axis-movement="strengthened"]')).toHaveCount(1);
-  await expect(axes.locator('[data-axis-movement="weakened"]')).toHaveCount(1);
+  // Hypotheses and movement stay in AOI Nexus (owner decision 2026-12-13); the JSON keeps them, the page does not.
+  await expect(axes.locator('[data-axis-movement]')).toHaveCount(0);
+  await expect(axes.getByText('作業仮説', { exact: false })).toHaveCount(0);
   await expect(axes.locator('[data-news-axis-candidate]')).toHaveCount(1);
   const evidence = axes.locator('a[href="#edition-2026-07-20-0900-microsoft-unlearning-evaluation-v2fx"]');
   await expect(evidence).toHaveCount(1);
@@ -426,8 +427,10 @@ test('Signal cards have defined boundaries, semantic regions, and source-first o
     await expect(firstSignal.locator('[data-news-order="fact"], [data-news-order="details"], [data-news-order="metadata"]')).toHaveCount(3);
     await expect(firstSignal.locator('details summary')).toHaveCSS('min-height', '44px');
     await firstSignal.locator('summary').click();
-    await expect(firstSignal.getByText('AOIの見立て', { exact: true })).toBeVisible();
-    await expect(firstSignal.locator('.news-aoi-note')).toHaveCount(1);
+    // AOI's notes stay in AOI Nexus (owner decision 2026-12-13): only the selection reason is shown.
+    await expect(firstSignal.getByText('選んだ理由', { exact: true })).toBeVisible();
+    await expect(firstSignal.getByText('AOIの見立て', { exact: true })).toHaveCount(0);
+    await expect(firstSignal.locator('.news-aoi-note')).toHaveCount(0);
     await expect(firstSignal.getByText('Caveat', { exact: true })).toBeVisible();
   }
 });
