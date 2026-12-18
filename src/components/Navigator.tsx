@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { ReactNode } from 'react';
+import { SHOW_NEWS_LINKS } from '../config/site';
 
 // ---------------------------------------------------------------------------
 // Overlay navigation: menu items open readable information layers in place.
@@ -66,7 +67,9 @@ const SECTIONS: Section[] = [
   { id: 'sound-umwelt', label: 'SOUND UMWELT', sub: 'PROJECT', accent: 'cyan' },
   { id: 'apps', label: 'APPS', sub: 'APPS & GAMES', accent: 'cyan', href: '/apps' },
   { id: 'dispatch', label: 'DISPATCH', sub: 'MEDIA', accent: 'amber' },
-  { id: 'news', label: 'NEWS', sub: 'SOURCE DESK', accent: 'cyan' },
+  ...(SHOW_NEWS_LINKS
+    ? [{ id: 'news', label: 'NEWS', sub: 'SOURCE DESK', accent: 'cyan' } satisfies Section]
+    : []),
   { id: 'agent-security', label: 'AGENT.SECURITY', sub: 'FIELD MANUAL', accent: 'cyan' },
   { id: 'commission', label: 'WORK.COMMISSION', sub: 'SERVICE', accent: 'cyan' },
   { id: 'legal', label: 'LEGAL', sub: 'NOTICE', accent: 'cyan' },
