@@ -16,8 +16,16 @@ const shareText = [
   truncate(lead?.title ?? displayEditionTitle(edition.title), 60),
 ].join('\n');
 
-const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(canonical + '?utm_source=x&utm_medium=share&utm_campaign=edition-share')}`;
-const linkedinIntent = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical + '?utm_source=linkedin&utm_medium=share&utm_campaign=edition-share')}`;
+// UTM marks visits that come back from a shared link (Umami reads utm_* automatically, design §7.1).
+// utm_content carries the edition id so a share can be traced to the edition it came from.
+const sharedUrl = (source: string) => `${canonical}?${new URLSearchParams({
+  utm_source: source,
+  utm_medium: 'share',
+  utm_campaign: 'edition-share',
+  utm_content: edition.edition_id,
+})}`;
+const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(sharedUrl('x'))}`;
+const linkedinIntent = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(sharedUrl('linkedin'))}`;
 const summaryTitle = displayEditionTitle(edition.title);
 const summaryDek = edition.dek?.trim() ?? '';
 const summaryNote = edition.edition_note?.trim() ?? '';
@@ -43,7 +51,7 @@ const leadAnchor = lead ? `#edition-${edition.edition_id}-${lead.id}` : undefine
   </div>
 
   <div class="news-share__actions">
-    <a class="news-share__btn news-share__btn--x" href={xIntent} target="_blank" rel="noopener noreferrer">Xでシェア</a>
-    <a class="news-share__btn news-share__btn--li" href={linkedinIntent} target="_blank" rel="noopener noreferrer">LinkedInでシェア</a>
+    <a class="news-share__btn news-share__btn--x" href={xIntent} target="_blank" rel="noopener noreferrer" data-umami-event="share_click" data-umami-event-network="x" data-umami-event-edition={edition.edition_id}>Xでシェア</a>
+    <a class="news-share__btn news-share__btn--li" href={linkedinIntent} target="_blank" rel="noopener noreferrer" data-umami-event="share_click" data-umami-event-network="linkedin" data-umami-event-edition={edition.edition_id}>LinkedInでシェア</a>
   </div>
 </aside>

@@ -1,0 +1,19 @@
+---
+import analytics from '../../content/news/analytics.json';
+import origin from '../../content/news/origin.json';
+import { umamiTag, validateAnalytics } from '../../lib/news/analytics.mjs';
+import { validateOrigin } from '../../lib/news/origin.mjs';
+import type { NewsPublicationMode } from '../../lib/news/types';
+
+interface Props {
+  mode: NewsPublicationMode;
+}
+
+// JSON imports (not readFileSync): a path relative to this module breaks once Astro bundles it.
+const errors = [...validateAnalytics(analytics), ...validateOrigin(origin)];
+if (errors.length) throw new Error(`news analytics/origin config: ${errors.join('; ')}`);
+// Rendered only in the VPS origin build while /news/ is served from the VPS (see analytics.mjs).
+const tag = umamiTag({ analytics, origin, env: process.env, mode: Astro.props.mode });
+---
+
+{tag && <script is:inline defer {...tag}></script>}
