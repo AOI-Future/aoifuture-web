@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import LifeGame from '../components/LifeGame';
 
-const lastUpdated = '2026-07-14';
+const lastUpdated = '2026-12-19';
 ---
 
 <Layout title="Privacy Policy | Aoifuture">
@@ -102,6 +102,7 @@ const lastUpdated = '2026-07-14';
               <li>- IPアドレス、ブラウザ種別、OS、参照元URL</li>
               <li>- ページ閲覧履歴、滞在時間、クリック等の行動データ（Google Analytics / Vercel Analytics経由）</li>
               <li>- Cookie識別子（_ga、_gid 等）</li>
+              <li>- AOIFUTURE News（/news/）では、当方のサーバーのアクセスログと、Cookieを使わない閲覧計測（Umami）の記録（詳細は04）</li>
             </ul>
           </div>
           <div>
@@ -127,6 +128,7 @@ const lastUpdated = '2026-07-14';
           <p>- サービスの提供および改善</p>
           <p>- お問い合わせへの対応、セッションのご案内</p>
           <p>- ウェブサイトのアクセス状況の分析</p>
+          <p>- AOIFUTURE News の記事が読者およびAIエージェント・検索エンジンにどう読まれたかの計測と、記事の並びや題材の改善</p>
           <p>- サービスの安全性確保（不正アクセスの検出・防止）</p>
           <p>- 法令上の義務の履行</p>
         </div>
@@ -150,6 +152,18 @@ const lastUpdated = '2026-07-14';
           <div>
             <h3 class="text-cyan-400/80 text-sm mb-2">Vercel Analytics</h3>
             <p>ホスティングプロバイダーVercelが提供するパフォーマンス分析ツールです。ページ読み込み速度等の技術的な指標を収集します。</p>
+          </div>
+          <div id="news-analytics">
+            <h3 class="text-cyan-400/80 text-sm mb-2">AOIFUTURE News の閲覧計測（Umami、当方のサーバーで運用）</h3>
+            <p>AOIFUTURE News（/news/）のページでは、当方が自らのサーバーで運用するオープンソースの解析ツール Umami で閲覧を計測します。Cookieは使いません。ブラウザの「トラッキング拒否（Do Not Track）」が有効な場合は計測しません。</p>
+            <p class="mt-1">記録するもの: 閲覧したページ、参照元、URLのキャンペーン情報（utm_*）、ブラウザ・OS・端末の種類、言語、画面の大きさ、IPアドレスから推定した国・地域、シェアボタンと一次資料へのリンクのクリック。</p>
+            <p class="mt-1">IPアドレスは保存しません（国・地域の推定と、一定期間ごとに変わる値を混ぜた匿名の識別子の計算にだけ使います）。記録は第三者に提供せず、広告には使いません。保存期間は30日です（08）。</p>
+          </div>
+          <div>
+            <h3 class="text-cyan-400/80 text-sm mb-2">AOIFUTURE News のサーバーアクセスログ</h3>
+            <p>AOIFUTURE News（/news/）のページは当方のサーバーから配信しており、取得のたびに、日時、IPアドレス、取得したURL、応答の結果、User-Agent、参照元、言語の設定（Accept-Language）を記録します。Cookieは記録しません。</p>
+            <p class="mt-1">目的: AIエージェント・検索エンジンのクローラーによる記事の取得の計測、不正アクセスの検出・防止、障害への対応。</p>
+            <p class="mt-1">集計に取り込むときは、IPアドレスを日ごとに変わる値で不可逆な形（ハッシュ）に変えて保存します。元のログ（生ログ）は30日で削除します（08）。</p>
           </div>
           <div>
             <h3 class="text-cyan-400/80 text-sm mb-2">localStorage</h3>
@@ -208,6 +222,7 @@ const lastUpdated = '2026-07-14';
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Vercel Analytics</td><td class="pr-4">Vercel Inc.</td><td>パフォーマンス分析</td></tr>
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Google Fonts</td><td class="pr-4">Google LLC</td><td>フォント配信</td></tr>
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Vercel</td><td class="pr-4">Vercel Inc.</td><td>ホスティング・API処理</td></tr>
+                  <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Contabo（VPS）</td><td class="pr-4">Contabo GmbH</td><td>AOIFUTURE News の配信、アクセスログとUmamiの記録の保管（当方が運用するサーバー）</td></tr>
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Notion</td><td class="pr-4">Notion Labs, Inc.</td><td>お問い合わせ・初回相談の保管と対応管理</td></tr>
                   <tr><td class="py-2 pr-4">Cloudflare Turnstile（有効時）</td><td class="pr-4">Cloudflare, Inc.</td><td>不正送信の防止</td></tr>
                 </tbody>
@@ -258,6 +273,9 @@ const lastUpdated = '2026-07-14';
               </thead>
               <tbody class="text-cyan-400/70">
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">アクセスログ</td><td class="pr-4">14ヶ月（GA4デフォルト）</td><td>Google</td></tr>
+                <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">AOIFUTURE News のサーバーアクセスログ（生ログ・集計用の明細）</td><td class="pr-4">30日</td><td>当方のサーバー（Contabo）</td></tr>
+                <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">AOIFUTURE News の閲覧計測（Umamiの記録）</td><td class="pr-4">30日</td><td>当方のサーバー（Contabo）</td></tr>
+                <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">上記の集計（日・ページ・種類ごとの件数など、個人を識別できない形）</td><td class="pr-4">定めなし</td><td>当方のサーバー（Contabo）</td></tr>
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">お問い合わせ・初回相談（非アクティブ）</td><td class="pr-4">最終連絡から90日を目安に見直し・削除</td><td>Notion</td></tr>
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">初回相談（契約へ移行）</td><td class="pr-4">必要事項を顧客記録へ移した後、契約開始から30〜90日以内に元の受付を削除</td><td>Notion</td></tr>
 
@@ -297,7 +315,7 @@ const lastUpdated = '2026-07-14';
           <span class="text-cyan-400/40">10 //</span> 国際的なデータ移転
         </h2>
         <div class="text-cyan-400/70 font-mono text-xs leading-relaxed space-y-2">
-          <p>当方は日本国内で事業を運営していますが、利用する外部サービス（Google、Vercel、Notion、Cloudflare等）のサーバーが海外に所在し、国外で情報が処理・保管される場合があります。これらのサービスへのデータ移転は、各サービス提供者の契約および適切な保護措置に基づいて行われます。</p>
+          <p>当方は日本国内で事業を運営していますが、利用する外部サービス（Google、Vercel、Notion、Cloudflare、Contabo等）のサーバーが海外に所在し、国外で情報が処理・保管される場合があります。これらのサービスへのデータ移転は、各サービス提供者の契約および適切な保護措置に基づいて行われます。</p>
           <p>EEAからのデータ移転については、日本が欧州委員会より十分性認定を受けていることを根拠とします。</p>
         </div>
       </section>
