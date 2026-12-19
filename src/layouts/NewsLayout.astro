@@ -1,6 +1,7 @@
 ---
 import NewsDeskHeader from '../components/news/NewsDeskHeader.astro';
 import ConsentAnalytics from '../components/ConsentAnalytics.astro';
+import NewsUmami from '../components/news/NewsUmami.astro';
 import type { NewsPublicationMode } from '../lib/news/types';
 import '../styles/news.css';
 
@@ -48,6 +49,7 @@ const serializedJsonLd = JSON.stringify(jsonLd).replaceAll('<', '\\u003c');
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <script type="application/ld+json" set:html={serializedJsonLd}></script>
     <title>{title}</title>
+    <NewsUmami mode={mode} />
   </head>
   <body class="news-body">
     <a class="news-skip-link" href="#news-main">本文へ移動</a>
