@@ -11,20 +11,32 @@ import {
 import { pruneTargets, shouldPrune } from '../scripts/news-origin-prune.mjs';
 import { checkFailover, decide, touchesNews } from '../scripts/news-auto-check.mjs';
 
-const origin = JSON.parse(readFileSync(new URL('../src/content/news/origin.json', import.meta.url), 'utf8'));
-const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-const current = { origin, vercel };
+const shippedOrigin = JSON.parse(readFileSync(new URL('../src/content/news/origin.json', import.meta.url), 'utf8'));
+const shippedVercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const shipped = { origin: shippedOrigin, vercel: shippedVercel };
+// The tests below start from the "served by Vercel" form of the shipped config, so they pass in
+// both states the repository can be in: serve_from=vps (F1b) and serve_from=vercel (after a
+// news-failover PR, which runs no tests but must not leave main red).
+const current = switchOrigin(shipped, 'vercel');
+const { origin, vercel } = current;
 
 describe('news origin config', () => {
-  it('ships serve_from=vercel with a consistent vercel.json (F1a: no News route yet)', () => {
-    expect(validateOrigin(origin)).toEqual([]);
-    expect(origin.serve_from).toBe('vercel');
-    expect(originConsistent(current)).toBe(true);
+  it('ships a consistent origin.json / vercel.json pair', () => {
+    expect(validateOrigin(shippedOrigin)).toEqual([]);
+    expect(originConsistent(shipped)).toBe(true);
+    const proxied = shippedVercel.routes.filter((rule) => rule.dest);
+    if (shippedOrigin.serve_from === 'vps') {
+      // F1b: the two News routes come first, so Vercel proxies /news/* before its own files.
+      expect(shippedVercel.routes.slice(0, 2)).toEqual(proxied);
+      expect(proxied.map((rule) => rule.src)).toEqual(['/news', '/news/(.*)']);
+    } else {
+      expect(proxied).toEqual([]);
+    }
     expect(vercel.routes.filter((rule) => rule.dest)).toEqual([]);
   });
 
   it('uses the routes form only (Vercel rejects routes next to headers/rewrites/redirects)', () => {
-    for (const key of ['headers', 'rewrites', 'redirects', 'cleanUrls', 'trailingSlash']) expect(key in vercel).toBe(false);
+    for (const key of ['headers', 'rewrites', 'redirects', 'cleanUrls', 'trailingSlash']) expect(key in shippedVercel).toBe(false);
     expect(() => switchOrigin({ origin, vercel: { ...vercel, headers: [] } }, 'vps')).toThrow(/routes only/);
   });
 
