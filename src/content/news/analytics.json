@@ -1,7 +1,7 @@
 {
   "schema": "aoi.news.analytics.v1",
   "umami": {
-    "website_id": "",
+    "website_id": "498ca056-277a-44e4-a879-742dd6bee884",
     "script_src": "/news/_u/script.js",
     "host_url": "/news/_u",
     "domains": ["www.aoifuture.com", "aoifuture.com"]
