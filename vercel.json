@@ -7,6 +7,12 @@
       "headers": {
         "x-vercel-enable-rewrite-caching": "0"
       },
+      "missing": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
       "transforms": [
         {
           "type": "request.headers",
@@ -27,6 +33,12 @@
       "headers": {
         "x-vercel-enable-rewrite-caching": "0"
       },
+      "missing": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
       "transforms": [
         {
           "type": "request.headers",
