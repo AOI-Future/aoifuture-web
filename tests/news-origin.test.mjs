@@ -4,6 +4,7 @@ import {
   NEWS_ASSETS_PREFIX,
   ORIGIN_AUTH_ENV,
   ORIGIN_AUTH_HEADER,
+  PREVIEW_HOST_PATTERN,
   originConsistent,
   switchOrigin,
   validateOrigin,
@@ -56,6 +57,8 @@ describe('news origin config', () => {
     expect(vps.vercel.routes[1]).toMatchObject({ src: '/news/(.*)', dest: `${base}/news/$1` });
     for (const rule of vps.vercel.routes.slice(0, 2)) {
       expect(rule.headers).toEqual({ 'x-vercel-enable-rewrite-caching': '0' });
+      // previews (*.vercel.app) keep their own review build; custom domains go to the VPS
+      expect(rule.missing).toEqual([{ type: 'host', value: PREVIEW_HOST_PATTERN }]);
       expect(rule.continue).toBeUndefined();
     }
     expect(vps.vercel.routes.slice(2)).toEqual(vercel.routes);
@@ -92,11 +95,23 @@ describe('news origin config', () => {
 
 describe('news origin prune', () => {
   const vps = { ...origin, serve_from: 'vps' };
-  it('prunes only on Vercel builds when serving from the VPS', () => {
-    expect(shouldPrune({ VERCEL: '1' }, vps)).toBe(true);
-    expect(shouldPrune({ VERCEL: '1' }, origin)).toBe(false);
+  const prod = { VERCEL: '1', VERCEL_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'www.aoifuture.com' };
+  it('prunes only the aoifuture.com production deployment when serving from the VPS', () => {
+    expect(shouldPrune(prod, vps)).toBe(true);
+    expect(shouldPrune({ ...prod, VERCEL_PROJECT_PRODUCTION_URL: 'aoifuture.com' }, vps)).toBe(true);
+    expect(shouldPrune(prod, origin)).toBe(false);
     expect(shouldPrune({}, vps)).toBe(false);
-    expect(shouldPrune({ VERCEL: '1', NEWS_ORIGIN_BUILD: '1' }, vps)).toBe(false);
+    expect(shouldPrune({ ...prod, NEWS_ORIGIN_BUILD: '1' }, vps)).toBe(false);
+    expect(shouldPrune({ ...prod, VERCEL_ENV: 'preview' }, vps)).toBe(false); // previews keep review pages
+    expect(shouldPrune({ ...prod, VERCEL_PROJECT_PRODUCTION_URL: 'aoifuture-web-abc.vercel.app' }, vps)).toBe(false);
+    expect(shouldPrune({ ...prod, VERCEL_PROJECT_PRODUCTION_URL: 'evilaoifuture.com' }, vps)).toBe(false);
+  });
+
+  it('skips the VPS routes on preview hosts only', () => {
+    const re = new RegExp(`^${PREVIEW_HOST_PATTERN}$`);
+    expect(re.test('aoifuture-web-6gev-git-feat-x-aoifuture-projects.vercel.app')).toBe(true);
+    expect(re.test('www.aoifuture.com')).toBe(false);
+    expect(re.test('aoifuture.com')).toBe(false);
   });
   it('targets only News HTML trees', () => {
     for (const target of pruneTargets('/r')) expect(target.endsWith('/news')).toBe(true);
