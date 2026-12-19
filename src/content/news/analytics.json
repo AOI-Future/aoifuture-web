@@ -1,0 +1,9 @@
+{
+  "schema": "aoi.news.analytics.v1",
+  "umami": {
+    "website_id": "",
+    "script_src": "/news/_u/script.js",
+    "host_url": "/news/_u",
+    "domains": ["www.aoifuture.com", "aoifuture.com"]
+  }
+}
