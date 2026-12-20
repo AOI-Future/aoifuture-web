@@ -10,7 +10,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 5_000 },
   webServer: {
-    command: `npm run dev -- --host 127.0.0.1 --port ${NEWS_PORT}`,
+    command: `npm run dev -- --ignore-lock --host 127.0.0.1 --port ${NEWS_PORT}`,
     url: `http://127.0.0.1:${NEWS_PORT}/news/`,
     reuseExistingServer: false,
     timeout: 120_000,

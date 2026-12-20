@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 5_000 },
   webServer: {
-    command: 'CONSULTATION_NATIVE_FORM_ENABLED=true CONSULTATION_ALLOWED_ORIGINS=http://127.0.0.1:4327 npm run dev -- --host 127.0.0.1 --port 4327',
+    command: 'CONSULTATION_NATIVE_FORM_ENABLED=true CONSULTATION_ALLOWED_ORIGINS=http://127.0.0.1:4327 npm run dev -- --ignore-lock --host 127.0.0.1 --port 4327',
     url: 'http://127.0.0.1:4327/consulting/intake',
     reuseExistingServer: false,
     timeout: 120_000,
