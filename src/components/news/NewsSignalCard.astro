@@ -46,7 +46,7 @@ const selectionReason = normalizeNote(signal.selection_reason);
     <p>{signal.source_fact}</p>
   </section>
 
-  <a class="news-source-link" href={signal.source_url} data-news-order="action">
+  <a class="news-source-link" href={signal.source_url} data-news-order="action" data-umami-event="outbound_source_click" data-umami-event-domain={signal.source_domain} data-umami-event-edition={editionId}>
     Read the direct source <span aria-hidden="true">&gt;</span>
     <span class="news-source-link__title" lang={sourceLanguage}>{signal.source_title}</span>
   </a>

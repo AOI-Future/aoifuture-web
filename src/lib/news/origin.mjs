@@ -63,12 +63,19 @@ const originAuthTransform = () => ({
 // /news/* before it looks at its own files (the prune step still removes shipped News pages).
 // x-vercel-enable-rewrite-caching: 0 keeps the Vercel CDN from caching the origin's answers, so
 // every read reaches the VPS log (design §6.7 "キャッシュと数え方").
+//
+// Preview deployments (any *.vercel.app host) skip these routes and serve the News pages of their
+// own build, so News changes stay reviewable in review mode before publication; news-origin-prune
+// keeps those pages outside production. Only the custom domains (www.aoifuture.com) are proxied.
+// `missing` (not `has`) so that an unexpected production host still goes to the VPS.
+export const PREVIEW_HOST_PATTERN = '.*\\.vercel\\.app';
 export function newsRoutes(originUrl) {
   const base = new URL(originUrl).origin;
   const headers = { 'x-vercel-enable-rewrite-caching': '0' };
+  const missing = [{ type: 'host', value: PREVIEW_HOST_PATTERN }];
   return [
-    { src: '/news', dest: `${base}/news/`, headers, transforms: [originAuthTransform()] },
-    { src: '/news/(.*)', dest: `${base}/news/$1`, headers, transforms: [originAuthTransform()] },
+    { src: '/news', dest: `${base}/news/`, headers, missing, transforms: [originAuthTransform()] },
+    { src: '/news/(.*)', dest: `${base}/news/$1`, headers, missing, transforms: [originAuthTransform()] },
   ];
 }
 
