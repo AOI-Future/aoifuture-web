@@ -1,5 +1,5 @@
 import { validateRevisionEvents } from '../../../scripts/news-contract/rolling-feed.mjs';
-import { loadNewsCatalog } from './load-news';
+import { loadNewsCatalog, loadWithdrawnEditionRecords } from './load-news';
 import { resolveNewsPublicationMode } from './publication-mode.mjs';
 import type { NewsEditionEvent, NewsPublicationMode } from './types';
 
@@ -17,7 +17,8 @@ const events = Object.keys(eventModules)
   });
 
 const completeEditions = loadNewsCatalog('review').editions;
-const validation = validateRevisionEvents(events, completeEditions);
+// Events of a withdrawn Edition stay valid history but are never shown (the catalog excludes it).
+const validation = validateRevisionEvents(events, [...completeEditions, ...loadWithdrawnEditionRecords()]);
 if (!validation.ok) {
   throw new Error(`AOIFUTURE News reviewed event validation failed: ${validation.errors.map((entry: { code: string; path: string }) => `${entry.code} ${entry.path}`).join(', ')}`);
 }

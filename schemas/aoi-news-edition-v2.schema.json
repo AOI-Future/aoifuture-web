@@ -51,8 +51,10 @@
     "publication_status": {
       "enum": [
         "public",
-        "review-only"
-      ]
+        "review-only",
+        "withdrawn"
+      ],
+      "description": "withdrawn: a published Edition taken down (FSA news-renewal design §6.5). Its URL stays and shows only the withdrawal notice; it leaves the index, archive, RSS and sitemap. Requires withdrawn_at and withdrawal_note."
     },
     "generated_at": {
       "type": "string",
@@ -65,6 +67,15 @@
     "corrected_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "withdrawn_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Only with publication_status withdrawn; later than published_at."
+    },
+    "withdrawal_note": {
+      "$ref": "#/$defs/text500",
+      "description": "Only with publication_status withdrawn: the one public sentence explaining the withdrawal."
     },
     "title": {
       "$ref": "#/$defs/text200"

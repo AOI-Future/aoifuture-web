@@ -1,5 +1,6 @@
 import type {
   NewsCatalog,
+  NewsWithdrawnEdition,
   NewsContext,
   NewsEdition,
   NewsPublicationMode,
@@ -22,7 +23,7 @@ const EDITION_KEYS = new Set([
   'coverage_kind', 'coverage_start_at', 'coverage_end_at', 'coverage_observed_at',
   'publication_status', 'corrected_at', 'title', 'dek', 'edition_note', 'items', 'topics',
 ]);
-const EDITION_V2_KEYS = new Set([...EDITION_KEYS, 'headline_ja', 'axes', 'axis_candidates']);
+const EDITION_V2_KEYS = new Set([...EDITION_KEYS, 'headline_ja', 'axes', 'axis_candidates', 'withdrawn_at', 'withdrawal_note']);
 const AXIS_KEYS = new Set([
   'axis_id', 'label', 'core_question', 'hypothesis', 'movement', 'movement_reason',
   'item_ids', 'counter_signals', 'unknowns', 'next_watch',
@@ -97,7 +98,12 @@ function validateEdition(value: unknown, index: number): NewsEdition {
     || editionDate !== editionId.slice(0, 10)) {
     throw new Error(`${path} has an invalid Edition date`);
   }
-  if (!['public', 'review-only'].includes(String(edition.publication_status))) throw new Error(`${path}.publication_status is invalid`);
+  if (!['public', 'review-only', 'withdrawn'].includes(String(edition.publication_status))) throw new Error(`${path}.publication_status is invalid`);
+  if (edition.publication_status === 'withdrawn') {
+    if (!isV2) throw new Error(`${path}: only v2 Editions can be withdrawn`);
+    dateTime(edition.withdrawn_at, `${path}.withdrawn_at`);
+    text(edition.withdrawal_note, `${path}.withdrawal_note`);
+  }
   dateTime(edition.generated_at, `${path}.generated_at`);
   dateTime(edition.published_at, `${path}.published_at`);
   text(edition.title, `${path}.title`);
@@ -245,7 +251,12 @@ export function validateNewsCatalog(
   if (!contract.ok) {
     throw new Error(`AOIFUTURE News public contract validation failed: ${contract.errors.map((entry) => `${entry.code} ${entry.path}: ${entry.message}`).join('; ')}`);
   }
-  const completeEditions = editionsRaw.map(validateEdition).sort(compareNewsEditions);
+  // Withdrawn Editions (FSA news-renewal design §6.5) never take part in the catalog: not in the
+  // index, archive, RSS, contexts or sitemap, in either mode. Their URL shows a notice only
+  // (loadWithdrawnEditions).
+  const completeEditions = editionsRaw.map(validateEdition)
+    .filter((edition) => edition.publication_status !== 'withdrawn')
+    .sort(compareNewsEditions);
   const completeContexts = contextsRaw.map(validateContext).sort((a, b) => a.slug.localeCompare(b.slug));
   const editions = mode === 'production'
     ? completeEditions.filter((edition) => edition.publication_status === 'public')
@@ -298,6 +309,25 @@ export function loadNewsCatalog(
   const catalog = validateNewsCatalog(Object.values(editionModules), Object.values(contextModules), mode);
   catalogs.set(mode, catalog);
   return catalog;
+}
+
+/** Full withdrawn Editions (for event validation only; never rendered). */
+export function loadWithdrawnEditionRecords(): NewsEdition[] {
+  return Object.values(editionModules).map(validateEdition)
+    .filter((edition) => edition.publication_status === 'withdrawn');
+}
+
+/** What a withdrawn Edition's URL may still show: the date, the times and the public reason. */
+export function loadWithdrawnEditions(): NewsWithdrawnEdition[] {
+  return loadWithdrawnEditionRecords()
+    .map((edition) => ({
+      edition_id: edition.edition_id,
+      edition_date: edition.edition_date,
+      published_at: edition.published_at,
+      withdrawn_at: edition.withdrawn_at as string,
+      withdrawal_note: edition.withdrawal_note as string,
+    }))
+    .sort((a, b) => b.edition_id.localeCompare(a.edition_id));
 }
 
 export function getEditionById(

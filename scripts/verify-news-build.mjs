@@ -28,15 +28,19 @@ if (!catalogValidation.ok || !eventValidation.ok) {
   process.exit(1);
 }
 
+// Withdrawn Editions (FSA news-renewal §6.5) are never listed; their URL keeps a noindex notice.
+const withdrawnEditions = allEditions.filter((item) => item.publication_status === 'withdrawn');
+const listedEditions = allEditions.filter((item) => item.publication_status !== 'withdrawn');
 const visibleEditions = expectedMode === 'production'
-  ? allEditions.filter((item) => item.publication_status === 'public')
-  : allEditions;
+  ? listedEditions.filter((item) => item.publication_status === 'public')
+  : listedEditions;
 const visibleContexts = expectedMode === 'production'
   ? allContexts.filter((item) => item.publication_status === 'public')
   : allContexts;
 const visibleIds = new Set(visibleEditions.map((item) => item.edition_id));
 const visibleEvents = allEvents.filter((event) => visibleIds.has(event.edition_id));
-const hiddenEditions = allEditions.filter((item) => !visibleIds.has(item.edition_id));
+const withdrawnIds = new Set(withdrawnEditions.map((item) => item.edition_id));
+const hiddenEditions = allEditions.filter((item) => !visibleIds.has(item.edition_id) && !withdrawnIds.has(item.edition_id));
 const visibleContextIds = new Set(visibleContexts.map((item) => item.id));
 const hiddenContexts = allContexts.filter((item) => !visibleContextIds.has(item.id));
 
@@ -111,6 +115,23 @@ for (const [relativePath, expectedCanonical, expectedType] of routes) {
 }
 for (const route of hiddenRoutes) if (existsSync(join(clientRoot, route))) failures.push(`${route}: hidden route leaked`);
 
+// Withdrawn Editions: the notice page exists, is noindex, carries the public reason and nothing of
+// the Edition itself (title, dek, items, sources).
+const withdrawnTerms = (edition) => [
+  edition.title, edition.dek, edition.headline_ja,
+  ...edition.items.flatMap((signal) => [signal.title, signal.source_url, signal.source_title, signal.source_fact]),
+].filter((term) => typeof term === 'string' && term.length >= 4);
+for (const edition of withdrawnEditions) {
+  const relativePath = `news/${edition.edition_id}/index.html`;
+  const path = join(clientRoot, relativePath);
+  if (!existsSync(path)) { failures.push(`${relativePath}: withdrawn notice page is missing`); continue; }
+  const html = readFileSync(path, 'utf8');
+  if (!html.includes('name="robots" content="noindex, nofollow"')) failures.push(`${relativePath}: withdrawn page must be noindex`);
+  if (!html.includes(`href="https://aoifuture.com/news/${edition.edition_id}/"`)) failures.push(`${relativePath}: withdrawn page canonical missing`);
+  if (!html.includes('data-news-withdrawal-note')) failures.push(`${relativePath}: withdrawal notice missing`);
+  for (const term of withdrawnTerms(edition)) if (html.includes(term)) failures.push(`${relativePath}: withdrawn content leaked (${term.slice(0, 40)})`);
+}
+
 const feedPath = join(clientRoot, 'news/feed.xml');
 if (!existsSync(feedPath)) failures.push('news/feed.xml: missing');
 else {
@@ -129,7 +150,7 @@ for (const violation of scanPublicNewsTree(join(clientRoot, 'news'))) {
 const sitemapFiles = walk(clientRoot).filter((path) => /sitemap.*\.xml$/.test(path));
 const sitemap = sitemapFiles.map((path) => readFileSync(path, 'utf8')).join('\n');
 for (const [, canonical] of routes) if (!sitemap.includes(canonical)) failures.push(`sitemap: missing ${canonical}`);
-for (const route of hiddenRoutes) {
+for (const route of [...hiddenRoutes, ...withdrawnEditions.map((edition) => `news/${edition.edition_id}/index.html`)]) {
   const url = `https://aoifuture.com/${route.replace(/index\.html$/, '')}`;
   if (sitemap.includes(url)) failures.push(`sitemap: hidden URL leaked ${url}`);
 }
@@ -151,7 +172,10 @@ if (expectedMode === 'production') {
       ...edition.items.flatMap((signal) => [signal.title, signal.source_url, signal.source_title]),
     ]),
     ...hiddenContexts.flatMap((context) => [context.id, context.slug, context.title]),
-    ...allEvents.filter((event) => !visibleIds.has(event.edition_id)).flatMap((event) => [event.event_id, event.title, event.summary, event.edition_url]),
+    ...allEvents.filter((event) => !visibleIds.has(event.edition_id)).flatMap((event) => [event.event_id, event.title, event.summary,
+      // a withdrawn Edition's own URL is its notice page's canonical
+      ...(withdrawnIds.has(event.edition_id) ? [] : [event.edition_url])]),
+    ...withdrawnEditions.flatMap(withdrawnTerms),
   ].filter((term) => typeof term === 'string' && term.length >= 4 && !visibleTerms.has(term));
   const publicArtifacts = walk(clientRoot).filter((path) => /(?:\/news\/.*\.(?:html|xml)|sitemap.*\.xml)$/.test(path));
   const publicArtifactContents = publicArtifacts.map((path) => [path, readFileSync(path, 'utf8')]);
@@ -177,4 +201,4 @@ if (failures.length) {
   console.error(JSON.stringify({ ok: false, mode: expectedMode, failures }, null, 2));
   process.exit(1);
 }
-console.log(JSON.stringify({ ok: true, mode: expectedMode, routes: routes.length, hiddenRoutes: hiddenRoutes.length, feedItems: visibleEvents.length, fontAssets: fontAssets.length, fontBytes }, null, 2));
+console.log(JSON.stringify({ ok: true, mode: expectedMode, routes: routes.length, hiddenRoutes: hiddenRoutes.length, withdrawn: withdrawnEditions.length, feedItems: visibleEvents.length, fontAssets: fontAssets.length, fontBytes }, null, 2));

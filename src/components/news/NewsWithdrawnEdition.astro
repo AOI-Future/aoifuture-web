@@ -1,0 +1,31 @@
+---
+// The page a withdrawn Edition keeps at its URL (FSA news-renewal design §6.5): the date, the
+// publication and withdrawal times and the one public sentence. No title, items or sources.
+import type { NewsPublicationMode, NewsWithdrawnEdition } from '../../lib/news/types';
+
+interface Props {
+  withdrawn: NewsWithdrawnEdition;
+  mode: NewsPublicationMode;
+}
+
+const { withdrawn, mode } = Astro.props;
+const formatDate = (value: string) => new Intl.DateTimeFormat('ja-JP', {
+  dateStyle: 'long',
+  timeStyle: 'short',
+  timeZone: 'Asia/Tokyo',
+}).format(new Date(value));
+---
+
+<article class="news-edition news-edition--withdrawn" data-news-withdrawn={withdrawn.edition_id}>
+  <header class="news-edition__header">
+    <p class="news-kicker">EDITION <time datetime={withdrawn.edition_date}>{withdrawn.edition_date} JST</time></p>
+    {mode === 'review' && <p class="news-sample-label news-sample-label--hero">EDITORIAL REVIEW PREVIEW</p>}
+    <h1>この号は取り下げました</h1>
+    <p class="news-dek" data-news-withdrawal-note>{withdrawn.withdrawal_note}</p>
+    <dl class="news-edition__meta">
+      <div><dt>Published</dt><dd><time datetime={withdrawn.published_at}>{formatDate(withdrawn.published_at)} JST</time></dd></div>
+      <div><dt>Withdrawn</dt><dd><time datetime={withdrawn.withdrawn_at}>{formatDate(withdrawn.withdrawn_at)} JST</time></dd></div>
+    </dl>
+  </header>
+  <p>取り下げた号の本文と出典は表示しません。取り下げの考え方は<a href="/news/editorial-policy/">編集方針</a>をご覧ください。最新の号は<a href="/news/">AOIFUTURE News</a>にあります。</p>
+</article>

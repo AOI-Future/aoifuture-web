@@ -46,6 +46,17 @@ export function buildEditorialPolicyMetadata() {
   });
 }
 
+// A withdrawn Edition keeps its URL with a notice only (FSA news-renewal design §6.5).
+export function buildWithdrawnEditionMetadata(withdrawn) {
+  return schema('WebPage', {
+    name: `AOIFUTURE News ${withdrawn.edition_date}版（取り下げ）`,
+    description: withdrawn.withdrawal_note,
+    url: `${ORIGIN}/news/${withdrawn.edition_id}/`,
+    datePublished: withdrawn.published_at,
+    dateModified: withdrawn.withdrawn_at,
+  });
+}
+
 export function buildIndexMetadata(catalog) {
   return schema('CollectionPage', {
     name: 'AOIFUTURE News',

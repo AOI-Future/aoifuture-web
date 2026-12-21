@@ -148,8 +148,10 @@ describe('news-auto check', () => {
     expect(checkFailover(failoverFiles, current, noAuth)).toContain('vercel.json differs from the output of news-origin-switch on the base branch');
   });
 
-  it('fails closed on publication labels before F3', () => {
-    expect(decide({ files: [], labels: ['news-auto'], base: current, head: current }).errors.length).toBe(1);
+  it('keeps news-correct reserved and rejects conflicting labels (F3)', () => {
+    expect(decide({ files: [], labels: ['news-correct'], base: current, head: current }).errors.length).toBe(1);
+    expect(decide({ files: [], labels: ['news-auto', 'news-retract'], base: current, head: current }).errors[0]).toMatch(/conflicting/);
+    expect(decide({ files: [], labels: ['news-auto', 'news-failover'], base: current, head: current }).errors[0]).toMatch(/conflicting/);
   });
 
   it('flags inconsistent origin config on ordinary News PRs', () => {

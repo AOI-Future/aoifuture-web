@@ -184,10 +184,24 @@ function checkPublicUrl(value, path, errors, { sameOrigin = false } = {}) {
   if (sameOrigin && url.origin !== 'https://aoifuture.com') errors.push(error('image_not_same_origin', path, 'image must use the AOIFUTURE public origin'));
 }
 
+// A withdrawn Edition (FSA news-renewal design §6.5) keeps its URL with a notice only.
+// withdrawn_at and withdrawal_note belong to that state and to no other.
+export function checkWithdrawal(edition, path, errors) {
+  const withdrawn = edition.publication_status === 'withdrawn';
+  for (const key of ['withdrawn_at', 'withdrawal_note']) {
+    if (withdrawn && !Object.hasOwn(edition, key)) errors.push(error('withdrawal_semantics', `${path}/${key}`, 'a withdrawn Edition requires withdrawn_at and withdrawal_note'));
+    if (!withdrawn && Object.hasOwn(edition, key)) errors.push(error('withdrawal_semantics', `${path}/${key}`, `${key} is only allowed on a withdrawn Edition`));
+  }
+  if (withdrawn && edition.withdrawn_at && Date.parse(edition.withdrawn_at) <= Date.parse(edition.published_at)) {
+    errors.push(error('withdrawal_time_order', `${path}/withdrawn_at`, 'withdrawn_at must be later than published_at'));
+  }
+}
+
 function checkEdition(edition, path, errors) {
   if (!validEditionId(edition.edition_id) || edition.edition_date !== edition.edition_id.slice(0, 10)) {
     errors.push(error('edition_date_coherence', `${path}/edition_date`, 'edition_date must equal the valid calendar prefix of edition_id'));
   }
+  checkWithdrawal(edition, path, errors);
   const hasStart = Object.hasOwn(edition, 'coverage_start_at');
   const hasEnd = Object.hasOwn(edition, 'coverage_end_at');
   const hasObserved = Object.hasOwn(edition, 'coverage_observed_at');
@@ -514,12 +528,16 @@ export function validatePublicCatalog(editions, contexts) {
       if (!contextMap.has(contextId)) errors.push(error('unresolved_context_reference', `${path}/context_ids/${index}`, `unknown Context ${contextId}`));
     });
   }
+  const withdrawnEditionSignals = new Set(validEditions
+    .filter(({ edition }) => edition.publication_status === 'withdrawn')
+    .flatMap(({ edition }) => edition.items.map((signal) => signal.id)));
   for (const { context, path } of contextMap.values()) {
     const currentIds = new Set(context.supporting_signal_ids);
     context.supporting_signal_ids.forEach((signalId, index) => {
       const signal = signalMap.get(signalId)?.signal;
       if (!signal) errors.push(error('unresolved_signal_reference', `${path}/supporting_signal_ids/${index}`, `unknown Signal ${signalId}`));
       else if (signal.verification.status === 'withdrawn') errors.push(error('withdrawn_current_support', `${path}/supporting_signal_ids/${index}`, 'withdrawn Signal cannot be current support'));
+      else if (withdrawnEditionSignals.has(signalId)) errors.push(error('withdrawn_current_support', `${path}/supporting_signal_ids/${index}`, 'a Signal of a withdrawn Edition cannot be current support'));
     });
     const historicalIds = new Set();
     context.revisions.forEach((revision, revisionIndex) => revision.evidence_signal_ids.forEach((signalId, evidenceIndex) => {
