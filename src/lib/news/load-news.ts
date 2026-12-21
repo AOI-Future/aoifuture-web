@@ -254,7 +254,9 @@ export function validateNewsCatalog(
   // Withdrawn Editions (FSA news-renewal design §6.5) never take part in the catalog: not in the
   // index, archive, RSS, contexts or sitemap, in either mode. Their URL shows a notice only
   // (loadWithdrawnEditions).
-  const completeEditions = editionsRaw.map(validateEdition)
+  const validatedEditions = editionsRaw.map(validateEdition);
+  const withdrawnEditions = validatedEditions.filter((edition) => edition.publication_status === 'withdrawn');
+  const completeEditions = validatedEditions
     .filter((edition) => edition.publication_status !== 'withdrawn')
     .sort(compareNewsEditions);
   const completeContexts = contextsRaw.map(validateContext).sort((a, b) => a.slug.localeCompare(b.slug));
@@ -265,7 +267,9 @@ export function validateNewsCatalog(
     ? completeContexts.filter((context) => context.publication_status === 'public')
     : completeContexts;
   if (mode === 'production') {
-    const publicContract = validatePublicCatalog(editions, contexts);
+    // Withdrawn Editions stay in the closure so a context's historical evidence can still resolve
+    // to them (never rendered); using one as current support is rejected by the contract.
+    const publicContract = validatePublicCatalog([...editions, ...withdrawnEditions], contexts);
     if (!publicContract.ok) {
       throw new Error(`AOIFUTURE News public closure validation failed: ${publicContract.errors.map((entry) => `${entry.code} ${entry.path}: ${entry.message}`).join('; ')}`);
     }
@@ -287,13 +291,15 @@ export function validateNewsCatalog(
       }
     }
   }
+  const withdrawnSignalIds = new Set(withdrawnEditions.flatMap((edition) => edition.items.map((signal) => signal.id)));
   for (const context of contexts) {
-    const references = [
-      ...context.supporting_signal_ids,
-      ...context.revisions.flatMap((revision) => revision.evidence_signal_ids),
-    ];
-    for (const signalId of references) {
+    for (const signalId of context.supporting_signal_ids) {
       if (!signals.has(signalId)) throw new Error(`Unresolved Signal reference: ${signalId}`);
+    }
+    // Historical evidence may point into a withdrawn Edition: it resolves, and the page renders
+    // no link for it (getSignalReference only sees listed Editions).
+    for (const signalId of context.revisions.flatMap((revision) => revision.evidence_signal_ids)) {
+      if (!signals.has(signalId) && !withdrawnSignalIds.has(signalId)) throw new Error(`Unresolved Signal reference: ${signalId}`);
     }
   }
   return { editions, contexts };

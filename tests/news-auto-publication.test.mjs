@@ -1,29 +1,14 @@
 // F3 (FSA news-renewal design §6.3, §6.5): the news-auto checks for automated Edition PRs
 // (label news-auto) and withdrawals (label news-retract), and the withdrawn Edition contract.
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { automatedEdition, contextFor, read, withdraw } from './helpers/news-f3-edition.mjs';
 import { checkPublish, checkRetract, decide, RETRACT_KEYS } from '../scripts/news-auto-check.mjs';
 import { validateEditionSnapshot, validatePublicCatalog } from '../scripts/news-contract/validator.mjs';
 
-const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const ID = '2026-12-22-0350';
 const EDITION = `src/content/news/editions/${ID}.json`;
 const EVENTS = `src/content/news/events/${ID}.json`;
 
-// A new public v2 Edition shaped like the FSA generator's output: the shipped 2026-12-05-1850
-// without the D6 fields (aoi_note, lens hypothesis / movement), with new ids and dates.
-function automatedEdition() {
-  const base = read('src/content/news/editions/2026-12-05-1850.json');
-  const ids = new Map(base.items.map((item, index) => [item.id, `item-${String(index + 1).padStart(2, '0')}-f3test${index}`]));
-  const at = '2026-12-22T04:31:00+09:00';
-  return {
-    ...base,
-    edition_id: ID, edition_date: '2026-12-22', generated_at: '2026-12-22T03:50:00+09:00', published_at: at,
-    coverage_observed_at: '2026-12-22T03:50:00+09:00',
-    items: base.items.map(({ aoi_note, ...item }) => ({ ...item, id: ids.get(item.id), change: { kind: 'new' }, observed_at: '2026-12-22T03:50:00+09:00', verification: { status: 'verified', checked_at: '2026-12-22T03:50:00+09:00' } })),
-    axes: base.axes.map(({ hypothesis, movement, movement_reason, ...axis }) => ({ ...axis, item_ids: axis.item_ids.map((id) => ids.get(id)) })),
-  };
-}
 function publishedEvent(edition) {
   return [{
     schema_version: 'aoi.news.edition-event.v1', event_id: `aoi-news-${ID}-r001`, edition_id: ID, edition_date: edition.edition_date,
@@ -38,7 +23,6 @@ const publish = (overrides = {}) => {
   const content = files(edition, overrides.events ?? publishedEvent(edition));
   return checkPublish({ changes: overrides.changes ?? added, branch: overrides.branch ?? `news/auto/${ID}`, read: (path) => content[path] });
 };
-const withdraw = (edition) => ({ ...edition, publication_status: 'withdrawn', withdrawn_at: '2026-12-22T09:00:00+09:00', withdrawal_note: '出典の内容と合わない記述が見つかったため、この号を取り下げました。' });
 
 describe('news-auto publish (label news-auto)', () => {
   it('accepts exactly one new public Edition and its revision-1 event', () => {
@@ -122,13 +106,7 @@ describe('withdrawn Edition contract', () => {
 
   it('does not let a context keep a withdrawn Edition as current support', () => {
     const edition = withdraw(automatedEdition());
-    const context = {
-      schema_version: 'aoi.news.context.v1', id: 'f3-test-context', slug: 'f3-test-context', publication_status: 'public',
-      title: 'テスト', current_view: 'テスト', updated_at: '2026-12-22T05:00:00+09:00',
-      supporting_signal_ids: [edition.items[0].id],
-      revisions: [{ id: 'f3-test-rev', changed_at: '2026-12-22T05:00:00+09:00', change_reason: 'テスト', resulting_view: 'テスト', evidence_signal_ids: [edition.items[0].id] }],
-    };
-    const codes = validatePublicCatalog([edition], [context]).errors.map((entry) => entry.code);
+    const codes = validatePublicCatalog([edition], [contextFor(edition.items[0].id, edition.items[0].id)]).errors.map((entry) => entry.code);
     expect(codes).toContain('withdrawn_current_support');
   });
 });
