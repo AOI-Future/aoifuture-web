@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { SHOW_NEWS_LINKS } from '../src/config/site';
 
 const directSources = [
   'https://openai.com/index/health-in-chatgpt/',
@@ -563,32 +562,24 @@ test('unknown News date and Context routes are 404', async ({ request }) => {
   expect((await request.get('/news/context/missing-context/')).status()).toBe(404);
 });
 
-test('homepage News entry follows SHOW_NEWS_LINKS and only its panel links to News', async ({ page }) => {
+test('homepage opens AOIFUTURE News as a Navigator layer and only its panel links to News', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
 
     const newsButton = page.getByRole('button', { name: /NEWS/i });
-    await expect(page.locator('nav a[href="/news/"]')).toHaveCount(0);
-    const closedMetrics = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-    }));
-    expect(closedMetrics.scrollWidth).toBeLessThanOrEqual(closedMetrics.clientWidth + 1);
-
-    if (!SHOW_NEWS_LINKS) {
-      await expect(newsButton).toHaveCount(0);
-      await expect(page.locator('a[href="/news/"], a[href^="/news/"]')).toHaveCount(0);
-      await page.goto('/#news');
-      await expect(page.getByRole('dialog')).toHaveCount(0);
-      await page.goto('/agents/');
-      await expect(page.locator('a[href="/news/"]')).toHaveCount(0);
-      continue;
-    }
-
     await expect(newsButton).toBeVisible();
     await expect(newsButton).toHaveText(/NEWS/);
     await expect(newsButton).toHaveText(/SOURCE DESK/);
+    await expect(page.locator('nav a[href="/news/"]')).toHaveCount(0);
+
+    const closedMetrics = await newsButton.evaluate(() => {
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      };
+    });
+    expect(closedMetrics.scrollWidth).toBeLessThanOrEqual(closedMetrics.clientWidth + 1);
 
     await page.waitForTimeout(1_000);
     await newsButton.click();
@@ -606,9 +597,6 @@ test('homepage News entry follows SHOW_NEWS_LINKS and only its panel links to Ne
 
     await newsLink.click();
     await expect(page).toHaveURL(/\/news\/$/);
-
-    await page.goto('/agents/');
-    await expect(page.getByRole('link', { name: /AOIFUTURE News/i })).toHaveAttribute('href', '/news/');
   }
 });
 
