@@ -39,4 +39,9 @@ function scanPublicNewsTree(root) {
   });
 }
 
-export { scanPublicNewsTree };
+// One public text (e.g. a new Edition file in an automated News PR) against the same markers.
+function scanPublicNewsText(content) {
+  return privateMarkers.filter(([, pattern]) => pattern.test(content)).map(([marker]) => marker);
+}
+
+export { scanPublicNewsText, scanPublicNewsTree };

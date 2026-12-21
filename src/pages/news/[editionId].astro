@@ -1,20 +1,21 @@
 ---
 import NewsEdition from '../../components/news/NewsEdition.astro';
 import NewsEditionHistoryLoader from '../../components/news/NewsEditionHistoryLoader.astro';
+import NewsWithdrawnEdition from '../../components/news/NewsWithdrawnEdition.astro';
 import NewsLayout from '../../layouts/NewsLayout.astro';
 import { displayEditionTitle } from '../../lib/news/display-title.mjs';
-import { loadNewsCatalog } from '../../lib/news/load-news';
+import { loadNewsCatalog, loadWithdrawnEditions } from '../../lib/news/load-news';
 import { getLatestReviewedEditionEvent } from '../../lib/news/load-news-events';
-import { buildEditionMetadata } from '../../lib/news/metadata.mjs';
+import { buildEditionMetadata, buildWithdrawnEditionMetadata } from '../../lib/news/metadata.mjs';
 import { resolveNewsPublicationMode } from '../../lib/news/publication-mode.mjs';
-import type { NewsEdition as NewsEditionType, NewsPublicationMode } from '../../lib/news/types';
+import type { NewsEdition as NewsEditionType, NewsPublicationMode, NewsWithdrawnEdition as NewsWithdrawnType } from '../../lib/news/types';
 
 export const prerender = true;
 
 export function getStaticPaths() {
   const mode = resolveNewsPublicationMode(process.env.VERCEL_ENV) as NewsPublicationMode;
   const catalog = loadNewsCatalog(mode);
-  return catalog.editions.map((edition, index) => ({
+  const editions = catalog.editions.map((edition, index) => ({
     params: { editionId: edition.edition_id },
     props: {
       edition,
@@ -23,29 +24,45 @@ export function getStaticPaths() {
       mode,
     },
   }));
+  // A withdrawn Edition keeps its URL with the withdrawal notice only (FSA news-renewal §6.5).
+  const withdrawn = loadWithdrawnEditions().map((entry) => ({
+    params: { editionId: entry.edition_id },
+    props: { withdrawn: entry, mode },
+  }));
+  return [...editions, ...withdrawn];
 }
 
-interface Props {
-  edition: NewsEditionType;
-  previous?: NewsEditionType;
-  latestReviewedAt: string;
-  mode: NewsPublicationMode;
-}
+type Props =
+  | { edition: NewsEditionType; previous?: NewsEditionType; latestReviewedAt: string; mode: NewsPublicationMode; withdrawn?: never }
+  | { withdrawn: NewsWithdrawnType; mode: NewsPublicationMode; edition?: never; previous?: never; latestReviewedAt?: never };
 
-const { edition, previous, latestReviewedAt, mode } = Astro.props;
+const { edition, previous, latestReviewedAt, withdrawn, mode } = Astro.props;
 const catalog = loadNewsCatalog(mode);
 ---
 
-<NewsLayout
-  title={`${displayEditionTitle(edition.title)} | AOIFUTURE News`}
-  description={edition.dek ?? displayEditionTitle(edition.title)}
-  canonical={`https://aoifuture.com/news/${edition.edition_id}/`}
-  jsonLd={buildEditionMetadata(edition, latestReviewedAt)}
-  mode={mode}
-  socialImage={`https://www.aoifuture.com/og/news/${edition.edition_id}-x.png`}
-  socialImageAlt={`${displayEditionTitle(edition.title)} — AOIFUTURE News ${edition.edition_date}版`}
->
-  <NewsEdition edition={edition} contexts={catalog.contexts} mode={mode} />
-  <div data-news-history></div>
-  <NewsEditionHistoryLoader current={edition} previous={previous} />
-</NewsLayout>
+{withdrawn ? (
+  <NewsLayout
+    title={`取り下げた号（${withdrawn.edition_date}） | AOIFUTURE News`}
+    description={withdrawn.withdrawal_note}
+    canonical={`https://aoifuture.com/news/${withdrawn.edition_id}/`}
+    jsonLd={buildWithdrawnEditionMetadata(withdrawn)}
+    mode={mode}
+    robots="noindex, nofollow"
+  >
+    <NewsWithdrawnEdition withdrawn={withdrawn} mode={mode} />
+  </NewsLayout>
+) : edition && (
+  <NewsLayout
+    title={`${displayEditionTitle(edition.title)} | AOIFUTURE News`}
+    description={edition.dek ?? displayEditionTitle(edition.title)}
+    canonical={`https://aoifuture.com/news/${edition.edition_id}/`}
+    jsonLd={buildEditionMetadata(edition, latestReviewedAt as string)}
+    mode={mode}
+    socialImage={`https://www.aoifuture.com/og/news/${edition.edition_id}-x.png`}
+    socialImageAlt={`${displayEditionTitle(edition.title)} — AOIFUTURE News ${edition.edition_date}版`}
+  >
+    <NewsEdition edition={edition} contexts={catalog.contexts} mode={mode} />
+    <div data-news-history></div>
+    <NewsEditionHistoryLoader current={edition} previous={previous} />
+  </NewsLayout>
+)}

@@ -12,6 +12,8 @@ export type NewsSourceKind =
 export type NewsSignalRole = 'lead' | 'major' | 'brief' | 'detour' | 'watch';
 export type NewsVerificationStatus = 'verified' | 'source-unavailable' | 'withdrawn';
 export type NewsPublicationStatus = 'public' | 'review-only';
+/** Editions only: a published Edition can be withdrawn (FSA news-renewal design §6.5). */
+export type NewsEditionStatus = NewsPublicationStatus | 'withdrawn';
 export type NewsPublicationMode = 'review' | 'production';
 
 export interface NewsSignal {
@@ -85,10 +87,14 @@ interface NewsEditionBase {
   axis_candidates?: NewsAxisCandidate[];
   edition_id: string;
   edition_date: string;
-  publication_status: NewsPublicationStatus;
+  publication_status: NewsEditionStatus;
   generated_at: string;
   published_at: string;
   corrected_at?: string;
+  /** Only when publication_status is withdrawn. */
+  withdrawn_at?: string;
+  /** Only when publication_status is withdrawn: the public one-sentence reason. */
+  withdrawal_note?: string;
   title: string;
   dek?: string;
   edition_note?: string;
@@ -140,6 +146,15 @@ export interface NewsContext {
   operator_context?: NewsOperatorContext;
   supporting_signal_ids: string[];
   revisions: NewsContextRevision[];
+}
+
+/** What a withdrawn Edition still shows at its URL: no items, no title, only the notice. */
+export interface NewsWithdrawnEdition {
+  edition_id: string;
+  edition_date: string;
+  published_at: string;
+  withdrawn_at: string;
+  withdrawal_note: string;
 }
 
 export interface NewsCatalog {

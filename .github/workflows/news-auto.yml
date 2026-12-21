@@ -1,5 +1,7 @@
 # news-auto: the single required check for AOIFUTURE News (FSA news-renewal design §6.3/§6.6).
 # One job per PR event. PRs that touch no News path exit in seconds (no npm ci).
+# F3: automated Edition PRs (label news-auto) and withdrawals (news-retract) also run
+# check:news-public (preview + production builds and verify-news-build), design §6.3.
 # Runs only on pull_request (never on push to main or on a schedule); the repo is public, so
 # standard runners cost nothing. Do not add steps that read secrets: this runs PR code.
 name: news-auto
@@ -16,7 +18,7 @@ jobs:
     # Draft PRs (e.g. the standing failover draft, design §6.7) do not run; ready_for_review does.
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,8 +32,11 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: node scripts/news-auto-check.mjs "$BASE_SHA" "$HEAD_SHA" "$LABELS"
-      - if: steps.decide.outputs.mode == 'news'
+      - if: contains(fromJSON('["news","publish","retract"]'), steps.decide.outputs.mode)
         run: npm ci --no-audit --no-fund
-      - if: steps.decide.outputs.mode == 'news'
+      - if: contains(fromJSON('["news","publish","retract"]'), steps.decide.outputs.mode)
         run: npm run test:news
+      - if: contains(fromJSON('["publish","retract"]'), steps.decide.outputs.mode)
+        run: npm run check:news-public

@@ -13,11 +13,15 @@ import { NEWS_ASSETS_PREFIX } from './src/lib/news/origin.mjs';
 
 const newsMode = resolveNewsPublicationMode(process.env.VERCEL_ENV);
 const reviewOnlyNewsPaths = new Set();
-if (newsMode === 'production') {
-  for (const name of readdirSync(resolve('src/content/news/editions')).filter((entry) => entry.endsWith('.json'))) {
-    const edition = JSON.parse(readFileSync(resolve('src/content/news/editions', name), 'utf8'));
-    if (edition.publication_status !== 'public') reviewOnlyNewsPaths.add(`/news/${edition.edition_id}/`);
+// Withdrawn Editions keep a noindex notice page and never enter the sitemap, in either mode.
+for (const name of readdirSync(resolve('src/content/news/editions')).filter((entry) => entry.endsWith('.json'))) {
+  const edition = JSON.parse(readFileSync(resolve('src/content/news/editions', name), 'utf8'));
+  if (edition.publication_status === 'withdrawn'
+    || (newsMode === 'production' && edition.publication_status !== 'public')) {
+    reviewOnlyNewsPaths.add(`/news/${edition.edition_id}/`);
   }
+}
+if (newsMode === 'production') {
   for (const name of readdirSync(resolve('src/content/news/contexts')).filter((entry) => entry.endsWith('.json'))) {
     const context = JSON.parse(readFileSync(resolve('src/content/news/contexts', name), 'utf8'));
     if (context.publication_status !== 'public') reviewOnlyNewsPaths.add(`/news/context/${context.slug}/`);
