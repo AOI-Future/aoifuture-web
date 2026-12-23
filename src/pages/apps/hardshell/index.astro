@@ -388,7 +388,7 @@ uv run hardshell status</code></pre>
           <p>Valid <code>plan</code> keys: <code>solo_monthly_founding</code> ($19/mo), <code>solo_yearly_founding</code> ($190/yr), <code>solo_monthly</code> ($29/mo), <code>solo_yearly</code> ($290/yr).</p>
           <pre class="hs-code"><code>curl -sS -X POST {checkoutSessionEndpoint}   -H 'Content-Type: application/json'   -d '{'{"plan":"solo_monthly_founding"}'}'</code></pre>
           <p class="hs-caption">
-            Returns JSON <code>{'{"url","session_id","plan","tier","interval","trial_period_days":14,"livemode":true}'}</code>. Present <code>url</code> to the human operator for approval and card entry. Direct browser redirect is also available at <code>GET {relayBase}/checkout?plan=solo_monthly_founding</code>.
+            Returns JSON <code>{'{"url","session_id","plan","tier","interval","trial_period_days":14,"livemode":true}'}</code>. Present <code>url</code> to the human operator for approval and card entry. A direct link is also available at <code>{relayBase}/checkout?plan=solo_monthly_founding</code>. It opens a confirmation page, and the Checkout Session is created only when the operator presses the button.
           </p>
         </article>
       </div>

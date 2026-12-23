@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-22",
+  "updated": "2026-12-23",
   "language": "en",
   "product": {
     "id": "hardshell",
@@ -160,7 +160,9 @@
       "direct_redirect_checkout": {
         "method": "GET",
         "url_template": "https://hardshell.aoifuture.com/checkout?plan={plan}",
-        "status_code": 303
+        "status_code": 200,
+        "returns": "HTML confirmation page for the human operator (plan, price, trial and renewal terms). GET does not create a Stripe Checkout Session.",
+        "on_confirm": "The button on the page submits POST /checkout, which creates the Stripe Checkout Session and redirects (303) to Stripe. Agents should use create_checkout_session instead of submitting this form."
       }
     },
     "post_purchase": {
