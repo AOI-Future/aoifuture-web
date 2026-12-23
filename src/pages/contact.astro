@@ -2,6 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import { getConsultationConfig } from '../lib/consultation-config';
 const config = getConsultationConfig();
+// Only this exact value is recognised; query text is never rendered.
+const isHardshellEarlyAccess = Astro.url.searchParams.get('topic') === 'hardshell-early-access';
+const initialInquiryType = isHardshellEarlyAccess ? 'AOI Future / NICTIA' : '';
+const initialMessage = isHardshellEarlyAccess
+  ? 'Hardshell Solo Guardian early access\n\nNumber of VPS (optional): \nWhat I want to check (optional): '
+  : '';
 const inquiryTypes = [
   ['Work Consultation', '仕事の相談'],
   ['Writing / Contribution', '執筆・寄稿'],
@@ -20,18 +26,34 @@ const inquiryTypes = [
       <p class="eyebrow">CONTACT</p>
       <h1>お問い合わせ</h1>
       <p>仕事の相談、執筆・寄稿、取材・登壇、音楽・創作、記事への質問や訂正などを受け付けています。</p>
+      {isHardshellEarlyAccess && (
+        <div class="notice early-access">
+          <h2 lang="en">Hardshell Solo Guardian early access</h2>
+          <div lang="en">
+            <p>Solo Guardian is in preparation and cannot be purchased right now. Signing up is free, takes no payment, and does not commit you to buy.</p>
+            <ul>
+              <li><strong>What we receive:</strong> your email address and message. Name, organization, and article URL are optional.</li>
+              <li><strong>How we use it:</strong> to reply to you and to send one notice when early access opens. No marketing email.</li>
+              <li><strong>How long we keep it:</strong> we review and delete it about 90 days after our last contact. If we need longer, we ask you first and delete it if you do not reply.</li>
+              <li><strong>Delete it sooner:</strong> email <a href="mailto:legal@aoifuture.com">legal@aoifuture.com</a>.</li>
+            </ul>
+            <p>Fill in your email address, tick the two boxes (no confidential data in the message; you agree to the privacy policy), then press 送信する (Send). Please do not include server names, IP addresses, or keys.</p>
+          </div>
+          <p>有料版 Solo Guardian は準備中で、現在は購入できません。先行案内の申込は無料です。いただいたメールアドレスと内容は、返信と、案内開始時の1回のご連絡にだけ使い、最終連絡から90日を目安に見直して削除します。それより長く必要な場合は先に確認し、お返事がなければ削除します。</p>
+        </div>
+      )}
       {!config.enabled ? (
         <div class="notice"><p>現在、フォームは準備中です。仕事の仕組みに関する詳しい相談は、既存の相談窓口をご利用ください。</p><a href={config.fallbackUrl}>相談窓口を開く</a></div>
       ) : (
         <form id="contact-form" data-turnstile-site-key={config.turnstileSiteKey}>
           <label>お問い合わせの種類 <span>必須</span>
             <select name="inquiryType" required>
-              <option value="" selected disabled>選んでください</option>
-              {inquiryTypes.map(([value, label]) => <option value={value}>{label}</option>)}
+              <option value="" selected={!initialInquiryType} disabled>選んでください</option>
+              {inquiryTypes.map(([value, label]) => <option value={value} selected={value === initialInquiryType}>{label}</option>)}
             </select>
           </label>
           <label>内容 <span>必須</span>
-            <textarea name="situation" maxlength="800" rows="8" required placeholder="連絡先欄のご自身の情報を除き、第三者の氏名や個人情報、機密情報は伏せて概要をお書きください。"></textarea>
+            <textarea name="situation" maxlength="800" rows="8" required placeholder="連絡先欄のご自身の情報を除き、第三者の氏名や個人情報、機密情報は伏せて概要をお書きください。">{initialMessage}</textarea>
           </label>
           <label>お名前・表示名 <small>任意</small><input name="displayName" maxlength="100" autocomplete="name" /></label>
           <label>返信先メールアドレス <span>必須</span><input name="email" type="email" maxlength="254" autocomplete="email" required /></label>
@@ -59,7 +81,8 @@ const inquiryTypes = [
   input,select,textarea{width:100%;border:1px solid rgba(0,255,255,.3);border-radius:8px;background:#020a0d;color:#fff;padding:.85rem;font:inherit}textarea{resize:vertical}
   .check{grid-template-columns:auto 1fr;align-items:start;font-size:.9rem;font-weight:400}.check input{width:auto;margin-top:.25rem}.trap{position:absolute;left:-9999px}
   button{justify-self:start;border:1px solid #00ffff;border-radius:999px;background:#00ffff;color:#001014;padding:.8rem 1.5rem;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
-  [data-result]{min-height:1.5em}.notice{margin:2rem 0;padding:1rem;border-left:3px solid #00ffff;background:rgba(0,255,255,.06)}.work-link{margin-top:2rem;font-size:.9rem}
+  [data-result]{min-height:1.5em}.notice{margin:2rem 0;padding:1rem;border-left:3px solid #00ffff;background:rgba(0,255,255,.06)}.early-access h2{margin:0 0 .5rem;color:#fff;font-size:1.2rem}.early-access ul{margin:.75rem 0;padding-left:1.2rem;list-style:disc}.early-access li{margin:.4rem 0}.early-access strong{color:#fff}.early-access p+p,.early-access div+p{margin-top:.75rem}
+  .work-link{margin-top:2rem;font-size:.9rem}
 </style>
 
 <script>
