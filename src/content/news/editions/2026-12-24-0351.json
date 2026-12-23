@@ -1,0 +1,287 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-330def6c",
+        "item-05-c1892ef1"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-06-0433b4d6",
+        "item-07-94aa32c2",
+        "item-08-940f9053"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-1745b874",
+        "item-02-91040c73",
+        "item-03-56bd990b"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-24T03:51:04+09:00",
+  "dek": "評価の信頼性、エージェントの業務利用、プラットフォームの対応、計算資源をめぐる9件の資料を、本文に書かれた事実に沿って取り上げた。",
+  "edition_date": "2026-12-24",
+  "edition_id": "2026-12-24-0351",
+  "generated_at": "2026-12-24T03:51:04+09:00",
+  "headline_ja": "ベンチマークの採点検証、AI支援の形式証明、Amazon連携、Tidalの規制などを一次資料から整理",
+  "items": [
+    {
+      "caveat": "arXivに投稿された v1 のプレプリントで、査読は経ていない。確認できたのは要旨とメタデータで、Leanでの検証範囲の詳細は本文からは読み取れない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-1745b874",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "published_at": "2026-11-19T15:51:44+00:00",
+      "role": "lead",
+      "selection_reason": "AIが探索した証明を形式検証系で扱う具体例で、評価・検証の信頼性を考える材料になるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "光子GHZ状態の生成は、辺に色を付けた複素重みグラフの表現では、単色量子グラフの構成と等価とされる。著者らは、Nが4以上の偶数でDがN以上のとき、複素重みの単色量子グラフは存在しないと証明したと述べる。証明は、Leanでの AI 支援の形式証明探索（AlphaProof Nexus）で見つかった。論文はこの証明の物理的な解釈も与えている。2026年11月19日の投稿。",
+      "source_kind": "paper",
+      "source_title": "[2611.26300] A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger--Horne--Zeilinger States Discovered with AlphaProof Nexus",
+      "source_url": "https://arxiv.org/abs/2611.26300",
+      "title": "AlphaProof Nexusで見つけたGHZ状態の証明",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "閲覧したのは論文の要約ページ。著者自身が、チェックが不完全・不正確な解答を受理する頻度は不明と書いている。指示やツールを変える場合は、再実行が必要とされている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-91040c73",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "role": "brief",
+      "selection_reason": "エージェント評価で、採点条件そのものを実行で検証した例であり、評価がどこまで実際の振る舞いを表すかを考える材料になるため。",
+      "source_domain": "tldr.takara.ai",
+      "source_fact": "EnterpriseOps-Gymの公開タスク649件を対象に、機械的な選別、人手での実行、記録された実行履歴の確認を行った監査である。矛盾した検証条件、重複レコードを受理するチェック、利用可能なツールでは出せない期待値が見つかった。10構成の保存済み試行6,490件で再計算すると、タスクを絞った場合、全構成の合格率が1.4〜12.0ポイント上がった。数値文字列と整数を比べる19タスクでは、失敗190件のうち36件が数値比較でSQL合格に変わった。",
+      "source_kind": "paper",
+      "source_title": "Testing the Test Oracles of Enterprise Agents: An Execution-Grounded Audit of EnterpriseOps-Gym",
+      "source_url": "https://tldr.takara.ai/p/2612.35219",
+      "title": "EnterpriseOps-Gymの採点チェックを監査",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "arXivの v1 のプレプリント。DIFが出る原因は特定しておらず、DIFの検出は差異の原因ではなく比較可能性への疑義を示す。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-56bd990b",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "published_at": "2026-12-03T20:16:37+00:00",
+      "role": "brief",
+      "selection_reason": "安全性に関する評価を言語・文化をまたいで比べてよいかを、実際のモデル応答で検査した研究で、評価の信頼性に直結するため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "偏見・有害性ベンチマークを別の言語・文化に適応させ、元の版と点数を比べる場合、両者が同じように測れているという前提は、ほとんど検証されていない。著者らは差異項目機能（DIF）に基づく検査 AVP を提案し、BBQ、RTP-LX、HolisticBias の32組の比較に84のLLMで適用した。DIFは、検査したBBQ単位の63.1%、HolisticBias単位の78.6%で検出された。RTP-LXの対応ペアの47.1%は、応答の変動が小さく検査できなかった。",
+      "source_kind": "paper",
+      "source_title": "[2612.06498] Beyond Translation: Testing When Culturally Adapted Bias and Toxicity Benchmarks Remain Comparable",
+      "source_url": "https://arxiv.org/abs/2612.06498",
+      "title": "文化適応ベンチマークの比較可能性を検査",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "提携の条件や期間などの詳細は記事に書かれていない。Instinct側の説明は同社の発表に基づく。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-330def6c",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "published_at": "2026-12-21T14:00:00+00:00",
+      "role": "major",
+      "selection_reason": "プラットフォームがAIエージェントにどこまでの権限を認めるかを示す具体例で、価値がどこに集まるかを考える材料になるため。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "AIエージェントのInstinctは、Amazonとの提携により、商品推薦にAmazonの掲載商品を含められるようになった。Instinctは、承認されたAmazonの買い物連携を提供する最初のサードパーティ製パーソナルAIアシスタントとされる。Amazonは、MetaのMuseを含む他のエージェントによる自社上での買い物をブロックしてきた。Instinctは購入を代行せず、ユーザーをAmazonのアプリまたはサイトに案内して決済させる。設定やアカウント連携は不要とされる。",
+      "source_kind": "original-reporting",
+      "source_title": "Instinct is the first AI agent given access to Amazon listings | The Verge",
+      "source_url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+      "title": "Instinct、Amazon掲載商品を推薦に含める提携",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "起訴状に書かれた検察の主張であり、有罪が確定したわけではない。記事は報道であり、起訴状の原文は確認していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-c1892ef1",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "published_at": "2026-12-08T19:40:00+00:00",
+      "role": "brief",
+      "selection_reason": "AI計算資源の供給が輸出管理と執行の問題とどう結びつくかを示す具体的な出来事であり、計算資源の供給と経済性を見る材料になるため。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "米司法省は、中国の技術企業の幹部がMegaspeedのために、NvidiaのAIチップを中国へ迂回させたと主張している。公表された更新後の起訴状は、Super Micro共同創業者らに対する既存の連邦事件を土台にしている。検察は、サーバーの調達と中国への出荷の調整を挙げている。MegaspeedはシンガポールのNvidiaのCEO関連の騒動の中心にある会社とされる。Jensen Huang氏は議会で、Megaspeedがチップを中国に迂回させていないと信じていると述べた。",
+      "source_kind": "original-reporting",
+      "source_title": "DOJ links Megaspeed to alleged Nvidia chip smuggling | The Verge",
+      "source_url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+      "title": "米司法省がMegaspeed関連の起訴状を公表",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者自身による報告で、評価は自分たちで作った25タスクのベンチマークに基づく。AMDによる開発で、arXivのプレプリントであり、査読は経ていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-0433b4d6",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "published_at": "2026-12-04T13:18:51+00:00",
+      "role": "major",
+      "selection_reason": "論文の再現という手順を、段階とスキルで区切ったエージェントに任せた例で、仕事の手順の中にエージェントがどう組み込まれるかを見る材料になるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "AMDで作られたRepo2Reproduceは、機械学習研究の結果を再現するエージェントシステムで、社内のAI研究・開発チームで試験運用されている。設定の復元、実行の修復、結果の検証に特化したスキルと、リポジトリ解析、実験の制御付き実行、CUDAからROCmへの移植のためのツールを備える。著者らは25タスクのRepo2ReproduceBenchを作成した。汎用のコーディングエージェントと比べ、主張された結果との一致率は52%から84%に上がった。",
+      "source_kind": "paper",
+      "source_title": "[2612.07445] Repo2Reproduce: An Agentic System Guided by Skills and Tools for Reproducing ML Research on AMD ROCm",
+      "source_url": "https://arxiv.org/abs/2612.07445",
+      "title": "AMD、ML研究の再現エージェントを報告",
+      "topics": [
+        "research-to-practice"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "類似度を代理指標にした模擬実験で、実際の採用判断を測ったものではない。arXivのプレプリントで、v3まで改訂されている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-07-94aa32c2",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "published_at": "2026-12-03T15:38:57+00:00",
+      "role": "brief",
+      "selection_reason": "採用という実際の業務で、応募側のAI利用が選考の指標をどう変えるかを模擬した研究で、仕事と手順への影響を見る材料になるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "ChatGPT以前の実際の履歴書と求人を使い、3つのオープンウェイトLLM、4種類のプロンプト方針、8職種で、10回連続の書き換えを模擬した。履歴書と求人の類似度を、自動選考の代理指標とした。1回の書き換えだけで、20人の候補者プールの上位5人の半数超が入れ替わった。書き換えた文の37〜74%が、元の履歴書に裏付けがないと判定された。その内容を置換・削除しても、元の上位5人の3分の1超は押し出されたままだった。",
+      "source_kind": "paper",
+      "source_title": "[2612.05930] Resume optimization with large language models disrupts candidate rankings in recruitment",
+      "source_url": "https://arxiv.org/abs/2612.05930",
+      "title": "履歴書のAI書き換えで上位候補が入れ替わる",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "匿名の個人による自己報告で、内容は検証されていない。投稿は1ポイント・コメント1件で、投稿日は「15日前」という相対表記のみ。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-08-940f9053",
+      "language": "en",
+      "observed_at": "2026-12-24T03:51:04+09:00",
+      "role": "brief",
+      "selection_reason": "AIエージェントの回答がレビューの指摘より重く扱われた場面を、当事者が語った一件で、仕事の判断と承認の枠の変化を見る材料になるため。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker Newsへの投稿者は、SaaSの経験が20年を超え、欧州の垂直型B2B SaaS企業でAI責任者を務めると自己紹介している。最近はソフトウェアを楽しめなくなったと書く。技術職でない人が作ったアプリをレビューし、時間とともに悪化しうるデータモデリングの問題を見つけて報告した。相手は自分のエージェントに尋ね、ブロッカーではないと言われたため、そのままにすると決めた。投稿者は「まあいい。幸運を」と返信したという。",
+      "source_kind": "analysis",
+      "source_title": "Has AI changed how much you enjoy building software? | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=50808884",
+      "title": "AI責任者が語る、開発の楽しさの減退",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-24T03:51:04+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-24T05:06:43+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "評価の採点側と、エージェントが入る現場",
+  "topics": [
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "agent-commerce-trust",
+      "label_ja": "AIエージェントの経済圏と信頼"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "research-to-practice",
+      "label_ja": "論文から実装へ"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}
