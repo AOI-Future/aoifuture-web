@@ -347,7 +347,7 @@ uv run hardshell status</code></pre>
             </a>
           </div>
           <p class="hs-caption">
-            After checkout, <code>noreply@hs-mail.aoifuture.com</code> delivers your license key once (plaintext keys are never stored in the Relay DB). Review <a href="/apps/hardshell/terms">Terms of Service &amp; Legal Notice</a>.
+            After checkout, <code>noreply@hs-mail.aoifuture.com</code> emails your license key (plaintext keys are never stored in the Relay DB). If the email arrives more than once, the key is the same. Review <a href="/apps/hardshell/terms">Terms of Service &amp; Legal Notice</a>.
           </p>
         </article>
       </div>
@@ -403,7 +403,7 @@ uv run hardshell status</code></pre>
           <h3>Implemented &amp; live</h3>
           <ul>
             <li>OSS Core: Linux VPS scanning, Docker-UFW bypass audit, EPSS/KEV/OSV/GHSA, PHP/nginx early warning, <code>hardshell guard</code>, signed posture export, HCAP v0.2 boundaries.</li>
-            <li>Solo Guardian Relay: <code>hardshell.aoifuture.com</code> live on Fly.io (Tokyo <code>nrt</code>), Stripe Checkout broker &amp; idempotent webhook processor, Ed25519 offline entitlements, Witness / Trust Page, and one-time Resend delivery (<code>hs-mail.aoifuture.com</code>).</li>
+            <li>Solo Guardian Relay: <code>hardshell.aoifuture.com</code> live on Fly.io (Tokyo <code>nrt</code>), Stripe Checkout broker &amp; idempotent webhook processor, Ed25519 offline entitlements, Witness / Trust Page, and license key delivery with retries via Resend (<code>hs-mail.aoifuture.com</code>).</li>
             <li>Graceful degradation: Community scans, VPS uptime, and local evidence exports never stop on expiry or Relay outage.</li>
           </ul>
         </article>
@@ -466,7 +466,7 @@ uv run hardshell status</code></pre>
       if (state === 'success') {
         notice.hidden = false;
         notice.innerHTML =
-          '<strong>Checkout complete.</strong> Your one-time license key and setup instructions have been emailed from <code>noreply@hs-mail.aoifuture.com</code>. If you do not see it, check spam or contact <a href="/contact">/contact</a>.';
+          '<strong>Checkout complete.</strong> Your license key and setup instructions will be emailed from <code>noreply@hs-mail.aoifuture.com</code>. If you do not see it, check spam or contact <a href="/contact">/contact</a>.';
       } else if (state === 'canceled') {
         notice.hidden = false;
         notice.innerHTML =

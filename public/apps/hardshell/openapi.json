@@ -190,8 +190,9 @@
     },
     "/checkout": {
       "get": {
-        "operationId": "redirectSoloGuardianCheckout",
-        "summary": "Browser-friendly 303 redirect to a live Stripe Checkout Session",
+        "operationId": "showSoloGuardianCheckoutConfirmation",
+        "summary": "HTML confirmation page for the human operator; does not create a Stripe Checkout Session",
+        "description": "Shows the plan, price, trial and renewal terms. The button on the page submits POST /checkout. Safe to open or link to: GET never contacts Stripe.",
         "parameters": [
           {
             "name": "plan",
@@ -210,6 +211,83 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Confirmation page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown plan key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_plan"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Checkout broker not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "checkout_not_configured"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "confirmSoloGuardianCheckout",
+        "summary": "Submitted by the confirmation page: creates a live Stripe Checkout Session and redirects to it",
+        "description": "For the button on the confirmation page. Every successful call creates a new Checkout Session. Agents should call POST /v1/checkout/session instead. If a Sec-Fetch-Site header is sent, it must be `same-origin`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "plan"
+                ],
+                "properties": {
+                  "plan": {
+                    "type": "string",
+                    "enum": [
+                      "solo_monthly_founding",
+                      "solo_yearly_founding",
+                      "solo_monthly",
+                      "solo_yearly"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
           "303": {
             "description": "Redirects via Location header to Stripe Checkout",
             "headers": {
@@ -219,6 +297,114 @@
                   "format": "uri"
                 },
                 "description": "Hosted Stripe Checkout URL"
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or unknown plan key, or malformed form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "unknown_plan",
+                        "invalid_form",
+                        "invalid_length"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Submitted from another site",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "cross_site_denied"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "payload_too_large"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type is not application/x-www-form-urlencoded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "form_required"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Stripe returned an error or could not be reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Checkout broker or Stripe price temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "plan_price_not_provisioned",
+                        "checkout_not_configured"
+                      ]
+                    }
+                  }
+                }
               }
             }
           }
