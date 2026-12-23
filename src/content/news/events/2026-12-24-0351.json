@@ -1,0 +1,24 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-1745b874",
+      "item-02-91040c73",
+      "item-03-56bd990b",
+      "item-04-330def6c",
+      "item-05-c1892ef1",
+      "item-06-0433b4d6",
+      "item-07-94aa32c2",
+      "item-08-940f9053"
+    ],
+    "edition_date": "2026-12-24",
+    "edition_id": "2026-12-24-0351",
+    "edition_url": "https://aoifuture.com/news/2026-12-24-0351/",
+    "event_id": "aoi-news-2026-12-24-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-24T05:06:43+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "評価の信頼性、エージェントの業務利用、プラットフォームの対応、計算資源をめぐる9件の資料を、本文に書かれた事実に沿って取り上げた。",
+    "title": "評価の採点側と、エージェントが入る現場"
+  }
+]
