@@ -31,71 +31,34 @@
       "language": "en"
     },
     {
-      "availability": "available",
-      "billing": {
-        "provider": "stripe",
-        "mode": "human_in_the_loop_checkout_session",
-        "trial_period_days": 14,
-        "checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_monthly_founding",
-        "checkout_url_behavior": "Opens a confirmation page showing the plan, price, and trial and renewal terms. A Stripe Checkout Session is created only when the operator presses the button on that page. The same applies to each direct_checkout_url.",
-        "checkout_session_api": {
-          "method": "POST",
-          "url": "https://hardshell.aoifuture.com/v1/checkout/session",
-          "content_type": "application/json",
-          "body_example": {
-            "plan": "solo_monthly_founding"
-          },
-          "returns": [
-            "url",
-            "session_id",
-            "plan",
-            "tier",
-            "interval",
-            "trial_period_days",
-            "livemode"
-          ]
-        },
-        "plans": [
-          {
-            "lookup_key": "solo_monthly_founding",
-            "tier": "founding",
-            "interval": "month",
-            "price_usd": 19,
-            "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_monthly_founding"
-          },
-          {
-            "lookup_key": "solo_yearly_founding",
-            "tier": "founding",
-            "interval": "year",
-            "price_usd": 190,
-            "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_yearly_founding"
-          },
-          {
-            "lookup_key": "solo_monthly",
-            "tier": "standard",
-            "interval": "month",
-            "price_usd": 29,
-            "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_monthly"
-          },
-          {
-            "lookup_key": "solo_yearly",
-            "tier": "standard",
-            "interval": "year",
-            "price_usd": 290,
-            "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_yearly"
-          }
-        ]
+      "availability": "in-preparation",
+      "purchase_available": false,
+      "early_access": {
+        "url": "https://aoifuture.com/contact?topic=hardshell-early-access",
+        "method": "web_form",
+        "submitted_by": "human",
+        "agent_may_submit": false,
+        "payment_required": false,
+        "data_collected": [
+          "email address (required)",
+          "inquiry type and message (required; a starter text is pre-filled)",
+          "name, organization, article URL (optional)"
+        ],
+        "purpose": "Reply to the sign-up and send one notice when early access opens. No marketing email.",
+        "retention": "Reviewed and deleted about 90 days after the last contact. AOI Future asks first if it needs to keep the record longer, and deletes it if there is no reply.",
+        "privacy_policy": "https://aoifuture.com/privacy"
       },
-      "description": "Commercial Solo Guardian add-on for solo AI founders (up to 3 VPS nodes): Ed25519 offline-verifiable entitlements, Out-of-Band Witness outside the monitored VPS, Public Verified Trust Page, and 1-Tap HCAP v0.2 approval with pre-change rollback broker. Community scans and existing evidence exports never stop on expiration or relay outage.",
+      "description": "Paid add-on for solo AI founders (up to 3 VPS nodes), in preparation. New purchases are paused and early-access sign-up is open. The first release is planned to cover node registration, scheduled off-host reporting, and a public posture page. Outage alerts and one-tap remote approval are not included. Hardshell Community keeps working without it.",
       "id": "hardshell-solo-guardian",
-      "license": "Commercial (Solo Guardian, 14-day free trial)",
+      "license": "Commercial (Solo Guardian, in preparation)",
       "name": "Hardshell Solo Guardian",
       "price": {
         "amount": 29,
         "currency": "USD",
         "founding_amount": 19,
         "interval": "month",
-        "trial_days": 14
+        "status": "planned",
+        "note": "Not final. Confirmed before sales reopen."
       },
       "type": "subscription-software",
       "url": "https://aoifuture.com/apps/hardshell/",
@@ -105,19 +68,22 @@
       "related_hub": "https://aoifuture.com/agent-security/",
       "fail_open": true,
       "max_nodes": 3,
-      "refund_policy": "14-day free trial via Stripe; no refunds or prorated refunds after billing starts except statutory/system-error cases (see terms_url).",
+      "refund_policy": "Applies to existing subscriptions only: no refunds or prorated refunds after billing starts except statutory/system-error cases (see terms_url).",
       "use_cases": [
-        "Out-of-Band Witness outside monitored VPS",
-        "Public Verified Trust Page for solo AI founders",
-        "Ed25519 offline-verifiable license entitlements (up to 3 VPS nodes)",
-        "1-Tap HCAP v0.2 approval with pre-change rollback broker"
+        "Planned: Node registration from the CLI (up to 3 VPS nodes)",
+        "Planned: Scheduled off-host reporting of posture summaries (hardshell.posture_summary.v1 only; no secrets or app data)",
+        "Planned: Public posture page showing self-reported results"
       ],
       "language": "en",
       "agent_manifest": "https://aoifuture.com/apps/hardshell/agent.json",
       "health_url": "https://hardshell.aoifuture.com/healthz",
       "release_stage": "early_access",
       "support_model": "best_effort_no_sla",
-      "high_risk_mission_critical_excluded": true
+      "high_risk_mission_critical_excluded": true,
+      "not_included": [
+        "Alerts when a node stops reporting",
+        "One-tap remote approval"
+      ]
     },
     {
       "availability": "in-preparation",

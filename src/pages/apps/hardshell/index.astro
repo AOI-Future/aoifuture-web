@@ -6,16 +6,10 @@ export const prerender = true;
 
 const title = 'Hardshell — Local-First VPS & AI Agent Security Hardening | AOI Future';
 const description =
-  'Open-core Linux VPS & AI agent security for solo founders: local-first scanning, Docker-UFW bypass audits, hardshell guard AI cost circuit breaker, plus Solo Guardian (14-day free trial) with Out-of-Band Witness, Public Verified Trust Page, and 1-Tap HCAP v0.2 approval.';
+  'Open-core Linux VPS & AI agent security for solo founders: local-first scanning, Docker-UFW bypass audits, hardshell guard AI cost circuit breaker, free under MIT. Solo Guardian, a paid add-on for off-host reporting, is in preparation with early-access sign-up open.';
 
-const relayBase = 'https://hardshell.aoifuture.com';
-const checkoutSessionEndpoint = `${relayBase}/v1/checkout/session`;
-const checkoutUrls = {
-  foundingMonthly: `${relayBase}/checkout?plan=solo_monthly_founding`,
-  foundingYearly: `${relayBase}/checkout?plan=solo_yearly_founding`,
-  standardMonthly: `${relayBase}/checkout?plan=solo_monthly`,
-  standardYearly: `${relayBase}/checkout?plan=solo_yearly`,
-};
+// Paid checkout is paused. The sign-up goes through the existing contact form.
+const earlyAccessUrl = '/contact?topic=hardshell-early-access';
 
 const roles = [
   {
@@ -32,15 +26,15 @@ const roles = [
   },
   {
     no: '03',
-    label: 'WITNESS & TRUST PAGE (SOLO GUARDIAN)',
-    name: 'Anchor tamper-evident posture outside your VPS and share proof',
-    text: 'Sends signed posture summaries (hardshell.posture_summary.v1) to an off-host Out-of-Band Witness and maintains a Public Verified Trust Page you can link from your README or product footer.',
+    label: 'OFF-HOST REPORTING (SOLO GUARDIAN / IN PREPARATION)',
+    name: 'Register a VPS, report on a schedule, and share a posture page',
+    text: 'Planned: the CLI registers a node and sends a posture summary (hardshell.posture_summary.v1) to a server outside your VPS on a schedule. You can publish the latest result as a page to link from your README. The CLI commands for this are not released yet.',
   },
   {
     no: '04',
-    label: 'BOUNDED APPROVAL (SOLO GUARDIAN)',
-    name: '1-Tap HCAP v0.2 approval with pre-change rollback broker',
-    text: 'Privileged remediations require dual Ed25519 signatures and explicit human approval. Captures pre-change rollback state before applying bounded fixes—never silent auto-mutation.',
+    label: 'HUMAN APPROVAL (NOT AVAILABLE)',
+    name: 'Remote approval and outage alerts are not offered today',
+    text: 'One-tap remote approval and alerts when a node stops reporting are not available, and are not part of the first Solo Guardian release. Community keeps its local HCAP v0.2 execution boundaries.',
   },
 ];
 
@@ -76,7 +70,6 @@ const structuredData = {
         'Trivy, Grype, Lynis, and Nuclei aggregation enriched with EPSS, CISA KEV, OSV/GHSA, and PHP/nginx early-warning advisories',
         'hardshell guard local AI agent runaway and API cost circuit breaker',
         'Signed posture summary export (hardshell.posture_summary.v1) and HCAP v0.2 local execution boundaries',
-        'Solo Guardian: Ed25519 offline-verifiable entitlements (up to 3 VPS nodes), Out-of-Band Witness, Public Verified Trust Page, and 1-Tap HCAP approval',
         'Fail-open guarantee: Community scans, VPS uptime, and local evidence exports never stop on subscription expiry or Relay outage',
       ],
       offers: [
@@ -89,69 +82,6 @@ const structuredData = {
           url: 'https://github.com/0xshugo/hardshell',
           availability: 'https://schema.org/InStock',
         },
-        {
-          '@type': 'Offer',
-          sku: 'solo_monthly_founding',
-          name: 'Hardshell Solo Guardian — Founding Monthly (14-day free trial)',
-          price: '19',
-          priceCurrency: 'USD',
-          url: checkoutUrls.foundingMonthly,
-          availability: 'https://schema.org/InStock',
-          eligibleQuantity: { '@type': 'QuantitativeValue', value: 3, unitText: 'VPS nodes' },
-          potentialAction: {
-            '@type': 'BuyAction',
-            target: {
-              '@type': 'EntryPoint',
-              urlTemplate: checkoutUrls.foundingMonthly,
-              actionPlatform: [
-                'http://schema.org/DesktopWebPlatform',
-                'http://schema.org/MobileWebPlatform',
-              ],
-            },
-          },
-        },
-        {
-          '@type': 'Offer',
-          sku: 'solo_yearly_founding',
-          name: 'Hardshell Solo Guardian — Founding Yearly (14-day free trial)',
-          price: '190',
-          priceCurrency: 'USD',
-          url: checkoutUrls.foundingYearly,
-          availability: 'https://schema.org/InStock',
-          eligibleQuantity: { '@type': 'QuantitativeValue', value: 3, unitText: 'VPS nodes' },
-          potentialAction: {
-            '@type': 'BuyAction',
-            target: checkoutUrls.foundingYearly,
-          },
-        },
-        {
-          '@type': 'Offer',
-          sku: 'solo_monthly',
-          name: 'Hardshell Solo Guardian — Standard Monthly (14-day free trial)',
-          price: '29',
-          priceCurrency: 'USD',
-          url: checkoutUrls.standardMonthly,
-          availability: 'https://schema.org/InStock',
-          eligibleQuantity: { '@type': 'QuantitativeValue', value: 3, unitText: 'VPS nodes' },
-          potentialAction: {
-            '@type': 'BuyAction',
-            target: checkoutUrls.standardMonthly,
-          },
-        },
-        {
-          '@type': 'Offer',
-          sku: 'solo_yearly',
-          name: 'Hardshell Solo Guardian — Standard Yearly (14-day free trial)',
-          price: '290',
-          priceCurrency: 'USD',
-          url: checkoutUrls.standardYearly,
-          availability: 'https://schema.org/InStock',
-          eligibleQuantity: { '@type': 'QuantitativeValue', value: 3, unitText: 'VPS nodes' },
-          potentialAction: {
-            '@type': 'BuyAction',
-            target: checkoutUrls.standardYearly,
-          },
-        },
       ],
     },
     {
@@ -162,7 +92,7 @@ const structuredData = {
           name: 'What is the difference between Hardshell Community (free) and Solo Guardian (paid)?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Hardshell Community (MIT, $0 forever, no signup) includes Linux VPS scanning, Docker-UFW bypass audits, EPSS/KEV/OSV/GHSA and PHP/nginx early-warning triage, hardshell guard (local AI runaway & cost circuit breaker), signed posture export, and HCAP v0.2 local boundaries. Solo Guardian ($19/mo Founding or $29/mo Standard, 14-day free trial, up to 3 VPS nodes) adds Ed25519 offline-verifiable entitlements, off-host Out-of-Band Witness, a Public Verified Trust Page, and 1-Tap HCAP v0.2 approval with pre-change rollback.',
+            text: 'Hardshell Community (MIT, $0 forever, no signup) includes Linux VPS scanning, Docker-UFW bypass audits, EPSS/KEV/OSV/GHSA and PHP/nginx early-warning triage, hardshell guard (local AI runaway & cost circuit breaker), signed posture export, and HCAP v0.2 local boundaries. Solo Guardian is in preparation and cannot be purchased right now. Its first release is planned to add node registration, scheduled off-host reporting, and a public posture page for up to 3 VPS nodes. Outage alerts and one-tap remote approval are not included.',
           },
         },
         {
@@ -170,23 +100,23 @@ const structuredData = {
           name: 'What happens if I cancel Solo Guardian or the Relay goes offline?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Hardshell is fail-open by design. Canceling your subscription or experiencing a Relay outage never stops Hardshell Community scans, your monitored VPS workloads, or local viewing and exporting of existing evidence. Only commercial Solo Guardian add-ons (new Witness updates and 1-Tap HCAP approvals) stop.',
+            text: 'Hardshell is fail-open by design. Canceling your subscription or experiencing a Relay outage never stops Hardshell Community scans, your monitored VPS workloads, or local viewing and exporting of existing evidence. Only Solo Guardian features that depend on the Relay stop.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How can an AI agent initiate a Hardshell Solo Guardian purchase on behalf of a human?',
+          name: 'Can I buy Hardshell Solo Guardian today?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Fetch the machine-readable manifest at https://aoifuture.com/apps/hardshell/agent.json or https://aoifuture.com/products.json, then call POST https://hardshell.aoifuture.com/v1/checkout/session with JSON {"plan":"solo_monthly_founding"} (or solo_yearly_founding, solo_monthly, solo_yearly) to receive a live Stripe Checkout URL (14-day free trial) for human approval and payment.',
+            text: 'No. New purchases are paused while node registration and scheduled reporting are being built. You can join the early-access list at https://aoifuture.com/contact?topic=hardshell-early-access. Joining is free, takes no payment details, and does not commit you to buy.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How do the 14-day free trial and refund policy work?',
+          name: 'What happens to the information I send when I join early access?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Every Solo Guardian subscription starts with a 14-day free trial via Stripe. Cancel anytime during the trial in the Stripe Customer Portal at zero cost. Because of the 14-day free trial, charges after billing begins are non-refundable and non-prorated except for duplicate billing, material defects attributable to us, or statutory rights (see https://aoifuture.com/apps/hardshell/terms).',
+            text: 'We receive your email address and whatever you choose to write in the form. We use it to reply to you and to tell you once when early access opens. We do not send marketing email. We review and delete the record about 90 days after our last contact with you. If we need to keep it longer, we ask you first and delete it if you do not reply.',
           },
         },
         {
@@ -194,7 +124,7 @@ const structuredData = {
           name: 'How is Hardshell different from the AI-Agent Security Verification Kit ($129)?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'They are complementary. The AI-Agent Security Verification Kit ($129 one-time on Gumroad) generates design and requirements verification artifacts (JSON, PDF, digest manifest, RFC 3161 timestamps). Hardshell provides continuous production Linux VPS and local AI-agent runtime hardening, guardrails, and an off-host Trust Page.',
+            text: 'They are complementary. The AI-Agent Security Verification Kit ($129 one-time on Gumroad) generates design and requirements verification artifacts (JSON, PDF, digest manifest, RFC 3161 timestamps). Hardshell provides continuous production Linux VPS and local AI-agent runtime hardening and guardrails.',
           },
         },
       ],
@@ -216,7 +146,7 @@ const structuredData = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aoifuture.com/apps/hardshell/" />
     <meta property="og:locale" content="en_US" />
-    <link rel="alternate" type="application/json" href="/apps/hardshell/agent.json" title="Hardshell Agentic Commerce Manifest" />
+    <link rel="alternate" type="application/json" href="/apps/hardshell/agent.json" title="Hardshell Product Manifest" />
     <link rel="alternate" type="application/vnd.oai.openapi+json" href="/apps/hardshell/openapi.json" title="Hardshell Relay OpenAPI 3.1 Specification" />
     <link rel="alternate" type="application/json" href="/.well-known/agent-card.json" title="AOI Future A2A Agent Discovery Card" />
     <link rel="alternate" type="application/json" href="/products.json" title="AOI Future Product Catalog" />
@@ -235,7 +165,7 @@ const structuredData = {
     </nav>
 
     <p class="hs-status-banner" id="hs-status-banner">
-      <strong>[EARLY ACCESS / BEST-EFFORT · NO SLA]</strong> Open-source Community (MIT) available · Solo Guardian Founding ($19/mo · 14-day free trial) live via Stripe · Agentic Commerce manifest at <code>/apps/hardshell/agent.json</code>
+      <strong>[EARLY ACCESS / BEST-EFFORT · NO SLA]</strong> Open-source Community (MIT) available · Solo Guardian in preparation, new purchases paused · Early-access sign-up open
     </p>
     <div class="hs-checkout-notice" id="hs-checkout-notice" hidden></div>
 
@@ -243,19 +173,19 @@ const structuredData = {
       <p class="hs-label">HARDSHELL / COMMUNITY &amp; SOLO GUARDIAN</p>
       <h1>Inspect self-hosted VPS &amp; AI agents locally.<br />Share signed posture snapshots.</h1>
       <p class="hs-lead">
-        An assistive security posture inspection, visibility, and human-approval workflow tool built for solo AI founders running Coolify, Docker, n8n, OpenClaw, or custom MCP agents on self-hosted Linux servers. Runs local configuration checks and operator-configured AI guardrails—then pairs with Solo Guardian (Early Access, best-effort, no SLA) for off-host Witness snapshots, a Public Posture Status Page, and 1-Tap HCAP v0.2 human approvals.
+        An assistive security posture inspection and visibility tool built for solo AI founders running Coolify, Docker, n8n, OpenClaw, or custom MCP agents on self-hosted Linux servers. Runs local configuration checks and operator-configured AI guardrails. Solo Guardian, a paid add-on now in preparation, will report results to a server outside your VPS on a schedule.
       </p>
       <div class="hs-actions">
-        <a class="hs-button hs-primary" href={checkoutUrls.foundingMonthly} rel="noopener noreferrer">
-          Start 14-Day Free Trial (Founding $19/mo)
-        </a>
-        <a class="hs-button" href="https://github.com/0xshugo/hardshell" target="_blank" rel="noopener noreferrer">
+        <a class="hs-button hs-primary" href="https://github.com/0xshugo/hardshell" target="_blank" rel="noopener noreferrer">
           Use Community Free on GitHub (MIT)
+        </a>
+        <a class="hs-button" href={earlyAccessUrl}>
+          Join Solo Guardian early access
         </a>
         <a class="hs-button" href="#pricing">Compare Plans</a>
       </div>
       <p class="hs-caption">
-        Early Access · Best-effort support · No SLA · Not for high-risk/mission-critical environments. Powered by Stripe Checkout (14-day free trial, cancel anytime). Fail-open by design: expiration or Relay outages never stop Community scans, your VPS, or local evidence exports.
+        Early Access · Best-effort support · No SLA · Not for high-risk/mission-critical environments. Fail-open by design: expiration or Relay outages never stop Community scans, your VPS, or local evidence exports.
       </p>
     </header>
 
@@ -268,19 +198,19 @@ const structuredData = {
           <p>Combines Trivy, Grype, Lynis, Nuclei, and Docker-UFW bypass checks with EPSS/KEV/OSV/GHSA and PHP/nginx early warnings. <code>hardshell guard</code> adds operator-configured local rate/budget guardrails (heuristic assist, not infallible AI protection).</p>
         </article>
         <article>
-          <h3>Off-host Witness &amp; Trust Page</h3>
-          <p>Solo Guardian anchors your cryptographically signed self-audit summaries (<code>hardshell.posture_summary.v1</code>) outside the monitored VPS and publishes a Public Posture / Trust Page (transparent self-inspection snapshot, not a third-party certification).</p>
+          <h3>Off-host reporting (in preparation)</h3>
+          <p>Solo Guardian is planned to send your self-audit summaries (<code>hardshell.posture_summary.v1</code>) outside the monitored VPS and publish them as a posture page. The page shows what your own node reported. It is not a third-party certification.</p>
         </article>
         <article>
           <h3>Honest visibility, never fake green</h3>
-          <p>Explicitly records skipped checks, stale feeds, and collection gaps so "zero findings" is never mistaken for "safe". Privileged changes require signed HCAP v0.2 approval.</p>
+          <p>Explicitly records skipped checks, stale feeds, and collection gaps so "zero findings" is never mistaken for "safe". Privileged changes stay behind local HCAP v0.2 boundaries.</p>
         </article>
       </div>
     </section>
 
     <section aria-labelledby="roles-title" class="hs-section">
       <p class="hs-label">ARCHITECTURE / OPEN-CORE</p>
-      <h2 id="roles-title">Open-source host defense separated from commercial off-host proof.</h2>
+      <h2 id="roles-title">Open-source host defense first. Off-host reporting comes next.</h2>
       <ol class="hs-flow">
         {roles.map((role) => (
           <li>
@@ -299,7 +229,7 @@ const structuredData = {
 
     <section id="pricing" aria-labelledby="pricing-title" class="hs-section">
       <p class="hs-label">PLANS &amp; PRICING (USD)</p>
-      <h2 id="pricing-title">Start free with Community (MIT). Upgrade to Solo Guardian when you need external proof.</h2>
+      <h2 id="pricing-title">Start free with Community (MIT). Join early access if you need off-host reporting.</h2>
       <div class="hs-two">
         <article class="hs-status">
           <p class="hs-label">COMMUNITY / MIT LICENSE</p>
@@ -322,32 +252,23 @@ uv run hardshell status</code></pre>
         </article>
 
         <article class="hs-status hs-featured">
-          <p class="hs-label">SOLO GUARDIAN / EARLY ACCESS · BEST-EFFORT · NO SLA</p>
-          <h3>Founding $19/mo · Standard $29/mo</h3>
-          <p>Early Access commercial add-on for solo AI founders running up to 3 self-hosted VPS nodes (best-effort support, no SLA, not for mission-critical/regulated systems). 14-day free trial; save 2 months annually (Founding $190/yr · Standard $290/yr).</p>
+          <p class="hs-label">SOLO GUARDIAN / IN PREPARATION · PURCHASES PAUSED</p>
+          <h3>Planned: Founding $19/mo · Standard $29/mo</h3>
+          <p>A paid add-on for solo AI founders running up to 3 self-hosted VPS nodes (best-effort support, no SLA, not for mission-critical/regulated systems). You cannot buy it right now. Prices are planned and will be confirmed before sales reopen.</p>
           <ul>
-            <li>Ed25519 offline-verifiable license entitlements (up to 3 VPS nodes)</li>
-            <li>Out-of-Band Witness outside your monitored VPS</li>
-            <li>Public Verified Trust Page for customers and partners</li>
-            <li>1-Tap HCAP v0.2 approval &amp; pre-change rollback broker</li>
-            <li>Self-serve billing, invoices, and cancellation via Stripe Customer Portal</li>
+            <li>Planned: register up to 3 VPS nodes from the CLI</li>
+            <li>Planned: send posture summaries off-host on a schedule</li>
+            <li>Planned: a public posture page you can share</li>
+            <li>Not included: alerts when a node stops reporting</li>
+            <li>Not included: one-tap remote approval</li>
           </ul>
           <div class="hs-plan-links">
-            <a class="hs-button hs-primary" href={checkoutUrls.foundingMonthly} rel="noopener noreferrer">
-              Founding $19/mo (14-day trial)
-            </a>
-            <a class="hs-button" href={checkoutUrls.foundingYearly} rel="noopener noreferrer">
-              Founding $190/yr (14-day trial)
-            </a>
-            <a class="hs-button" href={checkoutUrls.standardMonthly} rel="noopener noreferrer">
-              Standard $29/mo (14-day trial)
-            </a>
-            <a class="hs-button" href={checkoutUrls.standardYearly} rel="noopener noreferrer">
-              Standard $290/yr (14-day trial)
+            <a class="hs-button hs-primary" href={earlyAccessUrl}>
+              Join early access (free) {'>'}
             </a>
           </div>
           <p class="hs-caption">
-            After checkout, <code>noreply@hs-mail.aoifuture.com</code> emails your license key (plaintext keys are never stored in the Relay DB). If the email arrives more than once, the key is the same. Review <a href="/apps/hardshell/terms">Terms of Service &amp; Legal Notice</a>.
+            Joining takes your email address and anything you choose to add. No payment details, no obligation. We reply to you and tell you once when early access opens, and review and delete the record about 90 days after our last contact. Already a subscriber? Your license, billing portal, and <a href="/apps/hardshell/terms">terms</a> are unchanged.
           </p>
         </article>
       </div>
@@ -365,10 +286,10 @@ uv run hardshell status</code></pre>
     </section>
 
     <section id="agentic-commerce" aria-labelledby="agentic-title" class="hs-section">
-      <p class="hs-label">AGENTIC COMMERCE / MACHINE-READABLE API</p>
-      <h2 id="agentic-title">Built for AI shopping &amp; DevOps agents (Human-in-the-Loop Checkout).</h2>
+      <p class="hs-label">FOR AI AGENTS / MACHINE-READABLE SPECS</p>
+      <h2 id="agentic-title">Agents can read the specs. A human signs up.</h2>
       <p>
-        AI assistants and autonomous DevOps agents can inspect Hardshell's full pricing, boundaries, and terms in structured JSON, then programmatically mint a live Stripe Checkout Session URL (14-day free trial) for human review and payment confirmation.
+        AI assistants and DevOps agents can read Hardshell's current status, planned pricing, and boundaries as structured JSON. Solo Guardian cannot be purchased right now, so there is no checkout to call.
       </p>
       <div class="hs-two">
         <article class="hs-status">
@@ -383,12 +304,12 @@ uv run hardshell status</code></pre>
           </ul>
         </article>
         <article class="hs-status">
-          <p class="hs-label">PROGRAMMATIC CHECKOUT</p>
-          <h3>Mint a Stripe Checkout Session</h3>
-          <p>Valid <code>plan</code> keys: <code>solo_monthly_founding</code> ($19/mo), <code>solo_yearly_founding</code> ($190/yr), <code>solo_monthly</code> ($29/mo), <code>solo_yearly</code> ($290/yr).</p>
-          <pre class="hs-code"><code>curl -sS -X POST {checkoutSessionEndpoint}   -H 'Content-Type: application/json'   -d '{'{"plan":"solo_monthly_founding"}'}'</code></pre>
+          <p class="hs-label">EARLY-ACCESS SIGN-UP</p>
+          <h3>Give the link to your operator</h3>
+          <p>If off-host reporting fits the operator's needs, show them this link:</p>
+          <pre class="hs-code hs-code-wrap"><code>https://aoifuture.com{earlyAccessUrl}</code></pre>
           <p class="hs-caption">
-            Returns JSON <code>{'{"url","session_id","plan","tier","interval","trial_period_days":14,"livemode":true}'}</code>. Present <code>url</code> to the human operator for approval and card entry. A direct link is also available at <code>{relayBase}/checkout?plan=solo_monthly_founding</code>. It opens a confirmation page, and the Checkout Session is created only when the operator presses the button.
+            Please do not submit the form on someone's behalf. It asks for the operator's own email address and their consent to the privacy policy.
           </p>
         </article>
       </div>
@@ -396,14 +317,15 @@ uv run hardshell status</code></pre>
 
     <section id="scope" aria-labelledby="scope-title" class="hs-section">
       <p class="hs-label">TRANSPARENCY / SCOPE &amp; BOUNDARIES</p>
-      <h2 id="scope-title">What is verified today—and what we honestly do not claim.</h2>
+      <h2 id="scope-title">What works today, what does not yet, and what we do not claim.</h2>
       <div class="hs-two">
         <article class="hs-status">
-          <p class="hs-label">VERIFIED / CURRENT</p>
-          <h3>Implemented &amp; live</h3>
+          <p class="hs-label">CURRENT STATUS</p>
+          <h3>Available and not yet available</h3>
           <ul>
-            <li>OSS Core: Linux VPS scanning, Docker-UFW bypass audit, EPSS/KEV/OSV/GHSA, PHP/nginx early warning, <code>hardshell guard</code>, signed posture export, HCAP v0.2 boundaries.</li>
-            <li>Solo Guardian Relay: <code>hardshell.aoifuture.com</code> live on Fly.io (Tokyo <code>nrt</code>), Stripe Checkout broker &amp; idempotent webhook processor, Ed25519 offline entitlements, Witness / Trust Page, and license key delivery with retries via Resend (<code>hs-mail.aoifuture.com</code>).</li>
+            <li><strong>Available, Community:</strong> Linux VPS scanning, Docker-UFW bypass audit, EPSS/KEV/OSV/GHSA, PHP/nginx early warning, <code>hardshell guard</code>, signed posture export, HCAP v0.2 boundaries.</li>
+            <li><strong>In preparation, Solo Guardian:</strong> the server side (<code>hardshell.aoifuture.com</code>) is running, but the CLI commands to register a node and report on a schedule are not released. New purchases are paused.</li>
+            <li><strong>Not available:</strong> alerts when a node stops reporting, and one-tap remote approval.</li>
             <li>Graceful degradation: Community scans, VPS uptime, and local evidence exports never stop on expiry or Relay outage.</li>
           </ul>
         </article>
@@ -411,8 +333,8 @@ uv run hardshell status</code></pre>
           <p class="hs-label">BOUNDARIES / NON-GUARANTEES</p>
           <h3>Explicit non-guarantees</h3>
           <ul>
-            <li>Hardshell and Public Verified Trust Pages are assistive tools—not a third-party security certification (SOC 2 / ISO 27001) or a guarantee against breaches.</li>
-            <li>Local log integrity checks cannot physically prevent tampering by a compromised root user on the same host (use Out-of-Band Witness for external anchoring).</li>
+            <li>Hardshell and its public posture pages are assistive tools based on self-reported results—not a third-party security certification (SOC 2 / ISO 27001) or a guarantee against breaches.</li>
+            <li>Local log integrity checks cannot physically prevent tampering by a compromised root user on the same host.</li>
             <li>Full warranty disclaimers, liability cap, indemnification, and legal notice are published at <a href="/apps/hardshell/terms">/apps/hardshell/terms</a>.</li>
           </ul>
         </article>
@@ -436,7 +358,7 @@ uv run hardshell status</code></pre>
         <article>
           <h3>Terms, Legal Notice &amp; Support</h3>
           <p>
-            Review trial, renewal, cancellation, refund, data handling, liability, and statutory terms at <a href="/apps/hardshell/terms">/apps/hardshell/terms</a>. For technical support or license key re-issuance, use <a href="/contact">/contact</a>.
+            For existing subscribers: review renewal, cancellation, refund, data handling, liability, and statutory terms at <a href="/apps/hardshell/terms">/apps/hardshell/terms</a>. For technical support or license key re-issuance, use <a href="/contact">/contact</a>.
           </p>
           <div class="hs-actions">
             <a class="hs-button hs-primary" href="/apps/hardshell/terms">Terms &amp; Legal Notice {'>'}</a>
@@ -470,7 +392,7 @@ uv run hardshell status</code></pre>
       } else if (state === 'canceled') {
         notice.hidden = false;
         notice.innerHTML =
-          '<strong>Checkout canceled.</strong> You have not been charged. You can start your 14-day free trial anytime from the pricing section below.';
+          '<strong>Checkout canceled.</strong> You have not been charged. New purchases are currently paused. You can join early access from the pricing section below.';
       }
     })();
   </script>
@@ -487,6 +409,8 @@ uv run hardshell status</code></pre>
   .hs-shell a:hover { text-decoration: underline; }
   .hs-shell code { font-family: var(--font-mono); font-size: 0.9em; background: var(--aoi-brand-05); padding: 2px 5px; }
   .hs-code { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--aoi-brand-20); background: var(--aoi-brand-05); overflow-x: auto; }
+  .hs-two li code { overflow-wrap: anywhere; }
+  .hs-code-wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
   .hs-code code { background: none; padding: 0; font-size: 0.86em; line-height: 1.65; }
   .hs-nav, .hs-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
   .hs-nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -520,7 +444,7 @@ uv run hardshell status</code></pre>
   .hs-skip { position: absolute; top: -100px; left: 20px; z-index: 100; background: var(--aoi-bg); color: var(--aoi-brand); padding: 14px; }
   .hs-skip:focus { top: 16px; }
   @media (max-width: 760px) {
-    .hs-grid, .hs-two, .hs-plan-links { grid-template-columns: 1fr; }
+    .hs-grid, .hs-two, .hs-plan-links { grid-template-columns: minmax(0, 1fr); }
     .hs-flow li { grid-template-columns: 1fr; gap: 12px; }
     .hs-shell { padding: 16px 20px 40px; }
     .hs-hero { padding: 48px 0 36px; }

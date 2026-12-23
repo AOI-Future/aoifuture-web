@@ -36,7 +36,11 @@ const description =
     <header class="hst-hero">
       <p class="hst-label">HARDSHELL / TERMS OF SERVICE &amp; LEGAL NOTICE</p>
       <h1>Terms of Service, Data Handling &amp; Legal Notice</h1>
-      <p class="hst-meta">Last updated: November 22, 2026</p>
+      <p class="hst-meta">Last updated: December 23, 2026</p>
+      <div class="hst-notice" role="note" aria-label="Purchase status">
+        <p><strong>New purchases of Hardshell Solo Guardian are currently paused.</strong> The subscription terms below, including pricing, free trial, purchase, and delivery, are for existing subscribers. This notice does not change those terms.</p>
+        <p>Early-access sign-up is not a purchase. We handle the information you send as described in our <a href="/privacy#consulting">Privacy Policy</a>.</p>
+      </div>
       <p class="hst-lead">
         These Terms of Service ("Terms") govern your subscription to and use of <strong>Hardshell Solo Guardian</strong> and related Relay services operated by <strong>AOI Future</strong> ("we", "us", "our"), and clarify the boundary between Solo Guardian and the open-source <strong>Hardshell Community</strong> codebase.
       </p>
@@ -53,6 +57,7 @@ const description =
         </li>
         <li>
           <strong>Hardshell Solo Guardian (Early Access — Best-Effort, No SLA)</strong>: While your subscription is active, we grant you a non-exclusive, non-transferable right to use the Solo Guardian commercial add-ons—including Ed25519 offline-verifiable entitlements for up to <strong>3 VPS nodes</strong> you are authorized to administer, off-host Out-of-Band Witness, a Public Posture Status / Trust Page (a cryptographically signed self-audit snapshot, not a third-party certification), and the 1-Tap HCAP v0.2 human-approval &amp; rollback broker via <code>hardshell.aoifuture.com</code>. Solo Guardian (including the Founding Supporter tier) is provided on a <strong>best-effort basis with no uptime or support-response SLA</strong>.
+          <p class="hst-availability"><strong>Availability note</strong>: The 1-Tap human-approval &amp; rollback broker is not currently available.</p>
         </li>
         <li>
           <strong>Acceptable Use</strong>: You may not share, resell, sublicense, or redistribute your license key, nor use Hardshell to scan, probe, or modify servers, networks, or systems without explicit authorization from their owner.
@@ -69,9 +74,11 @@ const description =
         <li><strong>14-Day Free Trial</strong>: New subscriptions include a 14-day free trial. Cancel anytime before the trial ends via the Stripe Customer Portal and you will not be charged.</li>
         <li><strong>Pricing (USD)</strong>: Founding tier — <strong>$19/month</strong> or <strong>$190/year</strong>; Standard tier — <strong>$29/month</strong> or <strong>$290/year</strong>. Applicable taxes, currency, and total amounts are displayed on Stripe Checkout before you confirm payment.</li>
         <li><strong>Billing &amp; Auto-Renewal</strong>: Payments are processed by Stripe. Your first charge occurs when the 14-day trial ends, and subscriptions renew automatically at the end of each monthly or annual billing cycle unless canceled beforehand.</li>
-        <li><strong>Self-Serve Cancellation</strong>: Cancel or manage your plan anytime via the Stripe Customer Portal. After cancellation, Solo Guardian access continues until the end of the current paid period.</li>
+        <li><strong>Self-Serve Cancellation</strong>: Cancel or manage your plan anytime via the Stripe Customer Portal. After cancellation, Solo Guardian access continues until the end of the current paid period. If you cannot find where to cancel, email <a href="mailto:legal@aoifuture.com"><code>legal@aoifuture.com</code></a>.</li>
         <li><strong>Refund Policy</strong>: Because every subscription starts with a 14-day free trial, <strong>fees paid after the trial ends are non-refundable and non-prorated</strong>, except in cases of duplicate billing, material service defects attributable to us, or where a refund is required by applicable law. Contact <a href="mailto:legal@aoifuture.com"><code>legal@aoifuture.com</code></a> for billing exceptions.</li>
-        <li><strong>Fail-Open Guarantee</strong>: If your subscription ends, expires, or the Relay is unreachable, only commercial Solo Guardian add-ons (new Witness updates, Public Trust Page updates, and 1-Tap HCAP approvals) stop. <strong>Hardshell Community (MIT) scans, your monitored VPS uptime, and local viewing/exporting of existing evidence never stop.</strong></li>
+        <li><strong>Fail-Open Guarantee</strong>: If your subscription ends, expires, or the Relay is unreachable, only commercial Solo Guardian add-ons (new Witness updates, Public Trust Page updates, and 1-Tap HCAP approvals) stop. <strong>Hardshell Community (MIT) scans, your monitored VPS uptime, and local viewing/exporting of existing evidence never stop.</strong>
+          <p class="hst-availability"><strong>Availability note</strong>: 1-Tap HCAP approvals are not currently available.</p>
+        </li>
       </ul>
     </section>
 
@@ -223,6 +230,8 @@ const description =
   .hst-lead { font-size: var(--fs-lead); line-height: 1.75; color: var(--aoi-brand-90); }
   .hst-caption { font-size: 0.92em; color: var(--aoi-brand-70); margin-bottom: 18px; }
   .hst-caps { font-family: var(--font-mono); font-size: 0.86em !important; line-height: 1.75 !important; border-left: 2px solid var(--aoi-brand-30); padding: 12px 16px; background: var(--aoi-brand-05); }
+  .hst-notice { margin: 0 0 24px; border-left: 2px solid var(--aoi-brand); padding: 12px 16px; background: var(--aoi-brand-05); }
+  .hst-availability { margin-top: 8px; }
   .hst-section { padding: 32px 0; border-top: 1px solid var(--aoi-brand-20); }
   .hst-section p, .hst-section li, .hst-section dd { color: var(--aoi-brand-90); }
   .hst-section ul { list-style: disc; padding-left: 20px; }
