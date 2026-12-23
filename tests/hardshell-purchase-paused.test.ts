@@ -30,4 +30,38 @@ describe('Hardshell purchases are paused', () => {
     expect(product.purchase_available).toBe(false);
     expect(card.capabilities.productInformation.purchaseAvailable).toBe(false);
   });
+
+  it('tells terms readers that purchases are paused and 1-Tap approval is unavailable', () => {
+    const terms = read('src/pages/apps/hardshell/terms.astro');
+    const notice = terms.indexOf('New purchases of Hardshell Solo Guardian are currently paused.');
+    expect(notice).toBeGreaterThan(-1);
+    expect(notice).toBeLessThan(terms.indexOf('<h2>1.'));
+    const [scope, billing] = [terms.split('<h2>1.')[1].split('<h2>2.')[0], terms.split('<h2>2.')[1].split('<h2>3.')[0]];
+    expect(scope).toContain('1-Tap human-approval &amp; rollback broker is not currently available.');
+    expect(billing).toContain('1-Tap HCAP approvals are not currently available.');
+    expect(billing).toMatch(/If you cannot find where to cancel, email <a href="mailto:legal@aoifuture\.com">/);
+  });
+
+  it('keeps the existing subscriber terms', () => {
+    const terms = read('src/pages/apps/hardshell/terms.astro');
+    for (const text of [
+      '<strong>$19/month</strong> or <strong>$190/year</strong>',
+      '<strong>$29/month</strong> or <strong>$290/year</strong>',
+      'New subscriptions include a 14-day free trial.',
+      'Cancel or manage your plan anytime via the Stripe Customer Portal.',
+      'fees paid after the trial ends are non-refundable and non-prorated',
+      'TOTAL SUBSCRIPTION FEES ACTUALLY PAID BY YOU TO US',
+    ]) expect(terms).toContain(text);
+  });
+
+  it('describes the single early-access notice in both the form and the privacy policy', () => {
+    const contact = read('src/pages/contact.astro');
+    const purposes = read('src/pages/privacy.astro').split('id="purpose"')[1].split('</section>')[0];
+    const inquiries = read('src/pages/privacy.astro').split('id="consulting"')[1].split('</section>')[0];
+    expect(contact).toContain('to send one notice when early access opens');
+    expect(contact).toContain('案内開始時の1回のご連絡');
+    expect(purposes).toContain('案内開始時の1回のご連絡');
+    expect(inquiries).toContain('Hardshell Solo Guardianの先行案内');
+    expect(inquiries).toContain('案内を開始するときに1回だけご連絡するため');
+  });
 });
