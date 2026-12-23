@@ -254,7 +254,7 @@
       }
     }
   ],
-  "publication_status": "public",
+  "publication_status": "withdrawn",
   "published_at": "2026-12-24T05:06:43+09:00",
   "schema_version": "aoi.news.edition.v2",
   "title": "評価の採点側と、エージェントが入る現場",
@@ -283,5 +283,7 @@
       "id": "ai-work-life",
       "label_ja": "AIと労働・生活の実感"
     }
-  ]
+  ],
+  "withdrawal_note": "取り下げ手順の訓練のため、この号を取り下げました。",
+  "withdrawn_at": "2026-12-24T05:37:56+09:00"
 }
