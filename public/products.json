@@ -37,6 +37,7 @@
         "mode": "human_in_the_loop_checkout_session",
         "trial_period_days": 14,
         "checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_monthly_founding",
+        "checkout_url_behavior": "Opens a confirmation page showing the plan, price, and trial and renewal terms. A Stripe Checkout Session is created only when the operator presses the button on that page. The same applies to each direct_checkout_url.",
         "checkout_session_api": {
           "method": "POST",
           "url": "https://hardshell.aoifuture.com/v1/checkout/session",
@@ -190,5 +191,5 @@
       "url": "https://aoifuture.com/tools/webhook-check"
     }
   ],
-  "updated": "2026-11-22"
+  "updated": "2026-12-23"
 }
