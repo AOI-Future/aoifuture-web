@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { SHOW_NEWS_LINKS } from '../../config/site';
 
 export const prerender = true;
 ---
@@ -17,7 +16,7 @@ export const prerender = true;
       <p class="agent-lede">ここは人とAIが一緒につくる、作品と仕事の仕組みの実験場です。読んで、必要なら引用して、リンクを残してください。</p>
       <div class="agent-actions">
         <a href="/llms.txt">machine-readable note <span aria-hidden="true">→</span></a>
-        {SHOW_NEWS_LINKS && <a href="/news/">AOIFUTURE News <span aria-hidden="true">→</span></a>}
+        <a href="/news/">AOIFUTURE News <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
