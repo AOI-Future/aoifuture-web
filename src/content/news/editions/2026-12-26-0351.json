@@ -1,0 +1,203 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-34700f69"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-05-66d6eac2"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-5519866e",
+        "item-02-5bea2187",
+        "item-03-0a4cba08"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-26T03:51:18+09:00",
+  "dek": "脳波、母子保健、定理証明の評価結果と、中国の希土類輸出禁止検討、SpaceXの軌道データセンター承認、AI待ち時間の声を整理する。",
+  "edition_date": "2026-12-26",
+  "edition_id": "2026-12-26-0351",
+  "generated_at": "2026-12-26T03:51:18+09:00",
+  "headline_ja": "高い評価値が現場で崩れる事例と、AIチップ規制・軌道データセンターをめぐる動き",
+  "items": [
+    {
+      "caveat": "プレプリントで、臨床側は患者5人と健常者5人の小規模コホートである。著者ら自身も、区間単位の評価では患者レベルの性能は推論しにくいとしている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-5519866e",
+      "language": "en",
+      "observed_at": "2026-12-26T03:51:18+09:00",
+      "published_at": "2026-12-09T00:00:00+09:00",
+      "role": "lead",
+      "selection_reason": "公開データセットでの高い評価値が、独立した臨床記録でどこまで通用するかを数値で示しており、評価の信頼性という問いに直接関わるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "Bonn脳波データセットの400区間（健常者の頭皮記録と発作間欠期の頭蓋内記録）で10個のオープンソースモデルを10分割交差検証したところ、全モデルのAUCは0.99〜1.00だった。Bonn全区間で訓練したモデルを、てんかん患者5人と健常者5人の日常的な頭皮記録で試すと、精度は36.0〜43.5%、AUCは0.30〜0.38だった。臨床コホートで訓練した場合、参加者が重複する条件では精度97.0%、保留参加者では42.7〜49.0%だった。著者らは、記録様式の交絡と参加者識別子の欠如により、Bonnでの成績は診断妥当性を示さないとしている。",
+      "source_kind": "paper",
+      "source_title": "[2612.15061] The Bonn EEG dataset was never designed for epilepsy diagnosis",
+      "source_url": "https://arxiv.org/abs/2612.15061",
+      "title": "Bonn脳波データの高精度は臨床記録に移らず",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-26T03:51:18+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者らが自ら作ったベンチマークと自らの提案手法による自己報告で、第三者による再現は本文からは確認できない。論文はv3まで改訂されている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-5bea2187",
+      "language": "en",
+      "observed_at": "2026-12-26T03:51:18+09:00",
+      "published_at": "2026-07-15T00:00:00+09:00",
+      "role": "brief",
+      "selection_reason": "医療系ベンチマークの高得点が、似た症状の区別という実用上の頑健性をどこまで示すかを、数値で示す資料だから選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "HelpMum MamaBenchは、母子保健向けの反事実ベンチマークとして、専門家が作成した臨床記述434件を217組、371の病態にわたって用意している。指標はBias Trap Rate（BTR）で、基本ケースに正答したうえで反事実ケースを誤る条件付き確率である。4つのフロンティアLLMの8構成で、基本精度は頑健精度を16〜28ポイント過大に見せていた。著者らが提案する検索手法EA-RAGは、Claude Sonnet 4.6でBTR 20.3%、頑健精度65.0%となり、基本精度を下げずにBTRを5.5ポイント下げた。約20%のBTRが残るため、臨床AIの反事実的頑健性は未解決としている。",
+      "source_kind": "paper",
+      "source_title": "[2607.14385] HelpMum MamaBench: Benchmarking LLM Robustness in Maternal and Child Health Diagnosis through Counterfactual Clinical Perturbation",
+      "source_url": "https://arxiv.org/abs/2607.14385",
+      "title": "母子保健AIの頑健性、反事実ペアで16〜28ポイントの差",
+      "topics": [
+        "domain-eval-robustness"
+      ],
+      "verification": {
+        "checked_at": "2026-12-26T03:51:18+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者らの自己報告で、評価はminiF2FとProofNetに限られる。本文からはICLR 2027採択とあるが、結果の第三者による再現は示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-0a4cba08",
+      "language": "en",
+      "observed_at": "2026-12-26T03:51:18+09:00",
+      "published_at": "2026-12-21T00:00:00+09:00",
+      "role": "brief",
+      "selection_reason": "外部検証器の出力を学習に取り込み、証明の誤りを事前に見つける手法で、検証と信頼性の関係を考える材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、証明の各ステップに加えてLeanのゴール状態とエラーメッセージも予測する「Lean世界モデル」を訓練する手法を提案している。Qwen3の4Bと8Bを教師あり微調整とGRPOで訓練し、Leanの注釈なしで同じ段階を経た標準の証明器と比較した。GRPO後の8B世界モデル証明器は、miniF2Fで平均pass@32が75.54%、ProofNetで16.35%に達し、標準の証明器は70.36%と13.93%だった。また、Leanが却下する試行のうちminiF2Fの70.6%（適合率98.5%）、ProofNetの58.7%（適合率100%）を自ら検出できた。データとモデルはHugging Faceで、コードはGitHubで公開するとしている。",
+      "source_kind": "paper",
+      "source_title": "[2612.34760] Formal Theorem Proving with Lean World Models",
+      "source_url": "https://arxiv.org/abs/2612.34760",
+      "title": "Lean世界モデル：証明器が自らの誤りを予測",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2026-12-26T03:51:18+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "提供された本文は途中までで、全体は読めていない。記事は懐疑的な専門家の見方が中心で、計画の実現性や費用の根拠は本文の範囲では示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-34700f69",
+      "language": "en",
+      "observed_at": "2026-12-26T03:51:18+09:00",
+      "published_at": "2026-12-24T00:00:00+09:00",
+      "role": "major",
+      "selection_reason": "計算資源を地上から軌道に広げる計画が、制度面で承認された事実と、それに対する専門家の懸念を併せて伝えており、供給の経済性を考える材料になるため選んだ。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "The Vergeの記事によると、SpaceXはStarmindプログラムの一環として、太陽同期の低軌道に最大100万機のデータセンター衛星を打ち上げる承認を連邦通信委員会（FCC）から受けた。1機は幅約75メートル、重さ2トン超で、Starlink衛星の数メートルより大きい。現在の軌道上の稼働衛星は1万7000機超とされる。記事は、技術が実用段階かを疑う専門家、経済性に確信を持てない金融関係者、夜空への影響を懸念する天文学者の声を紹介している。最大の障害は冷却だとも述べている。",
+      "source_kind": "original-reporting",
+      "source_title": "The night sky is not your server farm | The Verge",
+      "source_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+      "title": "SpaceXの軌道データセンター、最大100万機をFCCが承認",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2026-12-26T03:51:18+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "匿名の掲示板の少数の発言で、代表性はない。投稿の日付も本文では「1日前」としか分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-66d6eac2",
+      "language": "en",
+      "observed_at": "2026-12-26T03:51:18+09:00",
+      "role": "major",
+      "selection_reason": "エージェントに仕事を任せたあとの人間の待ち時間と注意の使い方について、利用者の実感が出ている投稿として選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker Newsの質問投稿（2ポイント）で、投稿者はAIエージェントが数十分から数時間、場合によっては数日かかることがあり、その間に気を散らせず、文脈切り替えの負担も大きいと述べ、待つ間の過ごし方を尋ねている。返信では、文脈切り替えの負担はそれほどでもなく、並行数を調整して自然に感じるまで試すとよい、タスクが似ていれば1つのオーケストレーターにまとめられる、という意見があった。ほかには、HNを見る、読書や学習をする、エージェントを増やす、といった回答があった。",
+      "source_kind": "analysis",
+      "source_title": "Ask HN: What do you do while waiting for AI to finish its output? | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51032957",
+      "title": "AIの出力待ち時間に何をするか、HNの問い",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-26T03:51:18+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-26T03:53:17+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "評価の落とし穴と計算資源の供給",
+  "topics": [
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "domain-eval-robustness",
+      "label_ja": "ドメイン評価と頑健性"
+    },
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}
