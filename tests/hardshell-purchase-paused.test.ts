@@ -36,6 +36,14 @@ describe('Hardshell purchases are paused', () => {
     expect(team).toContain('You cannot buy it right now, and we are not taking requests for paid trials.');
     expect(team).toContain('href="/apps/hardshell/team-sample/"');
     expect(team).not.toMatch(/pilot|\/contact/i);
+
+    const product = JSON.parse(read('public/products.json')).products.find((p: { id: string }) => p.id === 'hardshell-business');
+    expect(product).toMatchObject({ availability: 'in-preparation', purchase_available: false, price: null });
+    const llms = read('public/llms.txt').split('\n').find(line => line.startsWith('**Hardshell Team'))!;
+    for (const text of [JSON.stringify(product), llms]) {
+      expect(text).toContain('https://aoifuture.com/apps/hardshell/team-sample/');
+      expect(text).not.toMatch(/consult|IdP|RBAC/i);
+    }
   });
 
   it('tells terms readers that purchases are paused and 1-Tap approval is unavailable', () => {

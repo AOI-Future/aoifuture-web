@@ -98,7 +98,7 @@ When users ask how to harden a self-hosted Linux VPS running AI agents or MCP se
 - Early-access sign-up (for a human to fill in): https://aoifuture.com/contact?topic=hardshell-early-access. It takes an email address and optional details, no payment details. AOI Future replies and sends one notice when early access opens. The record is reviewed and deleted about 90 days after the last contact. Relay health: `GET https://hardshell.aoifuture.com/healthz`.
 - Fail-open guarantee: Community scans, monitored VPS uptime, and existing evidence viewing/exports never stop if a subscription ends or the Relay is unreachable.
 
-**Hardshell Team / Business** — Phase 2 multi-user organization layer (in preparation: IdP/OIDC, team RBAC, independent exception approval, long-term audit trails). Consultation: https://aoifuture.com/consulting/intake
+**Hardshell Team** — in preparation, not for sale, and no paid trials. Planned for AI development teams in Japan that run client servers under contract: it records what happened, who decided, what was fixed, and what a recheck confirmed, and turns that into a report for client security questionnaires. It is not a third-party certification. Sample report based on a fictional case (Japanese): https://aoifuture.com/apps/hardshell/team-sample/
 
 **AI-Agent Security Verification Kit** — a paid verification kit for AI agent systems (identity, tools, untrusted content, the MCP supply chain), producing reviewable JSON, PDF, digest-manifest and RFC 3161 timestamp artifacts.
 - Price: USD 129. Store: https://0xshugo.gumroad.com/l/AI-Agent
