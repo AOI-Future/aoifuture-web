@@ -36,9 +36,8 @@ const description =
     <header class="hst-hero">
       <p class="hst-label">HARDSHELL / TERMS OF SERVICE &amp; LEGAL NOTICE</p>
       <h1>Terms of Service, Data Handling &amp; Legal Notice</h1>
-      <p class="hst-meta">Last updated: December 23, 2026</p>
-      <div class="hst-notice" role="note" aria-label="Purchase status">
-        <p><strong>New purchases of Hardshell Solo Guardian are currently paused.</strong> The subscription terms below, including pricing, free trial, purchase, and delivery, are for existing subscribers. This notice does not change those terms.</p>
+      <p class="hst-meta">Last updated: December 26, 2026</p>
+      <div class="hst-notice" role="note" aria-label="Early-access sign-up">
         <p>Early-access sign-up is not a purchase. We handle the information you send as described in our <a href="/privacy#consulting">Privacy Policy</a>.</p>
       </div>
       <p class="hst-lead">
@@ -85,7 +84,7 @@ const description =
     <section class="hst-section">
       <h2>3. License Delivery, Offline Verification &amp; Data Handling</h2>
       <p>
-        Immediately after Stripe Checkout completes, we send a one-time license key and setup instructions from <code>noreply@hs-mail.aoifuture.com</code>. The Relay database does not store plaintext license keys—only HMAC digests. If you lose your key, request re-issuance via <a href="/contact">/contact</a>.
+        Immediately after Stripe Checkout completes, we email your license key (one key, valid on up to 3 servers) and setup instructions from <code>noreply@hs-mail.aoifuture.com</code>. The Relay database does not store plaintext license keys—only HMAC digests. If you lose your key, request re-issuance via <a href="/contact">/contact</a>.
       </p>
       <p>
         Activation and refresh issue an Ed25519-signed entitlement token that your client verifies offline using the pinned public key. Out-of-Band Witness endpoints receive only signed posture summaries (<code>hardshell.posture_summary.v1</code>) and node identification metadata; we do not collect your VPS private keys, application source code, or database contents. If you enable a Public Verified Trust Page, posture summaries and verification status under your chosen slug are publicly accessible on the web.

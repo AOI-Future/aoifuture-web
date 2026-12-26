@@ -26,7 +26,8 @@ test('Hardshell early access pre-fills the shared form and states how data is ha
   });
   await page.goto('/contact?topic=hardshell-early-access');
   await expect(page.getByRole('heading', { name: 'Hardshell Solo Guardian early access' })).toBeVisible();
-  await expect(page.getByText(/cannot be purchased right now/)).toBeVisible();
+  await expect(page.getByText(/Signing up is free, takes no payment/)).toBeVisible();
+  await expect(page.getByText(/cannot be purchased|現在は購入できません/)).toHaveCount(0);
   await expect(page.getByText(/about 90 days after our last contact/)).toBeVisible();
   await expect(page.getByLabel(/お問い合わせの種類/)).toHaveValue('AOI Future / NICTIA');
   await page.getByLabel(/返信先メールアドレス/).fill('test@example.com');

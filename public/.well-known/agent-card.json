@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "name": "AOI Future — Hardshell Product Information",
-  "description": "Official machine-readable discovery card for AOI Future and Hardshell, a local-first Linux VPS & AI agent security posture inspection and visibility tool (MIT). Solo Guardian, a paid add-on for off-host reporting, is in preparation: it cannot be purchased right now, and early-access sign-up is open. Best-effort, no SLA, not for high-risk/mission-critical systems.",
+  "description": "Official machine-readable discovery card for AOI Future and Hardshell, a local-first Linux VPS & AI agent security posture inspection and visibility tool (MIT). Solo Guardian is a paid add-on for off-host reporting with a 14-day free trial. Best-effort, no SLA, not for high-risk/mission-critical systems.",
   "url": "https://aoifuture.com/apps/hardshell/",
   "provider": {
     "organization": "AOI Future",
     "url": "https://aoifuture.com/"
   },
-  "version": "2026-12-23",
+  "version": "2026-12-26",
   "documentationUrl": "https://aoifuture.com/apps/hardshell/",
   "defaultInputModes": [
     "application/json",
@@ -22,14 +22,16 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "productInformation": {
-      "purchaseAvailable": false,
-      "earlyAccessUrl": "https://aoifuture.com/contact?topic=hardshell-early-access",
-      "signUpSubmittedBy": "human",
+      "purchaseAvailable": true,
+      "humanApprovalRequired": true,
+      "billingProvider": "stripe",
+      "currency": "USD",
       "manifestUrl": "https://aoifuture.com/apps/hardshell/agent.json",
       "openapiUrl": "https://aoifuture.com/apps/hardshell/openapi.json",
       "catalogUrl": "https://aoifuture.com/products.json",
       "llmsTxtUrl": "https://aoifuture.com/llms.txt",
       "termsUrl": "https://aoifuture.com/apps/hardshell/terms",
+      "checkoutSessionEndpoint": "https://hardshell.aoifuture.com/v1/checkout/session",
       "healthEndpoint": "https://hardshell.aoifuture.com/healthz",
       "releaseStage": "early_access",
       "supportModel": "best_effort_no_sla",
@@ -40,7 +42,7 @@
     {
       "id": "hardshell-product-evaluation",
       "name": "Evaluate Hardshell fit for Linux VPS & AI agent security",
-      "description": "Read structured product capabilities, honest non-certification boundaries, the MIT Community quickstart, and Solo Guardian's preparation status from https://aoifuture.com/apps/hardshell/agent.json.",
+      "description": "Read structured product capabilities, honest non-certification boundaries, the MIT Community quickstart, and Solo Guardian plans from https://aoifuture.com/apps/hardshell/agent.json.",
       "tags": [
         "linux-security",
         "vps-hardening",
@@ -51,19 +53,21 @@
       ],
       "examples": [
         "Find a local-first Linux VPS & AI agent security tool with a runaway cost circuit breaker",
-        "Check whether Hardshell Solo Guardian is available and what is planned"
+        "Check pricing and 14-day free trial terms for Hardshell Solo Guardian"
       ]
     },
     {
-      "id": "hardshell-early-access",
-      "name": "Point a human to the Hardshell Solo Guardian early-access sign-up",
-      "description": "Show the operator https://aoifuture.com/contact?topic=hardshell-early-access. The operator fills in and submits the form. Agents must not submit it on their behalf. No payment is taken.",
+      "id": "hardshell-checkout-session",
+      "name": "Create Hardshell Solo Guardian Stripe Checkout Session",
+      "description": "Call POST https://hardshell.aoifuture.com/v1/checkout/session with a plan key (solo_monthly_founding, solo_yearly_founding, solo_monthly, solo_yearly) to mint a live Stripe Checkout URL for human operator approval.",
       "tags": [
-        "early-access",
-        "human-in-the-loop"
+        "agentic-commerce",
+        "stripe-checkout",
+        "human-in-the-loop",
+        "saas-subscription"
       ],
       "examples": [
-        "How can I hear when Hardshell Solo Guardian opens?"
+        "Create a 14-day free trial checkout link for Hardshell Solo Guardian Founding ($19/mo)"
       ]
     }
   ]

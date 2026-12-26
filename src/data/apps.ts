@@ -64,7 +64,7 @@ export const apps: AppEntry[] = [
     id: '006',
     slug: 'hardshell',
     name: 'HARDSHELL',
-    desc: 'Local-first Linux VPS & AI agent security hardening (MIT Community) / Solo Guardian off-host reporting in preparation (English / Global)',
+    desc: 'Local-first Linux VPS & AI agent security hardening (MIT Community) + Solo Guardian off-host reporting (English / Global)',
     status: 'LIVE',
     repo: '0xshugo/hardshell',
   },

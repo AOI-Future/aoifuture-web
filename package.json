@@ -14,6 +14,7 @@
     "test:agent-security:e2e": "playwright test tests/agent-security-reference.spec.ts",
     "test:intake": "vitest run tests/consultation-*.test.ts tests/notion-consultation.test.ts",
     "test:intake:e2e": "playwright test tests/consultation-intake.spec.ts tests/contact-intake.spec.ts",
+    "test:hardshell": "vitest run tests/hardshell-purchase-open.test.ts",
     "test:hardshell-team-sample:e2e": "playwright test --config=playwright.hardshell-team-sample.config.ts",
     "test:news-contract": "vitest run tests/news-contract.test.mjs",
     "test:news-og": "vitest run tests/news-og.test.mjs",
