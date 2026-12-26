@@ -13,6 +13,7 @@ test('sample page states its limits and serves the PDF', async ({ page, request 
   await expect(page.getByText('購入や有料試用の受付はありません。')).toBeVisible();
   await expect(page.getByText('第三者による認証や、サーバーの安全の保証ではありません。')).toBeVisible();
   await expect(page.getByText('価格（検証中の仮の価格）')).toBeVisible();
+  await expect(page.getByText('記録の本体は、ご利用者のサーバーに置きます。外部での受領記録を使う場合だけ、ご利用者が選んだ点検結果の要約をHardshellの運営者が受け取る予定です。')).toBeVisible();
   await expect(page.getByText('見本は架空の事例に基づく書式例です。')).toBeVisible();
   await expect(page.locator('a[href*="checkout"], a[href*="stripe"], a[href*="gumroad"]')).toHaveCount(0);
 
