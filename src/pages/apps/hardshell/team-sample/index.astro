@@ -71,7 +71,7 @@ const summary = [
       </div>
       <figure class="ts-figure">
         <a href={pdf} target="_blank" rel="noopener">
-          <img src="/apps/hardshell/team-sample/sample-report.png" width="1190" height="1682" alt="架空の対処報告書の1ページ目。先頭に「架空の見本」と表示され、結論、対処した事例、経過、確認できていないことが並ぶ。" />
+          <img src="/apps/hardshell/team-sample/sample-report.png" width="1190" height="1682" alt="架空の対処報告書の1ページ目。先頭に「架空の見本」と表示され、結論、対処した事例、経過、確認できていないことが並ぶ。新しいタブでPDFを開きます。" />
         </a>
         <figcaption>架空の見本</figcaption>
       </figure>
@@ -168,7 +168,7 @@ const summary = [
             <h3>お預かりする情報の扱い</h3>
             <ul class="ts-list">
               <li>お預かりするもの: 使い道、価格への回答、メールアドレス、会社名（任意）。</li>
-              <li>使う目的: Hardshell Team の商品内容と価格の検討、ご回答への返信。営業目的のメール配信には使いません。</li>
+              <li>使う目的: Hardshell Team の商品内容と価格の検討、確認が必要な場合の返信。すべての回答に返信するわけではありません。営業目的のメール配信には使いません。</li>
               <li>保管: Vercelを経由してNotionに保管し、最終連絡から90日を目安に見直して削除します。</li>
               <li>早めの削除をご希望の場合: <a href="mailto:legal@aoifuture.com">legal@aoifuture.com</a> へご連絡ください。</li>
             </ul>
@@ -176,6 +176,7 @@ const summary = [
           <label class="ts-check"><input name="noSensitiveData" type="checkbox" required /><span>第三者の個人情報や機密情報を入力していません。</span></label>
           <label class="ts-check"><input name="privacyPolicy" type="checkbox" required /><span><a href="/privacy#consulting" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。</span></label>
           <label class="ts-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+          {config.turnstileSiteKey && <p>不正送信を防ぐための確認が終わると、送信ボタンを押せます。確認が表示されない場合は<a href="/contact">お問い合わせページ</a>をご利用ください。</p>}
           <div data-turnstile></div>
           <button class="ts-button ts-primary" type="submit" disabled>意見を送る</button>
           <noscript><p>送信にはJavaScriptが必要です。</p></noscript>
@@ -201,20 +202,39 @@ const summary = [
     const result = form.querySelector<HTMLElement>('[data-result]')!;
     const turnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
     let idempotencyKey = crypto.randomUUID();
+    const sitekey = form.dataset.turnstileSiteKey;
     let turnstileToken = '';
-    button.disabled = false;
+    let sending = false;
+    const updateButton = () => { button.disabled = sending || (!!sitekey && !turnstileToken); };
+    const setToken = (token: string) => { turnstileToken = token; updateButton(); };
+    updateButton();
     // An edited answer is a new submission; an unchanged retry keeps its key.
     form.addEventListener('input', () => { idempotencyKey = crypto.randomUUID(); });
 
-    const sitekey = form.dataset.turnstileSiteKey;
+    const failureMessage = (code: string, retryAfter: number, fields: Record<string, string>) => {
+      if (code === 'rate_limited') return `送信数の上限に達しました。入力内容は残っています。${retryAfter > 3600 ? '明日以降' : '1時間ほどおいて'}もう一度お試しください。`;
+      if (code.startsWith('turnstile_') && code !== 'turnstile_unavailable' && code !== 'turnstile_not_configured') return '不正送信を防ぐための確認ができませんでした。入力内容は残っています。確認が終わってから、もう一度お送りください。';
+      if (code === 'validation_failed') {
+        const timing = fields['antiSpam.formStartedAt'];
+        if (timing === 'form_expired') return 'ページを開いてから時間がたったため、送信できませんでした。ページを再読み込みして、もう一度ご入力ください。';
+        if (timing === 'submitted_too_quickly') return '送信が早すぎたため、受け付けられませんでした。入力内容は残っています。数秒おいてもう一度お送りください。';
+        return '入力内容に不備があり、送信できませんでした。メールアドレスなどをご確認ください。';
+      }
+      return '送信できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。';
+    };
+
     if (sitekey) {
       const mount = () => {
         const api = turnstile();
         if (!api) { setTimeout(mount, 100); return; }
-        api.render(form.querySelector('[data-turnstile]')!, {
+        const widget = form.querySelector<HTMLElement>('[data-turnstile]')!;
+        api.render(widget, {
           sitekey,
-          callback: (token: string) => { turnstileToken = token; },
-          'expired-callback': () => { turnstileToken = ''; },
+          // The normal and flexible widgets need 300px.
+          size: widget.clientWidth < 300 ? 'compact' : 'normal',
+          callback: setToken,
+          'expired-callback': () => setToken(''),
+          'error-callback': () => setToken(''),
         });
       };
       mount();
@@ -224,7 +244,9 @@ const summary = [
       event.preventDefault();
       const data = new FormData(form);
       const text = (name: string) => (data.get(name)?.toString() || '').trim();
-      button.disabled = true;
+      if (sending || (sitekey && !turnstileToken)) return;
+      sending = true;
+      updateButton();
       result.textContent = '送信しています…';
       try {
         const response = await fetch('/api/contact-intake', {
@@ -244,15 +266,20 @@ const summary = [
           }),
         });
         const body = await response.json();
-        if (!response.ok) throw new Error(body.error || 'request_failed');
+        if (!response.ok) {
+          result.textContent = failureMessage(String(body.error || ''), Number(body.retryAfter) || 0, body.fields || {});
+          return;
+        }
         form.reset();
         idempotencyKey = crypto.randomUUID();
         result.textContent = `受け付けました。ありがとうございます。受付番号: ${body.receiptId}`;
       } catch {
-        result.textContent = '送信できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。';
+        result.textContent = failureMessage('', 0, {});
       } finally {
-        button.disabled = false;
-        if (sitekey) { turnstileToken = ''; turnstile()?.reset(); }
+        sending = false;
+        // A token is single use, so wait for the next one before allowing another send.
+        setToken('');
+        if (sitekey) turnstile()?.reset();
       }
     });
   }
@@ -267,7 +294,7 @@ const summary = [
   .ts-form .ts-check { grid-template-columns: 20px 1fr; align-items: center; gap: 12px; min-height: var(--tap-min); font-weight: 400; }
   .ts-form .ts-check > span { font-size: var(--fs-body); color: var(--aoi-brand-90); }
   .ts-check input { width: 20px; height: 20px; accent-color: var(--aoi-brand); }
-  .ts-check a, .ts-handling a, .ts-form-off a { text-decoration: underline; }
+  .ts-form a, .ts-form-off a { text-decoration: underline; }
   .ts-handling { border: 1px solid var(--aoi-brand-20); padding: 20px; }
   .ts-form .ts-trap { position: absolute; left: -9999px; }
   .ts-form button { justify-self: start; cursor: pointer; }
