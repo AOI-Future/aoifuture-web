@@ -15,7 +15,20 @@
     "published_at": "2026-12-26T03:53:17+09:00",
     "revision": 1,
     "schema_version": "aoi.news.edition-event.v1",
-    "summary": "脳波、母子保健、定理証明の評価結果と、中国の希土類輸出禁止検討、SpaceXの軌道データセンター承認、AI待ち時間の声を整理する。",
+    "summary": "脳波・母子保健・定理証明の研究評価、SpaceXの軌道データセンターに関する報道、AIの出力待ち時間についての利用者の声を整理する。",
+    "title": "評価の落とし穴と計算資源の供給"
+  },
+  {
+    "changed_signal_ids": [],
+    "edition_date": "2026-12-26",
+    "edition_id": "2026-12-26-0351",
+    "edition_url": "https://aoifuture.com/news/2026-12-26-0351/",
+    "event_id": "aoi-news-2026-12-26-0351-r002",
+    "event_kind": "edition-note-updated",
+    "published_at": "2026-12-26T14:56:00+09:00",
+    "revision": 2,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "見出しと要約を訂正しました。公開時の見出しと要約に、この号で扱っていない話題（AIチップ規制、中国の希土類輸出禁止の検討）が入っていたため、扱っている5件（脳波・母子保健・定理証明の研究評価、SpaceXの軌道データセンター、AIの出力待ち時間）に合わせて直しました。",
     "title": "評価の落とし穴と計算資源の供給"
   }
 ]
