@@ -64,7 +64,7 @@ const summary = [
         <p class="ts-lead">何が起き、誰が判断し、何を直したかを1枚で伝える報告書です。再点検で確認したことと、結果を追って報告することを分けて書けます。</p>
         <p class="ts-lead">データベースの接続設定を見直した架空の事例で、記載の粒度をご確認ください。</p>
         <div class="ts-actions">
-          <a class="ts-button ts-primary" href={pdf} target="_blank" rel="noopener">架空の対処報告書を見る（PDF・1ページ）</a>
+          <a class="ts-button ts-primary" href={pdf} target="_blank" rel="noopener">架空の対処報告書を見る（PDF・1ページ）<span class="sr-only">、新しいタブで開きます</span></a>
           <a class="ts-button" href={pdf} download>PDFをダウンロード</a>
         </div>
         <p class="ts-caption">登録なしで開けます。見本に出てくる会社、担当者、出来事はすべて架空です。</p>
@@ -174,7 +174,7 @@ const summary = [
             </ul>
           </div>
           <label class="ts-check"><input name="noSensitiveData" type="checkbox" required /><span>第三者の個人情報や機密情報を入力していません。</span></label>
-          <label class="ts-check"><input name="privacyPolicy" type="checkbox" required /><span><a href="/privacy#consulting" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。</span></label>
+          <label class="ts-check"><input name="privacyPolicy" type="checkbox" required /><span><a href="/privacy#consulting" target="_blank" rel="noopener">プライバシーポリシー<span class="sr-only">（新しいタブで開きます）</span></a>に同意します。</span></label>
           <label class="ts-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
           {config.turnstileSiteKey && <p>不正送信を防ぐための確認が終わると、送信ボタンを押せます。確認が表示されない場合は<a href="/contact">お問い合わせページ</a>をご利用ください。</p>}
           <div data-turnstile></div>
@@ -213,7 +213,8 @@ const summary = [
 
     const failureMessage = (code: string, retryAfter: number, fields: Record<string, string>) => {
       if (code === 'rate_limited') return `送信数の上限に達しました。入力内容は残っています。${retryAfter > 3600 ? '明日以降' : '1時間ほどおいて'}もう一度お試しください。`;
-      if (code.startsWith('turnstile_') && code !== 'turnstile_unavailable' && code !== 'turnstile_not_configured') return '不正送信を防ぐための確認ができませんでした。入力内容は残っています。確認が終わってから、もう一度お送りください。';
+      // Without a site key there is no check on the page for the sender to finish.
+      if (sitekey && code.startsWith('turnstile_') && code !== 'turnstile_unavailable' && code !== 'turnstile_not_configured') return '不正送信を防ぐための確認ができませんでした。入力内容は残っています。確認が終わってから、もう一度お送りください。';
       if (code === 'validation_failed') {
         const timing = fields['antiSpam.formStartedAt'];
         if (timing === 'form_expired') return 'ページを開いてから時間がたったため、送信できませんでした。ページを再読み込みして、もう一度ご入力ください。';

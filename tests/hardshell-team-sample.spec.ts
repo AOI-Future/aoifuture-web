@@ -16,6 +16,9 @@ test('sample page states its limits and serves the PDF', async ({ page, request 
   await expect(page.getByText('見本は架空の事例に基づく書式例です。')).toBeVisible();
   await expect(page.locator('a[href*="checkout"], a[href*="stripe"], a[href*="gumroad"]')).toHaveCount(0);
 
+  // Links that open a new tab say so in their names.
+  for (const link of await page.locator('main a[target="_blank"]').all()) await expect(link).toHaveAccessibleName(/新しいタブ/);
+
   const file = await request.get(pdf);
   expect(file.status()).toBe(200);
   const body = (await file.body()).toString('latin1');
@@ -24,7 +27,8 @@ test('sample page states its limits and serves the PDF', async ({ page, request 
   expect(body).toContain('/ToUnicode');
   expect(body).toContain('/Lang (ja)');
   expect(body).toContain('/Title');
-  expect(body).not.toMatch(/macOS Version|\/Author|\/Users\//);
+  expect(body).toContain('+NotoSansJP-Regular');
+  expect(body).not.toMatch(/Hiragino|macOS Version|\/Author|\/Users\//);
 
   const links = await page.locator('main a[href^="/"]').evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('href')!.split('#')[0]))]);
   for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
@@ -88,6 +92,9 @@ test('failures explain what the sender can do', async ({ page }) => {
     [429, { error: 'rate_limited', retryAfter: 3600 }, /上限に達しました。.*1時間ほどおいて/],
     [400, { error: 'validation_failed', fields: { email: 'invalid_email' } }, /入力内容に不備/],
     [400, { error: 'validation_failed', fields: { 'antiSpam.formStartedAt': 'form_expired' } }, /再読み込み/],
+    [400, { error: 'validation_failed', fields: { 'antiSpam.formStartedAt': 'submitted_too_quickly' } }, /送信が早すぎたため.*数秒おいて/],
+    // No site key here, so there is no check for the sender to finish.
+    [400, { error: 'turnstile_token_missing' }, /^送信できませんでした。.*時間をおいて/],
     [503, { error: 'storage_unavailable' }, /時間をおいて/],
   ];
   for (const [status, body, message] of cases) {
@@ -120,7 +127,7 @@ test('Turnstile blocks sending until each token arrives and fits a 320px screen'
     tokens.push(route.request().postDataJSON().antiSpam.turnstileToken);
     await route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'turnstile_invalid' }) });
   });
-  type Widget = Window & { widget?: { size: string; callback: (token: string) => void; 'expired-callback': () => void }; resets?: number };
+  type Widget = Window & { widget?: { size: string; callback: (token: string) => void; 'expired-callback': () => void; 'error-callback': () => void }; resets?: number };
   const give = (token: string) => page.evaluate(value => (window as Widget).widget!.callback(value), token);
   await page.goto(path);
   await page.waitForFunction(() => !!(window as Widget).widget);
@@ -136,6 +143,11 @@ test('Turnstile blocks sending until each token arrives and fits a 320px screen'
   await give('expired');
   await expect(send).toBeEnabled();
   await page.evaluate(() => (window as Widget).widget!['expired-callback']());
+  await expect(send).toBeDisabled();
+
+  await give('failed');
+  await expect(send).toBeEnabled();
+  await page.evaluate(() => (window as Widget).widget!['error-callback']());
   await expect(send).toBeDisabled();
 
   await give('first');
