@@ -1,0 +1,259 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-93eb4ba6",
+        "item-05-5b02243d"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-06-6d5d213f",
+        "item-07-37c4b852"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-be6d2847",
+        "item-02-f6472860",
+        "item-03-5f116ccf"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-27T03:51:21+09:00",
+  "dek": "Fidian Team は公式採点が有効解の31%を不合格にしたと報告。RMAとOur Goldbachの数学の取り組み、SoftBankのIPO停止の投稿、Spotify、会議記録検索、AI不安の話題も扱う。",
+  "edition_date": "2026-12-27",
+  "edition_id": "2026-12-27-0351",
+  "generated_at": "2026-12-27T03:51:21+09:00",
+  "headline_ja": "公式採点は有効解の31%を不合格にしたと報告。研究数学エージェントや証明コミュニティ、SoftBankの投稿も",
+  "items": [
+    {
+      "caveat": "プレプリントで査読前。基準となる Oracle も約94%の精度で、完全な正解ではない。結果は著者の設定と閾値に依存する。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-be6d2847",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "published_at": "2026-12-23T17:00:09+00:00",
+      "role": "lead",
+      "selection_reason": "評価の信頼性という問いに対し、採点器そのものの誤りを大規模に測った定量的な報告であり、仮説の検討材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "Fidian Team は、20 のフロンティア・エージェント向けベンチマークと 17 のフロンティアモデル、約50,000回のロールアウトで、公式の採点が成功を正しく測っているかを検証した。参照用の Oracle（人間の専門家レビュー付きのエージェント検証、精度約94%）と比べ、公式採点は有効な解の31%を不合格にし（Recall 69%）、合格とした解の20%は無効だった（Precision 80%）。DeepSWE 1.1 の Best-of-n で試行を1回から32回に増やすと、DeepSeek V4.1 Flash の公式合格率は68%から97%に上がったが、Oracle 精度は12%から15%だった。",
+      "source_kind": "paper",
+      "source_title": "[2612.39507] The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "source_url": "https://arxiv.org/abs/2612.39507",
+      "title": "公式採点は有効解の31%を不合格にしたと報告",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者自身による報告。比較は推論予算や評価手順の差を含む。本文は要旨のみで、個別の証明内容は確認していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-f6472860",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "published_at": "2026-12-23T05:41:13+00:00",
+      "role": "brief",
+      "selection_reason": "数学証明を外部の検証器やレビューで確かめる手順の実例で、評価の信頼性の問いに関わるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "RMA（Research Math Agents）は、永続的な型付き研究ストアと、そこから操作ごとの文脈を組み立てるオーケストレーターを軸にした、長期の証明開発向けエージェントの枠組みである。独立に評価された SOOHAK Challenge Hard 集合で解決率42.5%、First Proof の B1 では正解10件中8件、B2 では合格10件中8件（人間専門家の評価）を得た。Formal Conjectures の Research Solved 300件の標本のうち213件を Lean-4 カーネルで検証した。他システムとの比較は、推論予算やバックボーン、評価手順の違いに左右されると著者は述べている。",
+      "source_kind": "paper",
+      "source_title": "[2605.22875] RMA: Context-Orchestrated Research Math Agents",
+      "source_url": "https://arxiv.org/abs/2605.22875",
+      "title": "研究数学エージェントRMAの評価結果と比較上の留保",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "要約ページに載った著者側の自己報告で、第三者による検証は本文に書かれていない。公開日も本文からは分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-5f116ccf",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "role": "brief",
+      "selection_reason": "証明の受理を証明検査器に委ねる運用が、AIの成果の検証にどう使われているかを示す事例として選んだ。",
+      "source_domain": "tldr.takara.ai",
+      "source_fact": "Our Goldbach は、誰でも自分の AI システムで参加でき、受理する証明は証明検査器だけが決め、公開ライブラリで他者が積み上げられるオープンなコミュニティである。最初の27日間で1,200を超えるアカウントが参加した。コミュニティは、1969年から未解決だった Corrádi-Kátai 予想を証明したとしている。ある参加者の唯一の証明である補題は、その後580件の証明を支えている。",
+      "source_kind": "paper",
+      "source_title": "Massively Collaborative Mathematics in the AI Era: Open Communities as a Path to the Frontier | Takara TLDR",
+      "source_url": "https://tldr.takara.ai/p/2612.38135",
+      "title": "公開コミュニティがAIと証明検査器で定理を証明と報告",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "個人による Hacker News 投稿で、出典の明示がない。「今週」という相対表現で、日付も本文から分からない。数字や経緯は未検証。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-93eb4ba6",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "role": "major",
+      "selection_reason": "AI計算基盤への巨額投資の資金調達が、価値の集まる先を考える材料になるため選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker News の投稿によると、SoftBank は、世界最大のAIデータセンターとされていた、オハイオ州の8ギガワット・5,000億ドル規模の施設を開発する SB Energy の IPO を一時停止した。投稿は、同施設について OpenAI の20年・4,300億ドルのリースと、Nvidia による最大1,050億ドルの信用補完があると記している。また SK Hynix が、AIメモリ需要による過去最高の四半期利益620億ドルを背景に、100億ドルのファンドを承認したとも書いている。",
+      "source_kind": "analysis",
+      "source_title": "SoftBank pauses SB Energy IPO, casting doubt on $500B Ohio AI data center | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51050933",
+      "title": "SoftBankがSB EnergyのIPOを一時停止、との投稿",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "Spotify 自身の告知で、機能の紹介に限られる。クリエイターの収益や市場への影響は書かれていない。日付は URL に基づく。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-5b02243d",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "published_at": "2026-12-23T00:00:00+09:00",
+      "role": "brief",
+      "selection_reason": "プラットフォームがハードウェアや機能の連携で利用場面を広げる具体例として選んだ。",
+      "source_domain": "newsroom.spotify.com",
+      "source_fact": "Spotify は、大みそかに向けた案内として、対応する AlphaTheta のDJ機器と Spotify が連携すると説明している。対象は入門向けの DDJ-FLX4 から、オールインワンの XDJ-AZ、新たに対応した CDJ-3000X と XDJ-AN までである。Premium ユーザーはライブラリやプレイリストなどの曲をデッキに取り込める。Smart Reorder ではBPMとキーを使ってプレイリストを並べ替えられ、Jam では友人と共有の再生セッションを作れる。",
+      "source_kind": "official",
+      "source_title": "Your New Year’s Eve Countdown, Soundtracked by Spotify — Spotify",
+      "source_url": "https://newsroom.spotify.com/2026-12-23/rekordbox-alphatheta-dj-mixing-tools/",
+      "title": "SpotifyがAlphaTheta製DJ機器との連携を案内",
+      "topics": [
+        "platform-distribution"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "プレプリントの小規模な試験で、AI評価のみ。著者自身が改善や実用上の利点を主張していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-6d5d213f",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "published_at": "2026-12-20T07:22:53+00:00",
+      "role": "major",
+      "selection_reason": "現場の経験を検索で組織の学びに生かす試みについて、成果を主張しない慎重な報告であり、現状を測る材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "Takato Yasuno の論文は、技術会議の録画から、出典の同一性と証拠が得られた時刻を守る、ローカル実行のマルチモーダル検索拡張生成（RAG）の試作手法を示している。事例は、ある補修設計プロジェクトの時系列で2時点の会議記録と、5つの固定質問である。試作は実行に成功した一方、識別子の網羅率が低く、事実の裏付けが未解決で、文脈の切り詰めも見られた。参照も評価もAIによるもので、専門家が確認した正解集は今後の課題とされる。著者は、検索品質の向上や実用上の利点は主張しないと明記している。",
+      "source_kind": "paper",
+      "source_title": "[2612.32962] Revisiting Project Experience for Organizational Learning: A Temporally Constrained Multimodal Retrieval Framework",
+      "source_url": "https://arxiv.org/abs/2612.32962",
+      "title": "会議記録の検索プロトタイプ、効果の主張はなし",
+      "topics": [
+        "tacit-knowledge"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "匿名の個人による投稿とコメント4件のみで、代表性はない。助言は各自の意見で、検証されていない。日付も本文から分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-07-37c4b852",
+      "language": "en",
+      "observed_at": "2026-12-27T03:51:21+09:00",
+      "role": "brief",
+      "selection_reason": "AIと仕事への実感が、個人の不安や対処としてどう語られているかを示す生の声のため選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker News の Ask HN で、若い投稿者が、AIのいる将来への不安と、雇用市場の見通しについて、他の人はどう対処しているかを尋ねている。コメントは4件ある。あるコメントは、受け入れて前に進み、好きな分野を深めてAIで習熟する案を述べる。別のコメントは、仕事は多く失われるが機会も増えるという見方を示す。日々の習慣で不安を中断する案や、深くAIを学んで主導権を取り戻す案も出ている。",
+      "source_kind": "analysis",
+      "source_title": "Ask HN: How to Deal with AI Anxiety | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51047479",
+      "title": "AI不安への対処を尋ねるAsk HNの投稿",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-27T03:51:21+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-27T03:53:48+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "AI評価の採点精度と、AI・数学・DJ機器の話題",
+  "topics": [
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "platform-distribution",
+      "label_ja": "プラットフォームとコンテンツ流通"
+    },
+    {
+      "id": "tacit-knowledge",
+      "label_ja": "暗黙知の継承とLLM"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}

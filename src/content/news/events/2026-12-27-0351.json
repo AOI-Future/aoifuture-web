@@ -1,0 +1,23 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-be6d2847",
+      "item-02-f6472860",
+      "item-03-5f116ccf",
+      "item-04-93eb4ba6",
+      "item-05-5b02243d",
+      "item-06-6d5d213f",
+      "item-07-37c4b852"
+    ],
+    "edition_date": "2026-12-27",
+    "edition_id": "2026-12-27-0351",
+    "edition_url": "https://aoifuture.com/news/2026-12-27-0351/",
+    "event_id": "aoi-news-2026-12-27-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-27T03:53:48+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "Fidian Team は公式採点が有効解の31%を不合格にしたと報告。RMAとOur Goldbachの数学の取り組み、SoftBankのIPO停止の投稿、Spotify、会議記録検索、AI不安の話題も扱う。",
+    "title": "AI評価の採点精度と、AI・数学・DJ機器の話題"
+  }
+]
