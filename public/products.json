@@ -87,12 +87,13 @@
     },
     {
       "availability": "in-preparation",
-      "description": "Phase 2 team and organization management layer on top of Hardshell Community: multi-user asset registry, OIDC/IdP integration, independent exception approval, and long-term audit trails. Community remains fully usable without commercial plans.",
+      "description": "In preparation, not for sale. Planned for AI development teams in Japan that run client servers under contract: records what happened, who decided, what was fixed, and what a recheck confirmed, and turns that into a report for client security questionnaires. Not a third-party certification. Community remains fully usable without commercial plans.",
       "id": "hardshell-business",
-      "install": "By consultation during Phase 2 preparation (/consulting/intake).",
+      "install": "Not available yet. No purchases or paid trials. Sample report based on a fictional case (Japanese): https://aoifuture.com/apps/hardshell/team-sample/",
       "license": "Commercial (terms to be published)",
-      "name": "Hardshell Team / Business",
+      "name": "Hardshell Team",
       "price": null,
+      "purchase_available": false,
       "type": "software",
       "url": "https://aoifuture.com/apps/hardshell/#team"
     },
