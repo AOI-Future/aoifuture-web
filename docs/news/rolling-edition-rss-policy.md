@@ -23,7 +23,7 @@ Webの正本は、`edition_id`ごとに一つのcanonical Edition URLとする�
 
 GUIDは `aoi-news-<edition_id>-rNNN` の形で、revision 1から欠番なく増やす。revision 1の公開時刻はEditionの`published_at`と一致させ、以後の時刻は必ず前のrevisionより後に置く。RSS itemのlinkは、各revisionで別ページを作らず、同じ日付付きcanonical Editionへ向ける。
 
-公開済みイベントは追記専用であり、後から書き換え、削除、並べ替えをしない。再buildや再確認で新しいレビュー済みイベントが増えていなければ、GUID、順序、公開時刻を変えない。Editionの並びは`published_at`降順、同時刻なら`edition_id`降順とする。
+公開済みイベントは追記専用であり、後から書き換え、削除、並べ替えをしない（事実の誤りを訂正するときの`summary`だけは§4の例外による）。再buildや再確認で新しいレビュー済みイベントが増えていなければ、GUID、順序、公開時刻を変えない。Editionの並びは`published_at`降順、同時刻なら`edition_id`降順とする。
 
 EditionとActive Contextには`publication_status`を必須で持たせる。完全なreview graphを先に検証し、`VERCEL_ENV=production`の場合だけ`public`の閉じた部分グラフを生成する。それ以外の環境はreview modeとして全件を表示し、`noindex, nofollow`を保つ。productionではreview-onlyのroute、Context、event、RSS item、sitemap URL、表示文言を生成しない。
 
@@ -40,6 +40,18 @@ Source factまたはCaveatを訂正するときは、Signalに`change.kind = cor
 原典へ一時的または継続的に到達できず、内容の撤回までは判断していない場合は`signal-source-unavailable`として扱う。取り下げる場合は、公開状態を`verification.status = withdrawn`かつ`change.kind = withdrawn`にしたうえで、`signal-withdrawn`を使う。確認不能を取り下げに見せたり、Signalを黙って消したりしない。
 
 訂正負荷が高いときも、公開済みrevisionを消して履歴を整え直してはならない。新規公開を止め、Webの正本を訂正し、次のレビュー済みrevisionで経緯を残す。
+
+### 例外: 公開済みイベントのsummaryにある事実の誤り
+
+公開済みイベント（r001など）の`summary`に事実の誤りがあるときに限り、その`summary`を正しい文に書き換えてよい。§2の「公開済みイベントは追記専用」の例外である。誤った主張がRSSに残り続ける害のほうが大きいためである。
+
+- 書き換えてよいのは`summary`だけとする。`event_id`（GUID）、`revision`、`published_at`、`event_kind`、`changed_signal_ids`、`edition_url`は変えない。イベントの削除と並べ替えもしない。
+- 同じPRで、Editionの`edition_note`に読者向けの訂正の一文（いつ、何が誤っていて、どう直したか）を入れる。
+- 同じPRで、次のrevisionとして`edition-note-updated`イベント（`changed_signal_ids`は空）を追記し、その`summary`で訂正の経緯を知らせる。
+- 文体の調整や言い換えには使わない。事実の誤りの訂正だけに使う。
+- 人間の公開責任者の承認を得てからマージする。
+
+根拠: 2026-12-26-0351の号（PR #88、2026-12-26オーナー承認）。見出し、dek、r001の`summary`に、この号で扱っていない話題（AIチップ規制、中国の希土類輸出禁止の検討）が入っていた。r001の`summary`を採用5件だけの文に直し、`edition_note`とr002（`edition-note-updated`）で経緯を残した。
 
 ## 5. 読者反応は集計値だけで見る
 
