@@ -1,0 +1,327 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { getConsultationConfig } from '../../../../lib/consultation-config';
+
+// The form follows the shared intake flag at request time, like /contact.
+export const prerender = false;
+const config = getConsultationConfig();
+
+const title = '対処報告書の見本 | Hardshell Team（販売準備中） | AOI Future';
+const description =
+  '取引先のセキュリティ質問票に添付できる対処報告書の見本です。架空の事例をPDF 1ページで公開しています。Hardshell Teamは販売準備中です。';
+const canonical = 'https://aoifuture.com/apps/hardshell/team-sample/';
+const pdf = '/apps/hardshell/team-sample/hardshell-team-sample-report.pdf';
+
+const timeline = [
+  ['12月25日 09:10', '点検担当が、社外から接続を試せる状態を発見。'],
+  ['12月25日 09:18', '承認担当が対処方針を承認。'],
+  ['12月25日 09:20', '対応担当が、接続元を社内に限定したと報告。'],
+  ['12月26日 09:25', '再点検で、社外から接続できないことを確認。'],
+];
+const uses = [
+  '取引先のセキュリティ質問票に添付する',
+  '取引先への定例報告に添える',
+  '問題が起きたときの報告に使う',
+  '社内の記録として使う',
+  'その他・まだ決まっていない',
+];
+const priceAnswers = [
+  '年US$599なら導入を検討する',
+  '年US$599では検討しない',
+  'まだ判断できない',
+];
+const summary = [
+  ['何が起きた', 'データベースの接続口が社外に公開されていた'],
+  ['誰が判断した', '承認担当'],
+  ['何をした', '接続元を社内に限定した'],
+  ['いつ誰が確かめたか', '翌日、点検担当が再点検した'],
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} pageTransition={false} lang="ja">
+  <Fragment slot="head">
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ja_JP" />
+    {config.enabled && config.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  </Fragment>
+
+  <a class="ts-skip" href="#content">本文へ移動</a>
+  <main class="ts-shell" id="content">
+    <nav class="ts-nav" aria-label="関連ページ">
+      <a href="/apps/hardshell/">{'<'} HARDSHELL</a>
+      <a href="/privacy">プライバシーポリシー</a>
+    </nav>
+
+    <p class="ts-banner"><strong>[販売準備中]</strong> Hardshell Team は販売準備中です。購入や有料試用の受付はありません。</p>
+
+    <header class="ts-hero">
+      <div>
+        <p class="ts-label">HARDSHELL TEAM / SAMPLE REPORT</p>
+        <h1><span class="ts-phrase">取引先の</span><span class="ts-phrase">セキュリティ質問票に</span><span class="ts-phrase">添付できる</span><span class="ts-phrase">対処報告書</span></h1>
+        <p class="ts-lead">何が起き、誰が判断し、何を直したかを1枚で伝える報告書です。再点検で確認したことと、結果を追って報告することを分けて書けます。</p>
+        <p class="ts-lead">データベースの接続設定を見直した架空の事例で、記載の粒度をご確認ください。</p>
+        <div class="ts-actions">
+          <a class="ts-button ts-primary" href={pdf} target="_blank" rel="noopener">架空の対処報告書を見る（PDF・1ページ）</a>
+          <a class="ts-button" href={pdf} download>PDFをダウンロード</a>
+        </div>
+        <p class="ts-caption">登録なしで開けます。見本に出てくる会社、担当者、出来事はすべて架空です。</p>
+      </div>
+      <figure class="ts-figure">
+        <a href={pdf} target="_blank" rel="noopener">
+          <img src="/apps/hardshell/team-sample/sample-report.png" width="1190" height="1682" alt="架空の対処報告書の1ページ目。先頭に「架空の見本」と表示され、結論、対処した事例、経過、確認できていないことが並ぶ。" />
+        </a>
+        <figcaption>架空の見本</figcaption>
+      </figure>
+    </header>
+
+    <section class="ts-section" aria-labelledby="summary-title">
+      <p class="ts-label">SUMMARY</p>
+      <h2 id="summary-title">見本の内容（架空の事例）</h2>
+      <p>社外に開いていた接続口を制限し、翌日の再点検で社外から接続できないことを確認した、という設定です。</p>
+      <dl class="ts-facts">
+        {summary.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+      <div class="ts-two">
+        <div>
+          <h3>経過（日本時間）</h3>
+          <ol class="ts-timeline">
+            {timeline.map(([time, text]) => <li><span>{time}</span>{text}</li>)}
+          </ol>
+        </div>
+        <div>
+          <h3>確認できていないこと</h3>
+          <ul class="ts-list">
+            <li>第三者が実際に接続したかは調査中。接続履歴を調べ、結果を追って報告する。</li>
+            <li>点検結果の控え1通は、受け取りを確認できていない。再送して確認する。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ts-section" aria-labelledby="fit-title">
+      <p class="ts-label">WHO IT IS FOR</p>
+      <h2 id="fit-title">向いている方、向いていない方</h2>
+      <div class="ts-two">
+        <article class="ts-card">
+          <h3>向いている方</h3>
+          <p>取引先のサーバーを契約の範囲で運用し、質問票や定例報告に対処と再点検の記録を添える、国内のAI受託・導入チーム。</p>
+        </article>
+        <article class="ts-card">
+          <h3>向いていない方</h3>
+          <p>第三者認証の取得や、安全性・法令適合の保証を求めている方。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ts-section" aria-labelledby="terms-title">
+      <p class="ts-label">PLANNED TERMS</p>
+      <h2 id="terms-title">予定している提供条件</h2>
+      <dl class="ts-facts">
+        <div><dt>記録の置き場所</dt><dd>ご利用者のサーバー</dd></div>
+        <div><dt>使える範囲</dt><dd>社内での利用に限る非公開ソフトです。再配布はできません。受託会社は、契約した取引先のサーバーでも使えます。</dd></div>
+        <div><dt>価格（検証中の仮の価格）</dt><dd><strong>1組織10台まで 年US$599</strong><br />確定した価格ではありません。現在は販売していません。</dd></div>
+      </dl>
+    </section>
+
+    <section class="ts-section" aria-labelledby="notice-title">
+      <p class="ts-label">NOTICE</p>
+      <h2 id="notice-title">ご確認ください</h2>
+      <ul class="ts-list">
+        <li>見本は架空の事例に基づく書式例です。</li>
+        <li>第三者による認証や、サーバーの安全の保証ではありません。</li>
+        <li>Hardshell Team は販売準備中です。提供条件と価格は変わることがあります。</li>
+      </ul>
+    </section>
+
+    <section class="ts-section" id="feedback" aria-labelledby="form-title">
+      <p class="ts-label">FEEDBACK / OPTIONAL</p>
+      <h2 id="form-title">ご意見をお聞かせください<span class="ts-phrase">（任意）</span></h2>
+      <p>フォームを送るかどうかは任意です。送らなくても見本はご覧いただけます。購入の申込みや予約ではありません。</p>
+      {!config.enabled ? (
+        <div class="ts-card ts-form-off">
+          <p>現在、このフォームは準備中です。ご意見は<a href="/contact">お問い合わせページ</a>からお寄せください。</p>
+        </div>
+      ) : (
+        <form id="team-sample-form" class="ts-form" method="post" data-turnstile-site-key={config.turnstileSiteKey}>
+          <label>報告書の使い道 <span>送る場合は必須</span>
+            <select name="use" required>
+              <option value="" selected disabled>選んでください</option>
+              {uses.map((value) => <option value={value}>{value}</option>)}
+            </select>
+          </label>
+          <label>1組織10台まで年US$599（検証中の仮の価格）の場合 <span>送る場合は必須</span>
+            <select name="price" required>
+              <option value="" selected disabled>選んでください</option>
+              {priceAnswers.map((value) => <option value={value}>{value}</option>)}
+            </select>
+          </label>
+          <label>メールアドレス <span>送る場合は必須</span>
+            <input name="email" type="email" maxlength="254" autocomplete="email" required />
+          </label>
+          <label>会社名 <span>任意</span>
+            <input name="organization" maxlength="200" autocomplete="organization" />
+          </label>
+          <div class="ts-handling">
+            <h3>お預かりする情報の扱い</h3>
+            <ul class="ts-list">
+              <li>お預かりするもの: 使い道、価格への回答、メールアドレス、会社名（任意）。</li>
+              <li>使う目的: Hardshell Team の商品内容と価格の検討、ご回答への返信。営業目的のメール配信には使いません。</li>
+              <li>保管: Vercelを経由してNotionに保管し、最終連絡から90日を目安に見直して削除します。</li>
+              <li>早めの削除をご希望の場合: <a href="mailto:legal@aoifuture.com">legal@aoifuture.com</a> へご連絡ください。</li>
+            </ul>
+          </div>
+          <label class="ts-check"><input name="noSensitiveData" type="checkbox" required /><span>第三者の個人情報や機密情報を入力していません。</span></label>
+          <label class="ts-check"><input name="privacyPolicy" type="checkbox" required /><span><a href="/privacy#consulting" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。</span></label>
+          <label class="ts-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+          <div data-turnstile></div>
+          <button class="ts-button ts-primary" type="submit" disabled>意見を送る</button>
+          <noscript><p>送信にはJavaScriptが必要です。</p></noscript>
+          <p data-result role="status" aria-live="polite"></p>
+        </form>
+      )}
+    </section>
+
+    <footer class="ts-footer">
+      <a href="/">AOI FUTURE</a>
+      <a href="/apps/hardshell/">Hardshell</a>
+      <a href="/contact">お問い合わせ</a>
+    </footer>
+  </main>
+</Layout>
+
+<script>
+  type Turnstile = { render: (element: Element, options: Record<string, unknown>) => string; reset: () => void };
+  const form = document.querySelector<HTMLFormElement>('#team-sample-form');
+  if (form) {
+    const startedAt = Date.now();
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const result = form.querySelector<HTMLElement>('[data-result]')!;
+    const turnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
+    let idempotencyKey = crypto.randomUUID();
+    let turnstileToken = '';
+    button.disabled = false;
+    // An edited answer is a new submission; an unchanged retry keeps its key.
+    form.addEventListener('input', () => { idempotencyKey = crypto.randomUUID(); });
+
+    const sitekey = form.dataset.turnstileSiteKey;
+    if (sitekey) {
+      const mount = () => {
+        const api = turnstile();
+        if (!api) { setTimeout(mount, 100); return; }
+        api.render(form.querySelector('[data-turnstile]')!, {
+          sitekey,
+          callback: (token: string) => { turnstileToken = token; },
+          'expired-callback': () => { turnstileToken = ''; },
+        });
+      };
+      mount();
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const text = (name: string) => (data.get(name)?.toString() || '').trim();
+      button.disabled = true;
+      result.textContent = '送信しています…';
+      try {
+        const response = await fetch('/api/contact-intake', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+          body: JSON.stringify({
+            schemaVersion: '2026-07-14',
+            idempotencyKey,
+            // The shared API has a fixed source list; the first line of the text identifies this page.
+            source: 'aoifuture.com/contact',
+            inquiryType: 'AOI Future / NICTIA',
+            situation: `Hardshell Team 見本ページへの意見\n使い道: ${text('use')}\n価格: ${text('price')}`,
+            email: text('email'),
+            organization: text('organization'),
+            consent: { privacyPolicy: data.get('privacyPolicy') === 'on', noSensitiveData: data.get('noSensitiveData') === 'on', version: '2026-07-14' },
+            antiSpam: { turnstileToken, website: text('website'), formStartedAt: startedAt },
+          }),
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'request_failed');
+        form.reset();
+        idempotencyKey = crypto.randomUUID();
+        result.textContent = `受け付けました。ありがとうございます。受付番号: ${body.receiptId}`;
+      } catch {
+        result.textContent = '送信できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。';
+      } finally {
+        button.disabled = false;
+        if (sitekey) { turnstileToken = ''; turnstile()?.reset(); }
+      }
+    });
+  }
+</script>
+
+<style>
+  .ts-form { display: grid; gap: 20px; max-width: 672px; margin-top: 28px; }
+  .ts-form label { display: grid; gap: 8px; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; }
+  .ts-form label > span { font-size: var(--fs-label); font-weight: 400; color: var(--aoi-brand-70); }
+  .ts-form select, .ts-form input:not([type='checkbox']) { width: 100%; min-height: var(--tap-min); padding: 10px 12px; border: 1px solid var(--aoi-brand-50); border-radius: var(--r2-xs); background: var(--aoi-bg); color: var(--aoi-brand); font: 400 16px/1.5 var(--font-sans); }
+  .ts-form :is(select, input, button):focus-visible { outline: 2px solid var(--aoi-brand); outline-offset: 2px; }
+  .ts-form .ts-check { grid-template-columns: 20px 1fr; align-items: center; gap: 12px; min-height: var(--tap-min); font-weight: 400; }
+  .ts-form .ts-check > span { font-size: var(--fs-body); color: var(--aoi-brand-90); }
+  .ts-check input { width: 20px; height: 20px; accent-color: var(--aoi-brand); }
+  .ts-check a, .ts-handling a, .ts-form-off a { text-decoration: underline; }
+  .ts-handling { border: 1px solid var(--aoi-brand-20); padding: 20px; }
+  .ts-form .ts-trap { position: absolute; left: -9999px; }
+  .ts-form button { justify-self: start; cursor: pointer; }
+  .ts-form button:disabled { opacity: .5; cursor: default; }
+  .ts-form [data-result] { min-height: 1.75em; }
+  .ts-form-off { margin-top: 24px; }
+  .ts-shell { max-width: 1080px; margin: auto; padding: 24px 24px 64px; color: var(--aoi-brand); font-family: var(--font-sans); }
+  .ts-shell p, .ts-shell li, .ts-shell dt, .ts-shell dd { font-size: var(--fs-body); line-height: var(--lh-body); }
+  .ts-shell h1 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.35; font-weight: 700; margin: 16px 0 24px; text-wrap: balance; }
+  .ts-shell h2 { font-size: var(--fs-h2); line-height: 1.4; font-weight: 600; margin: 10px 0 20px; }
+  .ts-shell h3 { font-size: var(--fs-lead); line-height: 1.5; font-weight: 600; margin: 0 0 12px; }
+  .ts-shell a { text-underline-offset: 4px; }
+  .ts-shell a:hover { text-decoration: underline; }
+  .ts-shell a:focus-visible { outline: 2px solid var(--aoi-brand); outline-offset: 3px; }
+  .ts-phrase { display: inline-block; }
+  .ts-nav, .ts-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+  .ts-nav a, .ts-footer a { display: inline-flex; align-items: center; min-height: var(--tap-min); font: var(--fs-label)/1.75 var(--font-mono); }
+  .ts-banner { border-left: 2px solid var(--aoi-brand); background: var(--aoi-brand-05); padding: 14px 18px; margin-top: 24px; }
+  .ts-hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: center; padding: 48px 0; }
+  .ts-label { font: var(--fs-label)/1.75 var(--font-mono); letter-spacing: .14em; color: var(--aoi-brand-70); }
+  .ts-shell .ts-lead { font-size: var(--fs-lead); color: var(--aoi-brand-90); }
+  .ts-lead + .ts-lead { margin-top: 12px; }
+  .ts-caption { color: var(--aoi-brand-70); margin-top: 16px; }
+  .ts-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .ts-button { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: var(--tap-min); border: 1px solid var(--aoi-brand-50); padding: 12px 18px; font-size: var(--fs-body); transition: background var(--dur) var(--ease); }
+  .ts-button:hover { background: var(--aoi-brand-10); }
+  .ts-primary { background: var(--aoi-brand-10); border-color: var(--aoi-brand); font-weight: 600; }
+  .ts-figure { margin: 0; }
+  .ts-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--aoi-brand-30); background: #fff; }
+  .ts-figure figcaption { margin-top: 8px; text-align: center; font-size: var(--fs-body); color: var(--aoi-brand-90); }
+  .ts-section { padding: 40px 0; border-top: 1px solid var(--aoi-brand-20); }
+  .ts-section > p:not(.ts-label), .ts-card p, .ts-list, .ts-timeline, .ts-facts dd { color: var(--aoi-brand-90); }
+  .ts-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .ts-facts { margin: 20px 0 0; }
+  .ts-facts > div { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--aoi-brand-15); }
+  .ts-facts dt { color: var(--aoi-brand-70); }
+  .ts-facts dd { margin: 0; }
+  .ts-facts + .ts-two { margin-top: 32px; }
+  .ts-timeline { list-style: none; margin: 0; padding: 0; }
+  .ts-timeline li + li { margin-top: 10px; }
+  .ts-timeline span { display: block; font: var(--fs-label)/1.75 var(--font-mono); color: var(--aoi-brand-70); }
+  .ts-list { list-style: disc; margin: 0; padding-left: 20px; }
+  .ts-list li + li { margin-top: 10px; }
+  .ts-card { border: 1px solid var(--aoi-brand-20); padding: 24px; }
+  .ts-footer { border-top: 1px solid var(--aoi-brand-20); padding-top: 24px; margin-top: 16px; justify-content: flex-start; }
+  .ts-skip { position: absolute; top: -100px; left: 20px; z-index: 100; background: var(--aoi-bg); color: var(--aoi-brand); padding: 14px; }
+  .ts-skip:focus { top: 16px; }
+  @media (max-width: 800px) {
+    .ts-shell { padding: 16px 20px 40px; }
+    .ts-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 0; }
+    .ts-figure { max-width: 340px; margin: 0 auto; }
+    .ts-two { grid-template-columns: minmax(0, 1fr); }
+    .ts-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .ts-actions .ts-button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ts-button { transition: none; } }
+</style>
