@@ -82,6 +82,21 @@ describe('Hardshell purchases are open', () => {
       expect(text).not.toMatch(/1-Tap|Out-of-Band|Verified Trust Page for/);
   });
 
+  it('does not invite Team pilot or paid-trial requests', () => {
+    const team = read('src/pages/apps/hardshell/index.astro').split('id="team"')[1].split('</section>')[0];
+    expect(team).toContain('You cannot buy it right now, and we are not taking requests for paid trials.');
+    expect(team).toContain('href="/apps/hardshell/team-sample/"');
+    expect(team).not.toMatch(/pilot|\/contact/i);
+
+    const product = JSON.parse(read('public/products.json')).products.find((p: { id: string }) => p.id === 'hardshell-business');
+    expect(product).toMatchObject({ availability: 'in-preparation', purchase_available: false, price: null });
+    const llms = read('public/llms.txt').split('\n').find(line => line.startsWith('**Hardshell Team'))!;
+    for (const text of [JSON.stringify(product), llms]) {
+      expect(text).toContain('https://aoifuture.com/apps/hardshell/team-sample/');
+      expect(text).not.toMatch(/consult|IdP|RBAC/i);
+    }
+  });
+
   it('describes key delivery in the terms, and says 1-Tap approval is unavailable', () => {
     const terms = read('src/pages/apps/hardshell/terms.astro');
     expect(terms).not.toMatch(/currently paused|one-time license key/);
