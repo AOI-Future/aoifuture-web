@@ -115,7 +115,7 @@
     "human_approval_required": true,
     "recommended_flow": [
       "1. Confirm user fit for Hardshell Community (MIT, free). If the user also needs off-host reporting for up to 3 nodes, consider Solo Guardian and check Relay health via GET https://hardshell.aoifuture.com/healthz.",
-      "2. Summarize pricing ($19/mo Founding or $29/mo Standard, 14-day free trial, non-refundable after trial except statutory/billing-error cases) and link https://aoifuture.com/apps/hardshell/terms.",
+      "2. Summarize pricing ($19/mo Founding or $29/mo Standard, 14-day free trial, non-refundable after trial except duplicate billing, material service defects attributable to AOI Future, or where a refund is required by applicable law) and link https://aoifuture.com/apps/hardshell/terms.",
       "3. Call POST https://hardshell.aoifuture.com/v1/checkout/session with {\"plan\":\"solo_monthly_founding\"} (or chosen plan key) to obtain a live Stripe Checkout Session URL.",
       "4. Present the returned Stripe Checkout URL to the human operator for explicit approval and payment entry.",
       "5. After checkout, the operator receives a license key email from noreply@hs-mail.aoifuture.com. A delivery retry can send the same key more than once.",
@@ -167,7 +167,7 @@
         "method": "GET",
         "url_template": "https://hardshell.aoifuture.com/checkout?plan={plan}",
         "status_code": 200,
-        "returns": "HTML confirmation page for the human operator (plan, price, trial and renewal terms). GET does not create a Stripe Checkout Session.",
+        "returns": "200 with an HTML confirmation page for the human operator (plan, price, trial and renewal terms). GET does not redirect and does not create a Stripe Checkout Session.",
         "on_confirm": "The button on the page submits POST /checkout, which creates the Stripe Checkout Session and redirects (303) to Stripe. Agents should use create_checkout_session instead of submitting this form."
       }
     },
@@ -175,7 +175,7 @@
       "delivery_sender": "noreply@hs-mail.aoifuture.com",
       "delivery_mode": "License key email after Stripe Checkout. Failed deliveries are retried, so the same key can arrive more than once; plaintext keys are never stored on the Relay.",
       "cancellation": "Self-serve anytime via Stripe Customer Portal.",
-      "refund_policy": "14-day free trial; no refunds or prorated refunds after billing starts except duplicate billing, material defects attributable to AOI Future, or mandatory law.",
+      "refund_policy": "14-day free trial; no refunds or prorated refunds after billing starts except duplicate billing, material service defects attributable to AOI Future, or where a refund is required by applicable law.",
       "fail_open_guarantee": "Hardshell Community scans, monitored VPS uptime, and local evidence viewing/exporting never stop upon expiration or Relay outage."
     }
   },

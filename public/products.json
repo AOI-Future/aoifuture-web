@@ -106,7 +106,7 @@
       "related_hub": "https://aoifuture.com/agent-security/",
       "fail_open": true,
       "max_nodes": 3,
-      "refund_policy": "14-day free trial via Stripe; no refunds or prorated refunds after billing starts except statutory/system-error cases (see terms_url).",
+      "refund_policy": "14-day free trial via Stripe; no refunds or prorated refunds after billing starts except duplicate billing, material service defects attributable to AOI Future, or where a refund is required by applicable law (see terms_url).",
       "use_cases": [
         "Node registration from the CLI (up to 3 VPS nodes)",
         "Scheduled off-host reporting of posture summaries (hardshell.posture_summary.v1 only; no secrets or app data)",

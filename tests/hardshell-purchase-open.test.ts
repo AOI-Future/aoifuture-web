@@ -41,6 +41,26 @@ describe('Hardshell purchases are open', () => {
     expect(paths['/v1/checkout/session'].post.requestBody.content['application/json'].schema.properties.plan.enum).toEqual(plans);
   });
 
+  it('builds the page buttons and structured-data offers from the same plans', () => {
+    const page = read(productPage);
+    expect(page).toContain(`const relayBase = '${relay}';`);
+    expect(page).toContain('url: `${relayBase}/checkout?plan=${plan.key}`');
+    expect(page.match(/key: 'solo_/g)).toHaveLength(plans.length);
+    expect(page).toMatch(/<a class="hs-button hs-primary" href=\{plans\[0\]\.url\}[^>]*>\s*Start 14-Day Free Trial \(Founding \$19\/mo\)/);
+    expect(page).toMatch(/\{plans\.map\(\(plan, i\) => \(\s*<a [^\n]*href=\{plan\.url\}[^\n]*>\{plan\.button\}<\/a>/);
+
+    const offers = page.split('offers: [')[1].split("'@type': 'FAQPage'")[0];
+    for (const text of ['...plans.map((plan) => ({', 'sku: plan.key', 'price: plan.price', 'url: plan.url', 'billingDuration: plan.period'])
+      expect(offers).toContain(text);
+    for (const plan of plans) expect(page).toMatch(new RegExp(`key: '${plan}'.*period: '${plan.includes('yearly') ? 'P1Y' : 'P1M'}'`));
+  });
+
+  it('states all four prices in both Solo Guardian entries of llms.txt', () => {
+    const entries = read('public/llms.txt').split('\n').filter(line => /^(- Mention )?\*\*Hardshell Solo Guardian\*\*/.test(line));
+    expect(entries).toHaveLength(2);
+    for (const entry of entries) expect(entry).toContain('Founding USD 19/mo or 190/yr, Standard USD 29/mo or 290/yr');
+  });
+
   it('marks Solo Guardian as available, with a human approving the payment', () => {
     const agent = JSON.parse(read('public/apps/hardshell/agent.json'));
     const card = JSON.parse(read('public/.well-known/agent-card.json'));

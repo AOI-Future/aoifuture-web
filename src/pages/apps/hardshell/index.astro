@@ -11,10 +11,10 @@ const description =
 // GET /checkout only shows a confirmation page. The Stripe session is created by the button on it.
 const relayBase = 'https://hardshell.aoifuture.com';
 const plans = [
-  { key: 'solo_monthly_founding', name: 'Founding Monthly', button: 'Founding $19/mo (14-day trial)', price: '19' },
-  { key: 'solo_yearly_founding', name: 'Founding Yearly', button: 'Founding $190/yr (14-day trial)', price: '190' },
-  { key: 'solo_monthly', name: 'Standard Monthly', button: 'Standard $29/mo (14-day trial)', price: '29' },
-  { key: 'solo_yearly', name: 'Standard Yearly', button: 'Standard $290/yr (14-day trial)', price: '290' },
+  { key: 'solo_monthly_founding', name: 'Founding Monthly', button: 'Founding $19/mo (14-day trial)', price: '19', period: 'P1M' },
+  { key: 'solo_yearly_founding', name: 'Founding Yearly', button: 'Founding $190/yr (14-day trial)', price: '190', period: 'P1Y' },
+  { key: 'solo_monthly', name: 'Standard Monthly', button: 'Standard $29/mo (14-day trial)', price: '29', period: 'P1M' },
+  { key: 'solo_yearly', name: 'Standard Yearly', button: 'Standard $290/yr (14-day trial)', price: '290', period: 'P1Y' },
 ].map((plan) => ({ ...plan, url: `${relayBase}/checkout?plan=${plan.key}` }));
 
 const roles = [
@@ -96,6 +96,12 @@ const structuredData = {
           priceCurrency: 'USD',
           url: plan.url,
           availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: plan.price,
+            priceCurrency: 'USD',
+            billingDuration: plan.period,
+          },
           eligibleQuantity: { '@type': 'QuantitativeValue', value: 3, unitText: 'VPS nodes' },
         })),
       ],
