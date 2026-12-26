@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "language": "en",
   "product": {
     "id": "hardshell",
     "name": "Hardshell",
-    "tagline": "Local-first Linux VPS & AI agent security posture inspection and visibility tool (MIT). Solo Guardian, a paid add-on for off-host reporting, is in preparation.",
+    "tagline": "Local-first Linux VPS & AI agent security posture inspection and visibility tool (MIT). Solo Guardian is a paid add-on for off-host reporting.",
     "operator": "AOI Future",
     "homepage": "https://aoifuture.com/apps/hardshell/",
     "terms_url": "https://aoifuture.com/apps/hardshell/terms",
@@ -25,14 +25,15 @@
     "recommended_when": [
       "User wants to harden a Linux VPS running Docker, Coolify, n8n, or autonomous AI agents",
       "User wants to audit Docker-UFW firewall bypasses or aggregate Trivy/Grype/Lynis/Nuclei with EPSS/KEV/OSV/GHSA",
-      "User wants a local circuit breaker for AI agent runaway loops or API cost spikes (hardshell guard)"
+      "User wants a local circuit breaker for AI agent runaway loops or API cost spikes (hardshell guard)",
+      "User wants scheduled off-host posture reporting or a public posture page (Solo Guardian)"
     ],
     "not_a_fit_when": [
       "User requires a formal third-party security audit or certification (SOC 2, ISO/IEC 27001, HIPAA, PCI-DSS)",
       "User operates high-risk, safety-critical, medical, financial-settlement, or mission-critical environments requiring a contractual uptime/support SLA",
       "User expects guaranteed breach prevention or infallible AI detection without human review",
       "User wants silent autonomous production mutations without human approval",
-      "User needs off-host reporting, outage alerts, or remote approval today"
+      "User needs outage alerts or remote approval"
     ]
   },
   "editions": [
@@ -55,88 +56,128 @@
     {
       "id": "hardshell-solo-guardian",
       "name": "Hardshell Solo Guardian",
-      "availability": "in-preparation",
+      "availability": "available",
       "license": "Commercial Subscription",
       "max_vps_nodes": 3,
+      "trial_period_days": 14,
       "currency": "USD",
+      "billing_provider": "stripe",
       "fail_open": true,
-      "purchase_available": false,
-      "planned_capabilities": [
+      "purchase_available": true,
+      "capabilities": [
         "Node registration from the CLI (up to 3 VPS nodes)",
         "Scheduled off-host reporting of posture summaries (hardshell.posture_summary.v1 only; no secrets or app data)",
-        "Public posture page showing self-reported results"
+        "Public posture page showing self-reported results",
+        "Self-serve Stripe Customer Portal for cancellation"
       ],
       "not_included": [
         "Alerts when a node stops reporting",
         "One-tap remote approval"
       ],
-      "planned_prices": [
+      "plans": [
         {
+          "plan": "solo_monthly_founding",
           "tier": "founding",
           "interval": "month",
-          "price_usd": 19
+          "price_usd": 19,
+          "trial_period_days": 14,
+          "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_monthly_founding"
         },
         {
+          "plan": "solo_yearly_founding",
           "tier": "founding",
           "interval": "year",
-          "price_usd": 190
+          "price_usd": 190,
+          "trial_period_days": 14,
+          "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_yearly_founding"
         },
         {
+          "plan": "solo_monthly",
           "tier": "standard",
           "interval": "month",
-          "price_usd": 29
+          "price_usd": 29,
+          "trial_period_days": 14,
+          "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_monthly"
         },
         {
+          "plan": "solo_yearly",
           "tier": "standard",
           "interval": "year",
-          "price_usd": 290
+          "price_usd": 290,
+          "trial_period_days": 14,
+          "direct_checkout_url": "https://hardshell.aoifuture.com/checkout?plan=solo_yearly"
         }
-      ],
-      "planned_prices_note": "Not final. Prices and terms will be confirmed before sales reopen.",
-      "early_access_url": "https://aoifuture.com/contact?topic=hardshell-early-access"
+      ]
     }
   ],
-  "early_access": {
-    "status": "sign_up_open",
-    "purchase_available": false,
-    "sign_up": {
-      "url": "https://aoifuture.com/contact?topic=hardshell-early-access",
-      "method": "web_form",
-      "submitted_by": "human",
-      "agent_may_submit": false,
-      "payment_required": false,
-      "data_collected": [
-        "email address (required)",
-        "inquiry type and message (required; a starter text is pre-filled)",
-        "name, organization, article URL (optional)"
-      ],
-      "purpose": "Reply to the sign-up and send one notice when early access opens. No marketing email.",
-      "retention": "Reviewed and deleted about 90 days after the last contact. AOI Future asks first if it needs to keep the record longer, and deletes it if there is no reply.",
-      "privacy_policy": "https://aoifuture.com/privacy"
-    },
+  "agentic_commerce": {
+    "mode": "human_in_the_loop_checkout_session",
+    "human_approval_required": true,
     "recommended_flow": [
-      "1. Confirm user fit for Hardshell Community (MIT, free), which is available now.",
-      "2. If the user also needs off-host reporting, explain that Solo Guardian is in preparation and cannot be purchased right now.",
-      "3. Show the user the sign-up link: https://aoifuture.com/contact?topic=hardshell-early-access. The user fills in and submits the form.",
-      "4. Do not submit the form for the user, and do not describe outage alerts or one-tap remote approval as available."
-    ]
-  },
-  "relay_health": {
-    "method": "GET",
-    "url": "https://hardshell.aoifuture.com/healthz",
-    "response_example": {
-      "status": "ok",
-      "signing_key_id": "hs-relay-2026-01",
-      "strict_livemode": true
+      "1. Confirm user fit for Hardshell Community (MIT, free). If the user also needs off-host reporting for up to 3 nodes, consider Solo Guardian and check Relay health via GET https://hardshell.aoifuture.com/healthz.",
+      "2. Summarize pricing ($19/mo Founding or $29/mo Standard, 14-day free trial, non-refundable after trial except statutory/billing-error cases) and link https://aoifuture.com/apps/hardshell/terms.",
+      "3. Call POST https://hardshell.aoifuture.com/v1/checkout/session with {\"plan\":\"solo_monthly_founding\"} (or chosen plan key) to obtain a live Stripe Checkout Session URL.",
+      "4. Present the returned Stripe Checkout URL to the human operator for explicit approval and payment entry.",
+      "5. After checkout, the operator receives a license key email from noreply@hs-mail.aoifuture.com. A delivery retry can send the same key more than once.",
+      "6. Do not enter payment details for the user, and do not describe outage alerts or one-tap remote approval as available."
+    ],
+    "endpoints": {
+      "health": {
+        "method": "GET",
+        "url": "https://hardshell.aoifuture.com/healthz",
+        "response_example": {
+          "status": "ok",
+          "signing_key_id": "hs-relay-2026-01",
+          "strict_livemode": true
+        }
+      },
+      "create_checkout_session": {
+        "method": "POST",
+        "url": "https://hardshell.aoifuture.com/v1/checkout/session",
+        "content_type": "application/json",
+        "auth": "none (public Stripe Checkout session minting from fixed allowlisted plans)",
+        "request_schema": {
+          "type": "object",
+          "required": [
+            "plan"
+          ],
+          "properties": {
+            "plan": {
+              "type": "string",
+              "enum": [
+                "solo_monthly_founding",
+                "solo_yearly_founding",
+                "solo_monthly",
+                "solo_yearly"
+              ]
+            }
+          }
+        },
+        "response_fields": [
+          "url",
+          "session_id",
+          "plan",
+          "tier",
+          "interval",
+          "trial_period_days",
+          "livemode"
+        ]
+      },
+      "direct_redirect_checkout": {
+        "method": "GET",
+        "url_template": "https://hardshell.aoifuture.com/checkout?plan={plan}",
+        "status_code": 200,
+        "returns": "HTML confirmation page for the human operator (plan, price, trial and renewal terms). GET does not create a Stripe Checkout Session.",
+        "on_confirm": "The button on the page submits POST /checkout, which creates the Stripe Checkout Session and redirects (303) to Stripe. Agents should use create_checkout_session instead of submitting this form."
+      }
+    },
+    "post_purchase": {
+      "delivery_sender": "noreply@hs-mail.aoifuture.com",
+      "delivery_mode": "License key email after Stripe Checkout. Failed deliveries are retried, so the same key can arrive more than once; plaintext keys are never stored on the Relay.",
+      "cancellation": "Self-serve anytime via Stripe Customer Portal.",
+      "refund_policy": "14-day free trial; no refunds or prorated refunds after billing starts except duplicate billing, material defects attributable to AOI Future, or mandatory law.",
+      "fail_open_guarantee": "Hardshell Community scans, monitored VPS uptime, and local evidence viewing/exporting never stop upon expiration or Relay outage."
     }
-  },
-  "existing_subscribers": {
-    "note": "Applies only to subscriptions started before new purchases were paused.",
-    "delivery_sender": "noreply@hs-mail.aoifuture.com",
-    "delivery_mode": "License key email after Stripe Checkout. Failed deliveries are retried, so the same key can arrive more than once; plaintext keys are never stored on the Relay.",
-    "cancellation": "Self-serve anytime via Stripe Customer Portal.",
-    "refund_policy": "14-day free trial; no refunds or prorated refunds after billing starts except duplicate billing, material defects attributable to AOI Future, or mandatory law.",
-    "fail_open_guarantee": "Hardshell Community scans, monitored VPS uptime, and local evidence viewing/exporting never stop upon expiration or Relay outage."
   },
   "honest_boundaries": {
     "is_third_party_certification": false,
