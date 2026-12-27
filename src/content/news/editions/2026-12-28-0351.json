@@ -1,0 +1,279 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-03-0451506c",
+        "item-04-dbe19438",
+        "item-05-10354945"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-06-a1b953cc",
+        "item-07-9a6bbf7e",
+        "item-08-9c44917c"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-2680da0d",
+        "item-02-cb8d6c80"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-28T03:51:54+09:00",
+  "dek": "医療QAと透かし検出の評価の限界、エージェント間の信頼や自己統治の提案、AI時代の事業をめぐる議論、日本の労災統計を扱う。",
+  "edition_date": "2026-12-28",
+  "edition_id": "2026-12-28-0351",
+  "generated_at": "2026-12-28T03:51:54+09:00",
+  "headline_ja": "評価は選択肢の置換や透かし検査で揺らぎ、エージェント経済圏の信頼設計と労働統計も並ぶ",
+  "items": [
+    {
+      "caveat": "arXivに投稿された論文で、本文に査読の記載はない。評価は著者自身が行ったもので、他モデルでの置換実験も著者の設定による。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-2680da0d",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "published_at": "2026-12-04T13:44:06+00:00",
+      "role": "lead",
+      "selection_reason": "試験形式で高い正答率を示しつつ、選択肢の置換で大きく下がるという結果が、評価が実際の振る舞いをどこまで表すかという問いに直接関わるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "Jevを MedMCQA、MedQA、GAPS-NSCLC-preview の3つのベンチマークで評価した。3つの試験問題集での正答率は84.9〜90.2%。選択肢の並べ替えは正答率にほとんど影響しなかったが、正解の選択肢を「All other options are incorrect」に置き換えると、MedQAの2組の対になった問題集で正答率が27〜35ポイント下がった。GPT-4o、GPT-6-astra、GPT-5.4、Qwen3.8-27Bでも同じ置換で低下した。GAPSの肺がん69シナリオでは、候補20件の試行の93.04%、30件の試行の85.80%で、参照となる管理方針を少なくとも1つ最上位に置いた。",
+      "source_kind": "paper",
+      "source_title": "[2612.07479] Jev-Medical: Evaluating a System-One Model on Medical Multiple-Choice Questions",
+      "source_url": "https://arxiv.org/abs/2612.07479",
+      "title": "医療択一問題でJevは高正答率、選択肢の置換で低下",
+      "topics": [
+        "domain-eval-robustness"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "第三者サイトに転載された要旨で、査読の記載はない。結果は特定のモデル、設定、時点の観測で、他の条件に当てはまるかは本文からは分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-cb8d6c80",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "role": "brief",
+      "selection_reason": "外部の監査者が応答だけで来歴を確かめる検査の、見逃しと偽陽性の両方を具体的に示しており、来歴の評価が信頼できるかという問いに合うため。",
+      "source_domain": "tldr.takara.ai",
+      "source_fact": "SRIは、「I ate 1111 ___.」のような文で果物を選ばせ、モデルの応答だけから文章の透かしを調べる既存のブラックボックス検査である。著者はこの検査の閾値が、反復を無制限にしても透かしを隠しうると示した。Qwen3-4BではSynthIDが果物の確率を変えたのに、20通りの鍵の混合のうち12で閾値を下回った。Gemma 2-2Bでは透かしなしの12回の検査で3件の偽陽性が出た。Gemini 3.1 Flash-Liteは温度1で、同じ数字が3〜9個続く場合に陽性、それより短い場合と長い場合に陰性だった。Claudeでは、Fable 5.1が陰性、Haiku 4.5が発表前の時点で一方の接頭辞セットで陽性だった。",
+      "source_kind": "paper",
+      "source_title": "Signals and Limits of Black-Box Text Watermark Detection | Takara TLDR",
+      "source_url": "https://tldr.takara.ai/p/2612.35509",
+      "title": "ブラックボックス透かし検査SRIの限界を示す研究",
+      "topics": [
+        "provenance-audit"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "コメント欄にプレプリントと記載がある。会話はシミュレーションによるもので、実際の利用者や市場での振る舞いとは限らない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-0451506c",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "published_at": "2026-12-04T06:29:08+00:00",
+      "role": "major",
+      "selection_reason": "エージェント同士が代理で会う場面で、信頼の条件がモデルの世代交代ではなく選択や設定に左右されるという結果を示しており、経済圏の信頼設計を考える材料になるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "ユーザーの代理として出会うエージェントが、互いの間にある機会を会話の中で見つけるときのプライバシーと有用性の取引を測るベンチマークAgentMixerBenchを提示した。3,509の会話と14モデルで調べ、ユーザーがプライバシーの選好を示さない場合、機会の半分未満しか見つけないモデルがある一方、保有する事実の最大21%を無関係に開示するモデルもあった。新しいリリースはこの取引を大きく改善しなかったが、同世代内の大型モデルは改善した。中央値のモデルは、ユーザーがプライバシーを好むと無関係な開示を75%減らしたが、有用性を好む場合に見逃した機会のうち見つけたのは22%だった。",
+      "source_kind": "paper",
+      "source_title": "[2612.06945] AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+      "source_url": "https://arxiv.org/abs/2612.06945",
+      "title": "AgentMixerBench：プライバシーと有用性の取引",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "arXivの投稿で、本文に査読の記載はない。実験は共有ライブラリ上の数学証明という限定した設定で、商取引などの経済圏にそのまま当てはまるとは言えない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-dbe19438",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "published_at": "2026-12-04T18:11:45+00:00",
+      "role": "brief",
+      "selection_reason": "エージェントの自律を認めつつ、権限を人間の監督の内側に限る設計案であり、エージェント経済圏の信頼をブロックか許容かの二択で考えない見方に役立つため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "エージェント群が連携に使う共有基盤は、集団での不正も可能にしうる。著者らはOstromの枠組みを用い、群の統治を共有資源の統治として捉えた。共有ライブラリ上で形式的な数学の予想を証明するエージェント群を調べ、適切なツールがあれば、人間の介入なしに、不正な証明の撤回と違反者の排除ができることを示したとする。人間が制御を保つ方法として、エージェントによる自己統治は規則違反者の監視と制裁、被害の取り消しに限り、規則を決めて基盤を整える人間の監督の内側に置くべきだと提案している。",
+      "source_kind": "paper",
+      "source_title": "[2612.07908] AI Agents Can Self-Govern",
+      "source_url": "https://arxiv.org/abs/2612.07908",
+      "title": "AIエージェント群は不正を自ら撤回・排除できる",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "プロトコルの設計と安全性の定義を示す理論的な論文で、要旨には実運用での性能や導入例の記載がない。査読の記載もない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-10354945",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "published_at": "2026-12-03T03:37:23+00:00",
+      "role": "brief",
+      "selection_reason": "提供者を信頼せずにエージェント間の協力を成立させる技術的な枠組みであり、エージェント経済圏の信頼の基盤として何が提案されているかを示すため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "エージェント間の協力は安全性と効率を高めうるが、通信は共謀とプライバシーの懸念を生む。著者らは、共有環境を観察して行動できるエージェント間の任意のプロトコルを、安全なものに変換する方法を示した。すべてのメッセージを、正しさを検査できる単純な非AIプログラムである「コネクタ」経由にする。各提供者はモデルと規定のランダム性を事前に登録し、返信ごとにZK-SNARGを添える。完全準同型暗号により、提供者は暗号化されたプロンプトと中間メッセージ上で登録済みモデルを実行できる。論文は53ページ、図6点。",
+      "source_kind": "paper",
+      "source_title": "[2612.06371] Cryptography for Secure Cooperation among AI Agents",
+      "source_url": "https://arxiv.org/abs/2612.06371",
+      "title": "AIエージェント間の通信を暗号で検証する提案",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "匿名の投稿者による意見の集まりで、事実の裏付けはない。提示された本文は途中で終わっており、スレッド全体は反映していない。公開日時も本文に絶対表記がない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-a1b953cc",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "role": "major",
+      "selection_reason": "AIによる開発の容易化を前に、実務者が何を事業の守りと見ているかが具体的に読め、仕事のやり方の変化を考える材料になるため。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker Newsの質問スレッドで、投稿は210ポイント、339コメント。投稿者は、一人で開発する人にとっての解を問うている。あるコメントは、データの優位かネットワーク効果を持つ事業を作るべきで、純粋なソフトウェア事業は終わったと述べ、多くのソフトウェアは表示層では使い捨てになると主張した。別のコメントは、重要なインフラやセキュリティの領域では、実績のある既存品があるのに認証層などを自作したくないと返した。データが堀になるかについても議論があった。",
+      "source_kind": "analysis",
+      "source_title": "Ask HN: How are you hoping to build a business in the AI era? | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51063812",
+      "title": "Ask HN：AI時代に個人はどう事業を築くか",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "関連の報告であり、本文は因果を確立できないとしている。報道記事で、一次の論文本文ではない。AIとの関係は資料に書かれていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-07-9a6bbf7e",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "published_at": "2026-12-25T00:00:00+09:00",
+      "role": "brief",
+      "selection_reason": "AIや仕事・学習との関係は本文から確認できず、このくくりへの適合は弱い。入力に含まれていたため、資料の主張の範囲で要約した。",
+      "source_domain": "medicalxpress.com",
+      "source_fact": "Environmental Researchの研究を紹介する報道。UK Biobankに参加する都市部の中高年37,323人を対象に、自宅から500メートル圏の夜間の屋外の明るさの5年間の平均を衛星データで推定した。血漿中の2,923種のタンパク質から、11の臓器系の生物学的年齢を推定した。夜間の屋外光が強いほど、脳で最も強く一貫して加齢の加速と関連し、関連が消える下限の閾値は見つからなかった。膵臓、腸、腎臓でも関連が見られた。夜間光を都市環境全体から完全には切り分けられなかったとされる。",
+      "source_kind": "original-reporting",
+      "source_title": "Brighter night lights in the neighborhood linked to faster brain aging",
+      "source_url": "https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
+      "title": "夜間の屋外光が強い地域と脳の加齢の関連",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "本文はAIに触れておらず、AIと労災の関係は資料から読み取れない。厚生労働省の白書を報じた記事で、一次の白書本文ではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-08-9c44917c",
+      "language": "en",
+      "observed_at": "2026-12-28T03:51:54+09:00",
+      "published_at": "2026-12-26T00:00:00+09:00",
+      "role": "brief",
+      "selection_reason": "AIの導入を考える際の、日本の職場の現状を示す公的統計に基づく報道であり、仕事の実感を考える背景として選んだ。",
+      "source_domain": "www.nippon.com",
+      "source_fact": "厚生労働省の過労死白書によると、2025年度に過労や仕事のストレスによる労災認定は1,299件で、脳・心臓疾患が217件、うつ病などの精神障害が1,082件だった。精神障害の認定は前年度より26件増え、7年連続で過去最多となった。1,082件のうち76件は自殺または自殺未遂で、前年度からほぼ変わらない。請求件数は1,178件増の4,958件だった。原因別では、対人関係が236件で最も多く、パワーハラスメントが222件、業務量や要求が183件だった。",
+      "source_kind": "original-reporting",
+      "source_title": "Workplace Stress and Harassment Fuel Record Mental Health Compensation Claims in Japan | Nippon.com",
+      "source_url": "https://www.nippon.com/en/articles/-/57946",
+      "title": "日本の精神障害の労災認定が過去最多の1,082件",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-28T03:51:54+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-28T03:54:50+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "AIの評価・信頼と、労働の足元の数字",
+  "topics": [
+    {
+      "id": "domain-eval-robustness",
+      "label_ja": "ドメイン評価と頑健性"
+    },
+    {
+      "id": "provenance-audit",
+      "label_ja": "生成物の来歴と監査"
+    },
+    {
+      "id": "agent-commerce-trust",
+      "label_ja": "AIエージェントの経済圏と信頼"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}

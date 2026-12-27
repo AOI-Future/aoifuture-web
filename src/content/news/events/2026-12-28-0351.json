@@ -1,0 +1,24 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-2680da0d",
+      "item-02-cb8d6c80",
+      "item-03-0451506c",
+      "item-04-dbe19438",
+      "item-05-10354945",
+      "item-06-a1b953cc",
+      "item-07-9a6bbf7e",
+      "item-08-9c44917c"
+    ],
+    "edition_date": "2026-12-28",
+    "edition_id": "2026-12-28-0351",
+    "edition_url": "https://aoifuture.com/news/2026-12-28-0351/",
+    "event_id": "aoi-news-2026-12-28-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-28T03:54:50+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "医療QAと透かし検出の評価の限界、エージェント間の信頼や自己統治の提案、AI時代の事業をめぐる議論、日本の労災統計を扱う。",
+    "title": "AIの評価・信頼と、労働の足元の数字"
+  }
+]
