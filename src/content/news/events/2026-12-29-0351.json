@@ -1,0 +1,22 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-3dffa21f",
+      "item-02-aa77c74d",
+      "item-03-fc47e0f6",
+      "item-04-4c32d172",
+      "item-05-5a63bbe7",
+      "item-06-ff89833c"
+    ],
+    "edition_date": "2026-12-29",
+    "edition_id": "2026-12-29-0351",
+    "edition_url": "https://aoifuture.com/news/2026-12-29-0351/",
+    "event_id": "aoi-news-2026-12-29-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-29T03:54:27+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "論理パズルの検証プログラムとEEG評価で採点の誤りや汚染の影響が示され、分散学習では起動時の順位置換が実行時間を変えた。",
+    "title": "評価の穴と、運用の細部を点検する号"
+  }
+]
