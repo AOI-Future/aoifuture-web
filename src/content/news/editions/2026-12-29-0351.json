@@ -1,0 +1,231 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-4c32d172",
+        "item-05-5a63bbe7"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-06-ff89833c"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-3dffa21f",
+        "item-02-aa77c74d",
+        "item-03-fc47e0f6"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-29T03:51:55+09:00",
+  "dek": "論理パズルの検証プログラムとEEG評価で採点の誤りや汚染の影響が示され、分散学習では起動時の順位置換が実行時間を変えた。",
+  "edition_date": "2026-12-29",
+  "edition_id": "2026-12-29-0351",
+  "generated_at": "2026-12-29T03:51:55+09:00",
+  "headline_ja": "ベンチマークの検証誤りとテスト複製、起動時の順位置換など、測定と運用の細部が成果を左右する事例が並んだ",
+  "items": [
+    {
+      "caveat": "著者自身の実験出力に基づく監査で、査読前の論文。対象は英語テストセットの一部で、全体への一般化は著者も避けている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-3dffa21f",
+      "language": "en",
+      "observed_at": "2026-12-29T03:51:55+09:00",
+      "published_at": "2026-11-04T02:49:28+00:00",
+      "role": "lead",
+      "selection_reason": "自動採点の検証コード自体に誤りがあり、モデルの合否が変わりうることを、公開された独立チェッカーで示した資料だから。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者は AutoLogi の英語テストセットで使う公式の検証コードを、698 タスクの元になる 93 の基本パズルについて、実行せずに読んだ。パズル文から独立したチェッカーも書いた。93 のうち 38 に、文章と食い違う検証の誤りが確認された。Qwen3 の 3 モデルの出力 13,262 件では、チェッカーが 695 件の採点を変え、合格率は純で 2.68 ポイント下がった。著者は、これは自分たちの出力への影響であり AutoLogi 全体の誤り率ではないと述べている。チェッカーと修正後ラベルは Apache-2.0 で公開された。",
+      "source_kind": "paper",
+      "source_title": "[2612.06329] Errata for the AutoLogi English Verifiers: Missing Global Rules, Mis-encoded Constraints, and Unsatisfiable Variants",
+      "source_url": "https://arxiv.org/abs/2612.06329",
+      "title": "AutoLogi英語版の検証プログラムに誤り",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-29T03:51:55+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "査読中のプレプリントで、結果は著者の自己報告。誤検出ゼロは観測した範囲の話で、未知の攻撃への耐性までは保証されない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-aa77c74d",
+      "language": "en",
+      "observed_at": "2026-12-29T03:51:55+09:00",
+      "published_at": "2026-12-04T10:38:54+00:00",
+      "role": "brief",
+      "selection_reason": "公開・再配布されるモデルの出所をどう確かめるかという来歴の問いに、検証手順つきで答えている資料だから。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、CLIP などの視覚言語モデルに向けて、64 ビットの秘密署名をプロンプトへの選好として埋め込む振る舞い型の透かしを提案した。共通のクラス語と互いに異なる秘密の接尾辞を持つ 2 つのプロンプトを作り、画像エンコーダを訓練する。署名はハミング検定で確認する。OpenAI CLIP の 6 つのバックボーン、SigLIP、SigLIP 2 にまたがる 96 の透かし入りモデルで、透かし成功率は 100 パーセントで、透かしなしモデルでの誤検出は観測されなかったという。除去できたのは、実用性を大きく損なうか秘密情報が漏れた場合に限られた。",
+      "source_kind": "paper",
+      "source_title": "[2612.07253] Whose CLIP Is It Anyway? Watermarking Contrastive Vision-Language Models via Prompt Preferences",
+      "source_url": "https://arxiv.org/abs/2612.07253",
+      "title": "CLIPの所有を示す「プロンプト選好」透かし",
+      "topics": [
+        "provenance-audit"
+      ],
+      "verification": {
+        "checked_at": "2026-12-29T03:51:55+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "対象は脳波という限られた領域のプレプリント。モデル選択への影響は、著者自身が有意性を結論できないとしている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-fc47e0f6",
+      "language": "en",
+      "observed_at": "2026-12-29T03:51:55+09:00",
+      "published_at": "2026-12-04T14:39:45+00:00",
+      "role": "brief",
+      "selection_reason": "汚染が点数、順位、モデル選択のそれぞれに及ぼす影響を分けて測っており、評価の信頼性を考える具体例になるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、運動イメージ EEG の公開データセット 4 つと 5 種類のデコーダで、テスト試行の完全な複製が訓練データに混入した影響を調べた。HS-Stroke では自然に存在する重複が、バランス精度を接空間ロジスティック回帰で 2.25、EEGNet で 9.40、ShallowConvNet で 19.25 ポイント押し上げ、2 つの畳み込みデコーダの順位が入れ替わった。83 人の別実行では、汚染は早期停止でのモデル選択を変えたが、最終エポックでの選択は変えなかった。早期停止の選択変更の費用は 9.01 ポイントと推定されたが、有意性は結論できなかった。",
+      "source_kind": "paper",
+      "source_title": "[2612.07565] Exact test-trial copies in motor-imagery EEG benchmarks: controlled effects on scores and decoder rankings, and a separate-run test of model selection",
+      "source_url": "https://arxiv.org/abs/2612.07565",
+      "title": "EEG評価で試験データの複製が順位を変えた",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-29T03:51:55+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "テストネット上の実装で、会議論文として採択済みだが正式な公開は今後。実運用での規模や費用の検証は含まれない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-4c32d172",
+      "language": "en",
+      "observed_at": "2026-12-29T03:51:55+09:00",
+      "published_at": "2026-12-04T16:55:49+00:00",
+      "role": "major",
+      "selection_reason": "エージェントが支払いを伴う行為をする場合に、誰が何を条件に許容し、後から検証できるかという論点を具体的な仕組みで示しているため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者は、自律エージェントが委任されたタスクの中でサービスを選び経済的行為を行う際に、意図、選んだ行為、支払い、証拠を 1 つのタスク単位で結びつける、分散台帳を使ったライフサイクルを提案した。コントローラが提案された行為を委任条件と過去の結果に照らして評価し、独立した検証者が台帳の状態とオフチェーンの成果物から履歴を再構成して確かめる。LLM プランナーと x402 決済を Base Sepolia 上に実装して評価し、構造の整合性検査では見えない方針違反を独立検証が検出したという。",
+      "source_kind": "paper",
+      "source_title": "[2612.07806] Verifiable Task Lifecycles for Autonomous Economic Agents Using Distributed Ledgers",
+      "source_url": "https://arxiv.org/abs/2612.07806",
+      "title": "自律エージェントの購入を台帳で検証する提案",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2026-12-29T03:51:55+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "技術報告で、確認した起動経路と 2 種類のハードウェア環境に限られる。著者は新しい配置手法を提案しておらず、他の構成への一般化は示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-5a63bbe7",
+      "language": "en",
+      "observed_at": "2026-12-29T03:51:55+09:00",
+      "published_at": "2026-12-04T00:31:22+00:00",
+      "role": "brief",
+      "selection_reason": "計算資源の費用を左右する要因として、ネットワークではなく起動時の順位割り当てという運用上の細部を実測で示しているため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者は、分散 LLM 学習でワーカーに割り当てられる順位が、起動スタックのどの層で最後に決まるかを調べた計測報告を出した。新しい配置アルゴリズムは提案していない。A800 4 ノードでは、PyTorch 2.11 の torchrun の c10d バックエンドが、明示したノード順位 4 つをすべて置き換え、診断なしで正常終了した。Ascend 910C の 128 ダイでは、シャーシ連続の順序により定常ステップ時間が 178.65 秒から 156.70 秒（12.3%）に短縮された。起動時に配られたワーカー対応表を宣言済みのホスト一覧と照らす検査が提案されている。",
+      "source_kind": "paper",
+      "source_title": "[2612.06664] The Rank-Provenance Gap: Silent Remapping and Its Cost in Distributed LLM Training",
+      "source_url": "https://arxiv.org/abs/2612.06664",
+      "title": "分散学習の起動時に順位が静かに置き換わる",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2026-12-29T03:51:55+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者の実験結果で、論文は会議採択済みだが第三者の再現は未確認。比較対象や課題の範囲は本文の要旨からは分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-ff89833c",
+      "language": "en",
+      "observed_at": "2026-12-29T03:51:55+09:00",
+      "published_at": "2026-12-04T05:09:00+00:00",
+      "role": "major",
+      "selection_reason": "LLM の知識を実際の観測で検証しながら使う手順を示しており、論文の着想を実務の最適化に移す際の枠組みとして読めるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、LLM が出した機構の仮説を人が検査できる基底関数として代理モデルに組み込み、最適化中の観測で仮説を較正するベイズ最適化の枠組み LIMBO を提案した。仮説のみの事後分布と、残差ガウス過程を加えた全体の事後分布との KL ダイバージェンスを、探索の誘導に使う。各評価の後、得られた証拠を LLM に戻して仮説を改訂させる。合成ベンチマーク 6 種、ハイパーパラメータ最適化、化学最適化の実験で、最適化効率と、良好な領域での代理モデルの予測精度が向上し、信頼できない仮説にも頑健だったと報告している。AAAI 2027 に採択された。",
+      "source_kind": "paper",
+      "source_title": "[2612.06880] LIMBO: LLM-Guided Interpretable Mechanism-Calibrated Bayesian Optimization",
+      "source_url": "https://arxiv.org/abs/2612.06880",
+      "title": "LLMの仮説を観測で検証するベイズ最適化LIMBO",
+      "topics": [
+        "research-to-practice"
+      ],
+      "verification": {
+        "checked_at": "2026-12-29T03:51:55+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-29T03:54:27+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "評価の穴と、運用の細部を点検する号",
+  "topics": [
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "provenance-audit",
+      "label_ja": "生成物の来歴と監査"
+    },
+    {
+      "id": "agent-commerce-trust",
+      "label_ja": "AIエージェントの経済圏と信頼"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "research-to-practice",
+      "label_ja": "論文から実装へ"
+    }
+  ]
+}
