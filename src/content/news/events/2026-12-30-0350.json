@@ -1,0 +1,24 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-0f9b89e6",
+      "item-02-28cb7c7d",
+      "item-03-10849d8e",
+      "item-04-cff45173",
+      "item-05-b3601871",
+      "item-06-24ff3761",
+      "item-07-e857e130",
+      "item-08-5a5a3ce3"
+    ],
+    "edition_date": "2026-12-30",
+    "edition_id": "2026-12-30-0350",
+    "edition_url": "https://aoifuture.com/news/2026-12-30-0350/",
+    "event_id": "aoi-news-2026-12-30-0350-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-30T03:54:08+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "UnderParのLean証明短縮、トランプ氏の輸出管理法案への対応、評価スコアと文脈回復の検証、Yeufonic、開発者の疲れと悲観論、AI Inboxの体験を取り上げる。",
+    "title": "AIをめぐる技術・政策・現場の声"
+  }
+]

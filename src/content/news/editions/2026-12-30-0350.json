@@ -1,0 +1,286 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-cff45173",
+        "item-05-b3601871"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-06-24ff3761",
+        "item-07-e857e130",
+        "item-08-5a5a3ce3"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-0f9b89e6",
+        "item-02-28cb7c7d",
+        "item-03-10849d8e"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-30T03:50:59+09:00",
+  "dek": "UnderParのLean証明短縮、トランプ氏の輸出管理法案への対応、評価スコアと文脈回復の検証、Yeufonic、開発者の疲れと悲観論、AI Inboxの体験を取り上げる。",
+  "edition_date": "2026-12-30",
+  "edition_id": "2026-12-30-0350",
+  "generated_at": "2026-12-30T03:50:59+09:00",
+  "headline_ja": "Lean証明の短縮や輸出管理法案、評価の検証から、開発者の疲れとGmailのAI Inboxまで",
+  "items": [
+    {
+      "caveat": "著者による自己報告のプレプリント。最終提出には今回の実行分と以前の実行分が混在し、カテゴリ別の平均は3問ずつで差が大きく出ている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-0f9b89e6",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "published_at": "2026-12-04T18:31:24+00:00",
+      "role": "lead",
+      "selection_reason": "AIが生成・改良した証明を、Leanによる機械検証と費用上限のもとで扱う具体例であり、評価の信頼性を考える材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "UnderParはLean Refactor Arenaのクローズドソース部門への参加作品で、Lean 4の証明をステートメントを保ったまま短縮し、elaborationコストを下げる。モデル予算は1問あたりUSD 3（OpenRouter定価）。Claude Opus 5.5を使う3つのエージェントがパッチを提案し、全ツールチェーンでコンパイルでき、ローカルスコアが改善する必要がある。モデルを呼ばないルールベース探索で、47問の平均スコアは33.2から39.8になった。最終提出の総合リーダーボードスコアは84.71%（長さ削減74.04%、ハートビート削減80.08%、zero-shot 100%）。",
+      "source_kind": "paper",
+      "source_title": "[2612.07926] UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+      "source_url": "https://arxiv.org/abs/2612.07926",
+      "title": "UnderPar：1問3ドル予算でLean証明を短縮",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "1つの質問票と7つの配備に限った事例研究で、著者自身が因果を主張していない。プレプリントで、査読の有無は本文から分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-28cb7c7d",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "published_at": "2026-12-03T20:14:45+00:00",
+      "role": "brief",
+      "selection_reason": "一つの評価スコアが実施条件や採点処理でどう変わるかを、ログ公開つきで示しており、評価の信頼性を直接問う資料のため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者は59問の投票支援質問票Afinidad Políticaを、7つのAPI配備に対し、1問ずつ・一括・順序シャッフル・4言語（スペイン語、カタルーニャ語、バスク語、ガリシア語）で実施した（843回の試行から808件が完了）。全問に中間値で答える回答は条件で異なり、GPT-6は逐次で20件中19件、一括で20件中7件だった。採点器は全問中間の回答でCoalición Canariaを1位にした。再処理だけでMistralの経済平均は19.3ポイント動いた。群は異なる時期に集められており、比較は記述的で因果ではないと著者は述べる。",
+      "source_kind": "paper",
+      "source_title": "[2612.06496] What a Model Evaluation Score Hides: Auditable Evidence from a Political-Questionnaire Study of Large Language Models",
+      "source_url": "https://arxiv.org/abs/2612.06496",
+      "title": "評価スコアが隠すもの：政治質問票での検証",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "理論と測定をあわせた著者らのプレプリント。主張の中心は著者の仮説で、評価手法そのものの妥当性を直接検証した研究ではない。本文はv3で、版ごとに内容が改訂されている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-10849d8e",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "published_at": "2026-12-04T13:46:25+00:00",
+      "role": "brief",
+      "selection_reason": "長い文脈での保持を測る評価が、何を測っているのかを考えるうえで、測定結果を示す資料だったため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、自己回帰モデルが自分の出力で動くときの誤差の蓄積を、訓練が決める1ステップ誤差と、モデル自身のカーネルの収縮係数で整理する。事前に固定した規則で訓練済み言語モデルを調べると、文脈でコミットした値は、そのテキストがウィンドウ内にある間は0.91-0.99で回復され、ウィンドウ1つ分外に出ると0.55-0.69、10個分では偶然水準になった。4系統の7モデルで、大きさ、デコーダ、ウィンドウ長によらず同様だったという。スケーリングは改善するが性質は変えない、と報告する。",
+      "source_kind": "paper",
+      "source_title": "[2612.07486] Rate, class, and the missing conserved quantity in language models: contraction, metastability and a measured memory horizon",
+      "source_url": "https://arxiv.org/abs/2612.07486",
+      "title": "文脈で与えた値の回復率はウィンドウ外で低下",
+      "topics": [
+        "eval-validity"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "報道記事であり、大統領の投稿や議会の手続きを間接的に伝えている。法の施行後の運用や影響は本文に書かれていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-cff45173",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "published_at": "2026-12-28T15:13:00+00:00",
+      "role": "major",
+      "selection_reason": "計算資源の供給が、技術や価格だけでなく規制の動きにも左右されることを示す報道のため選んだ。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "トランプ大統領は、中国による先端AIチップの入手を制限する輸出管理法案に署名しないが、法律になるのは認めると述べた。Truth Socialの投稿で、法案は「misguided」で中国との関係に「serious damage」を与えると書いた。議会はExport Controls Modernization Act（2026年）を先週、全会一致で可決した。法案はNvidiaの最先端Blackwellチップの中国向け販売を禁じ、政権に議会への通知を求める。企業にはチップの所在を確認する仕組みの導入も求める。中国は報復を警告している。",
+      "source_kind": "original-reporting",
+      "source_title": "Trump refuses to sign tougher AI export control bill — but will let it become law | The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "title": "トランプ氏、AIチップ輸出管理法案に署名せず成立容認",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "開発者自身による説明文（README）で、品質や性能を第三者が検証した結果は本文にない。収益や配信に関する記述もない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-b3601871",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "role": "brief",
+      "selection_reason": "音楽の生成から編集までを利用者の手元の環境で完結させるツールの例として選んだ。",
+      "source_domain": "github.com",
+      "source_fact": "Yeufonicはオープンな音楽モデルYuE2のWebインターフェースで、自分のGPU上で曲を作る。プロンプトから曲を書くことも、自分の録音をカバーすることもできる。スコアは編集でき、結果からステムを取り出せる。エンジンはYuE2ノード付きのComfyUIか、小さなGPU向けのyue2.cpp（GGUF）から選ぶ。公開済みのスタイルLoRAを使うか、ComfyUIエンジンなら曲のフォルダから自分のLoRAを学習できる。ミュージックビデオも自分のPC上で作れ、NVIDIAカードとComfyUIエンジンが必要。アプリは16の言語に対応する。",
+      "source_kind": "repository",
+      "source_title": "GitHub - yeufonic/yeufonic: Make songs, covers and music videos on your own PC with YuE2. Editable scores, stems, voices and LoRA training. Windows, macOS, Linux and Docker. · GitHub",
+      "source_url": "https://github.com/yeufonic/yeufonic",
+      "title": "Yeufonic：自分のGPUで曲を作るYuE2用の操作画面",
+      "topics": [
+        "music-delivery"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "個人の投稿とコメントによる自己報告の体験談で、一般化はできない。投稿者自身も、疲れの原因をAIだとは考えていないと書いている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-24ff3761",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "role": "major",
+      "selection_reason": "AIが業務と生活に入り込んだ現場の実感を、当事者の言葉で示す資料として選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "ソフトウェアの仕事を15年続けているという投稿者が、働き方が急速に変わっていると書く。子どもの発熱や友人との悩みまで、いまはAIに相談するようになったという。同僚と何時間も考えていたことが数秒で終わり、その速さで出るドーパミンのせいで、以前より長く働くようになったと述べる。疲れの原因をAIだとは考えず、人間側の性急さにあるとも書く。コメント欄では、別の開発者が開発の過程から得ていた満足を失い、大量解雇への不安があると書いている。",
+      "source_kind": "analysis",
+      "source_title": "I'm Exhausted | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51083345",
+      "title": "開発者が綴る「疲れ」：AI時代の働き方",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "掲示板の意見投稿とコメントで、検証されたデータではない。コメント中の感情分析も、方法や結果が本文では示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-07-e857e130",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "role": "brief",
+      "selection_reason": "同じ時期のAIをめぐる悲観的な投稿に対する、反対側の見方を示す資料として選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "投稿者は、過去1週間のHacker Newsのフロントページが否定的な投稿で埋まっていると書く。AIがすべての仕事を奪うという見方は受け入れず、仕事は変わるがソフトウェアの需要は大きく伸びると主張する。全員が自分でソフトウェアを作る世界は想像しないとも述べる。コメント欄では、別の利用者が、HNが個人の感情を吐き出す場として認識されるようになったのではないかと書く。また別の利用者は、感情分析の結果として、投稿が感情的で否定的になってきたと書いている。投稿には[flagged]の表示がある。",
+      "source_kind": "analysis",
+      "source_title": "Doomerism is more exhausting than AI | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51089986",
+      "title": "「悲観論のほうが疲れる」と題するHN投稿",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "筆者個人の使用感を述べたコラムで、精度の測定や他の利用者の結果は示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-08-5a5a3ce3",
+      "language": "en",
+      "observed_at": "2026-12-30T03:50:59+09:00",
+      "published_at": "2026-12-28T13:00:00+00:00",
+      "role": "brief",
+      "selection_reason": "AIによるメール整理が、人の最終承認を残したまま日常業務に入る例として選んだ。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "筆者は、個人用と仕事用のメールで、GmailのAI Inboxを使っている。AI Inboxは不要なメールを表示せず、関連メールへのリンクを付けたやることリストを見せる。項目はスヌーズや完了にでき、返信の下書きをAIに作らせるボタンもある。筆者は、自分が最終判断をし、送信ボタンも自分で押す点を挙げる。友人や家族とのメッセージは自分で書きたいが、メールは機械に任せてもよいのではないかと述べる。AIエージェントを試した際、見落としそうなメールを知らせてくれたとも書く。",
+      "source_kind": "analysis",
+      "source_title": "I’m ready to hand my inbox over to AI | The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "title": "GmailのAI Inboxを使った筆者の体験",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-30T03:50:59+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-30T03:54:08+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "AIをめぐる技術・政策・現場の声",
+  "topics": [
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "eval-validity",
+      "label_ja": "評価の妥当性"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "music-delivery",
+      "label_ja": "音楽の届け方と収益"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}
