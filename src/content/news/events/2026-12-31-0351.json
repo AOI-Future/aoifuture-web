@@ -1,0 +1,24 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-8d83ebbe",
+      "item-02-bd70ca8a",
+      "item-03-efa232c5",
+      "item-04-ffb73b2e",
+      "item-05-4a5ee3c0",
+      "item-06-7d005fec",
+      "item-07-d5f12e6d",
+      "item-08-8503529c"
+    ],
+    "edition_date": "2026-12-31",
+    "edition_id": "2026-12-31-0351",
+    "edition_url": "https://aoifuture.com/news/2026-12-31-0351/",
+    "event_id": "aoi-news-2026-12-31-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2026-12-31T03:53:37+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "多言語評価、LLM審査、衛星画像の評価設計に見つかった歪みを紹介。YouTubeの収益方針、エージェントの法的枠組み、AI利用の対人影響に関する研究も取り上げる。",
+    "title": "評価の揺らぎと、AI利用が人に及ぼす影響"
+  }
+]

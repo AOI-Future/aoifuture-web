@@ -1,0 +1,279 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-ffb73b2e",
+        "item-05-4a5ee3c0"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-06-7d005fec",
+        "item-07-d5f12e6d",
+        "item-08-8503529c"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-8d83ebbe",
+        "item-02-bd70ca8a",
+        "item-03-efa232c5"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2026-12-31T03:51:43+09:00",
+  "dek": "多言語評価、LLM審査、衛星画像の評価設計に見つかった歪みを紹介。YouTubeの収益方針、エージェントの法的枠組み、AI利用の対人影響に関する研究も取り上げる。",
+  "edition_date": "2026-12-31",
+  "edition_id": "2026-12-31-0351",
+  "generated_at": "2026-12-31T03:51:43+09:00",
+  "headline_ja": "前処理ライブラリや分割法で評価が変わる。AI利用は孤独感や同僚への相談にも影響すると報告",
+  "items": [
+    {
+      "caveat": "著者自身の測定結果であり、本文はプレプリント要旨のみ。影響の大きさはモデルと言語によって異なると著者も述べている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-8d83ebbe",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "role": "lead",
+      "selection_reason": "モデルの重みが同じでも、前処理ライブラリの版が違うだけで評価の点数と順位が変わりうることを、数値で示している。",
+      "source_domain": "tldr.takara.ai",
+      "source_fact": "著者らの報告では、Hugging Face Transformers の 5.6.0 以上 5.18.0 未満で公式の Qwen3.5 と Qwen3.8 を読み込むと、母音記号などの結合記号が文字から切り離される。エラーは出ず、英語のidは変わらない。重み・文章・プロンプト・採点コードを固定してidだけを変えた測定では、Belebele で Qwen3.5-4B が影響を受けた12言語の平均で18.1ポイント、タミル語で32.9ポイント下がり、7モデル中1位から3位になった。著者らは評価でライブラリのバージョンとトークンidのハッシュを報告するよう勧めている。",
+      "source_kind": "paper",
+      "source_title": "Same Weights, Different Tokens: How Silent Library Changes Distort Multilingual Evaluation",
+      "source_url": "https://tldr.takara.ai/p/2612.44250",
+      "title": "ライブラリ更新で多言語評価の点数がずれた",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "画像分類（樹種）の研究で、LLMの評価そのものではない。結果は著者らが設定した分割と条件に基づくプレプリントの報告。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-bd70ca8a",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "published_at": "2026-11-19T10:52:47+00:00",
+      "role": "brief",
+      "selection_reason": "公式のデータ分割では決定的に見えた比較が、地理的に分けた評価では決着しなくなる例で、評価設計が結論を左右することを示している。",
+      "source_domain": "arxiv.org",
+      "source_fact": "TreeSatAI データセットの20樹種クラスの分類で、衛星画像で事前学習した凍結 DINOv3（線形分類器のみ）と、ImageNet の ResNet-50 を端から端まで微調整したものを比べた。公式の分割では微調整が macro F1 0.764 対 0.685 で優った。ただし公式テストパッチの28.8%は訓練または検証のパッチと重なり、最も近いパッチのラベルを写すと、そのうち83.6%で正解になる。2 km 四方を単位に 200 m の緩衝帯を置く空間分割では 0.648 対 0.640 となり、差の95%信頼区間は [-0.054, 0.016] で、結論は出なかった。著者らは分割とコードを公開している。",
+      "source_kind": "paper",
+      "source_title": "Does It Depend on the Split? Frozen Satellite Features vs. Fine-Tuned CNNs for Tree Species Mapping",
+      "source_url": "https://arxiv.org/abs/2611.25902",
+      "title": "衛星画像の樹種分類、分割次第で優劣が変わる",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "要旨のみに基づく。違反の程度は審査員やベンチマークによって異なると考えられるが、個別の数値は本文からは確認できない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-efa232c5",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "published_at": "2026-11-19T06:31:51+00:00",
+      "role": "brief",
+      "selection_reason": "LLMを審査員とする評価が前提としている「基準の意味に従って採点する」という仮定を、実験で検証している。",
+      "source_domain": "arxiv.org",
+      "source_fact": "LLMを自動審査員として使うベンチマーク評価が増えている。著者らは、意味が同じ採点基準なら同じ点数になるべきだという原則を「意味的忠実性」と呼び、評価基準を変えずに点数の基準点を反転させる「尺度反転プローブ」を提案した。5つのメタ評価ベンチマークと、オープンウェイトと商用を含む7つのLLM審査員で、意味的忠実性の違反が広く見られたと報告している。双方向の基準点の平均化は、人間の判断との整合を損なわずに一方向への依存を下げた。本論文は EACL 2027 Findings に採択されている。",
+      "source_kind": "paper",
+      "source_title": "Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges",
+      "source_url": "https://arxiv.org/abs/2611.25588",
+      "title": "LLM審査員は尺度の向きで採点が変わるか",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "本文は無料登録前の冒頭部分のみで、適用開始時期や判定基準などの詳細は確認できない。発表内容は同記事による報道。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-ffb73b2e",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "role": "major",
+      "selection_reason": "AI生成物を収益分配の対象にするかという配信側の判断は、音楽でお金が誰に流れるかを直接左右するため。",
+      "source_domain": "musically.com",
+      "source_fact": "Music Ally によると、大手の音楽配信サービスがAI生成音楽の規則を厳しくする動きが続いており、YouTube は新たに方針の更新を明らかにした。YouTube は金曜日に、完全にAIで作られた曲を、音楽サブスクリプションの支払いによる収益分配から除外する変更を進めていると発表した。この動きが音楽業界の望む速さと範囲に達しているかは議論が続いている、と同記事は述べている。記事の本文は登録しないと全文を読めない。",
+      "source_kind": "original-reporting",
+      "source_title": "YouTube is barring fully-AI music from its subscription payouts - Music Ally",
+      "source_url": "https://musically.com/2026/12/07/youtube-is-barring-fully-ai-music-from-its-subscription-payouts/",
+      "title": "YouTube、完全AI楽曲を定額収益の対象外に",
+      "topics": [
+        "music-delivery"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "提案する枠組みの論文で、要旨には実運用での検証結果は書かれていない。問題の大きさに関する記述は著者らの見解。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-4a5ee3c0",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "published_at": "2026-11-19T12:09:19+00:00",
+      "role": "brief",
+      "selection_reason": "エージェントの経済圏が広がるなかで、責任や権利の帰属を誰がどう担うかという制度面の論点を示しているため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、自律型AIエージェントの展開が、それを抑える統治の基盤を上回っていると論じる。MCP や Agent2Agent などの通信・認証プロトコルは成熟しつつあるが、それだけでは法的な読み取りやすさは生まれないという。AIエージェントが害を及ぼしたときの責任の帰属と、エージェント活動が生む権利の配分の両方に欠落があり、これを「法的帰属ギャップ」と呼ぶ。対策として提案する AULA は、AIシステムとデータ資産を、特定された法的主体に結びつく法的オブジェクトとして登録し、暗号で結びつけたスマート法的文書で実行時に評価する構想である。論文は203ページ。",
+      "source_kind": "paper",
+      "source_title": "Law at the Speed of AI: Critical Legal Infrastructure for the Machine Age: Autonomy Under Law Architecture (AULA)",
+      "source_url": "https://arxiv.org/abs/2611.25985",
+      "title": "AIエージェントの法的な帰属ギャップを論じる",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "効果量は小さく、自己報告に基づく指標を使っている。対象は ChatGPT の利用者に限られ、プレプリントの要旨に基づく。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-7d005fec",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "published_at": "2026-11-18T22:51:16+00:00",
+      "role": "major",
+      "selection_reason": "仕事など道具的な目的のAI利用が、人との関わりに及ぼす影響を無作為化実験で調べた研究であるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "ChatGPT を日常的に使う625人を、14日間AIアシスタントを使わない群（処置）と1日だけ使わない群（対照）に無作為に割り当てた。参加者の84.7%が最もよくある用途として生産性を挙げ、道具的な利用が中心だった。2週間の停止で、対照群と比べて孤独感が有意に下がり（β = -0.10、p = 0.03）、利用再開の2週間後にも低下が続いた（β = -0.16、p = 0.02）。対面で交流した人数と交流に使った時間も有意に増えた。自由記述では、AIに任せていた作業を他の人に頼むようになったとの回答があった。",
+      "source_kind": "paper",
+      "source_title": "AI Deactivation Reduces Loneliness and Increases Social Interaction",
+      "source_url": "https://arxiv.org/abs/2611.25263",
+      "title": "ChatGPTを2週間やめると孤独感が下がった",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "測っているのは場面を読んだ回答者の「意向」で、実際の行動ではない。プレプリントで、査読の有無は本文から分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-07-d5f12e6d",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "published_at": "2026-11-18T23:00:07+00:00",
+      "role": "brief",
+      "selection_reason": "AIの導入が業務手順だけでなく、職場の人間関係や相談の習慣にも関わりうることを、実験で調べているため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "知識労働者248人がオンラインで、仕事のタスクでAIを使うかどうか、どう使うかを系統的に変えた場面（ヴィネット）を評価する実験を行った。線形混合効果モデルの分析で、AIを使う仕事は、使わない仕事に比べて、同僚に助けを求める意向が全体として低く、特にブレインストーミングで低かった。AIの利用が見える形になっている場合は、同僚への相談意向が高い傾向があった。また、個人で貢献する立場の人の同僚関係は、管理職より影響を受けやすかった。著者らは、職場のAIツール・慣行・方針で同僚関係を守る余地があると述べている。",
+      "source_kind": "paper",
+      "source_title": "AI-Induced Social Erosion: Using LLMs for Work Tasks Reduces Help-Seeking Intentions Towards Colleagues",
+      "source_url": "https://arxiv.org/abs/2611.25269",
+      "title": "仕事でAIを使うと同僚への相談意向が下がる",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "参加者は45人の大学生で、パイロット研究。成果指標に有意差はなく、継続率の差も記述的なもの。プレプリントの要旨に基づく。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-08-8503529c",
+      "language": "en",
+      "observed_at": "2026-12-31T03:51:43+09:00",
+      "published_at": "2026-11-19T03:09:14+00:00",
+      "role": "brief",
+      "selection_reason": "AIが技能の練習や学びの場でどこまで補助になりうるかを、無作為化の形で小規模に試した例であるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "弁証法的行動療法（DBT）のマインドフルネス技能の訓練を3つのデジタル形式で比べる、30日間の無作為化パイロット研究。大学生45人が、GenAI-DBT、汎用LLMのチャットボット、静的なウェブ資料のいずれかに割り当てられ、42人が完了した。使いやすさの得点はどの条件でも許容範囲で、群間に有意差はなかった。参加者週あたりの継続率は GenAI-DBT が71.4%、ウェブ資料が53.3%、チャットボットが42.3%で、著者らはこれを記述的な差としている。マインドフルネスや情動調整困難の尺度に有意な交互作用はなかった。臨床的な有効性は未確立と著者らは述べている。",
+      "source_kind": "paper",
+      "source_title": "GenAI-DBT: Evaluating a DBT-Informed Generative AI Platform for Mindfulness Skills Training: A Pilot Randomized Study",
+      "source_url": "https://arxiv.org/abs/2611.25428",
+      "title": "DBTに沿った対話AI、小規模試験で実施可能性を確認",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2026-12-31T03:51:43+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2026-12-31T03:53:37+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "評価の揺らぎと、AI利用が人に及ぼす影響",
+  "topics": [
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "music-delivery",
+      "label_ja": "音楽の届け方と収益"
+    },
+    {
+      "id": "agent-commerce-trust",
+      "label_ja": "AIエージェントの経済圏と信頼"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}
