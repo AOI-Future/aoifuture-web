@@ -1,0 +1,227 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-03-b0abbb1b"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-ed8e0296",
+        "item-05-c45517d2",
+        "item-06-1389930a"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-d1a3163e",
+        "item-02-675650df"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2027-01-01T03:51:44+09:00",
+  "dek": "埋め込みモデルの順位、リーマン予想の証明主張、AmuseとChaosのAPI、感情対処AI、人とAIの推薦設計、大規模授業でのAI対話を扱う。",
+  "edition_date": "2027-01-01",
+  "edition_id": "2027-01-01-0351",
+  "generated_at": "2027-01-01T03:51:44+09:00",
+  "headline_ja": "MTEB順位はベクトル長で入れ替わり、Anthropic研究者はリーマン予想証明を主張、Amuseは初のパートナーAPIを開始",
+  "items": [
+    {
+      "caveat": "arXivの論文で、査読の有無は本文からは分からない。対象は正規化しない37モデルと英語の分類7タスクに限られ、上位モデルの確認は探索的なものとされている。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-d1a3163e",
+      "language": "en",
+      "observed_at": "2027-01-01T03:51:44+09:00",
+      "published_at": "2026-12-15T06:07:51+00:00",
+      "role": "lead",
+      "selection_reason": "広く使われる評価の順位が、評価手順の細部で動くことを定量的に示しており、評価がどこまで実際の違いを表すかを考える材料になるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "テキスト埋め込みモデルの比較では、固定ペナルティのロジスティック回帰が使われる。出力を正規化しない37モデルを、各ベクトルをその長さで割るという1点だけ変えて、7つの英語分類タスクで再採点した。254モデルの順位にある32,131組のうち710組で順序が入れ替わり、37モデル中30モデルが最大57位下がった。37モデルのうち、リーダーボード上位のものはなかった。特徴量を先に標準化すると規模への依存は消え、スコアは中央値で0.37ポイント低くなった。",
+      "source_kind": "paper",
+      "source_title": "[2612.23818] Vector length shifts MTEB classification rankings under a fixed-penalty probe",
+      "source_url": "https://arxiv.org/abs/2612.23818",
+      "title": "MTEB分類の順位はベクトル長で入れ替わる",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2027-01-01T03:51:44+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "報道記事であり、主張は本人の発表に基づく。本文の時点では独立の検証は済んでいない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-675650df",
+      "language": "en",
+      "observed_at": "2027-01-01T03:51:44+09:00",
+      "published_at": "2026-11-20T16:34:00+00:00",
+      "role": "brief",
+      "selection_reason": "AIが関わる数学的主張が、検証と受理というどの段階にあるのかを、報道の記述に沿って確認できる題材であるため。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "Anthropicの数学者Levent Alpögeが、Claudeの助けを得てリーマン予想を証明したと主張している。この解はまだ独立には検証されていない。Anthropicはこの発表についてコメントも関与もしていない。解はLeanで示され、本人のウェブサイトでのみ公開されている。クレイ数学研究所の規則では、解は公開され、少なくとも2年の精査に耐えたうえで、賞の対象として検討される。",
+      "source_kind": "original-reporting",
+      "source_title": "Anthropic mathematician claims to have solved prestigious Millennium Prize problem with Claude | The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem",
+      "title": "Anthropic研究者がリーマン予想の証明を主張",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2027-01-01T03:51:44+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "取得できた本文は冒頭部分のみで、会員登録前の短い記述に限られる。取引条件や収益の扱いは書かれていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-b0abbb1b",
+      "language": "en",
+      "observed_at": "2027-01-01T03:51:44+09:00",
+      "published_at": "2026-12-07T00:00:00+09:00",
+      "role": "major",
+      "selection_reason": "楽曲の制作ツールと配信事業者がAPIでつながる動きであり、音楽の届け方がどこで束ねられるかを見る手がかりになるため。",
+      "source_domain": "musically.com",
+      "source_fact": "配信事業者のAmuseが、英国の音楽コラボレーション系スタートアップChaosと組んで、初のパートナーAPIを開始した。AmuseはChaosの100万ポンドの資金調達ラウンドの投資家の1社だった。この新しいAPIにより、Chaosのユーザーは完成した楽曲を、クレジットやメタデータも含めて、Amuseへ直接書き出せる。",
+      "source_kind": "original-reporting",
+      "source_title": "Amuse joins DistroKid in launching a ‘distribution partner’ API - Music Ally",
+      "source_url": "https://musically.com/2026/12/07/amuse-joins-distrokid-in-launching-a-distribution-partner-api/",
+      "title": "Amuse、Chaos向けに初のパートナーAPI",
+      "topics": [
+        "music-delivery"
+      ],
+      "verification": {
+        "checked_at": "2027-01-01T03:51:44+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "参加者は17人と少なく、シナリオに基づく質的調査である。結果は参加者の想像や受け止めであり、実際の利用の効果を測ったものではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-ed8e0296",
+      "language": "en",
+      "observed_at": "2027-01-01T03:51:44+09:00",
+      "published_at": "2026-09-21T19:01:24+00:00",
+      "role": "major",
+      "selection_reason": "AIが日常の感情対処という領域で、人間関係のどこを補い、どこで摩擦を生むかについて、当事者の語りに基づく材料を示すため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "米国の若年成人17人を対象に、感情への対処をめぐる4つの場面を使ったシナリオ型の調査が行われた。参加者は、AIが関係的な条件を支える役割を8つ挙げ、同時に3つの課題も挙げた。課題は、異なる関係的条件を平板にすること、互恵性を妨げること、関係にかかる労力を利用者に移すことである。著者らは設計原則として、他者と関わるための材料を提供して互恵性を育むことと、感情的な自己効力感を強めることを挙げている。",
+      "source_kind": "paper",
+      "source_title": "[2609.25311] \"I Talked to an AI Chatbot, So What's Next?\" How U.S. Young Adults Imagine Responsible AI for Emotion Coping",
+      "source_url": "https://arxiv.org/abs/2609.25311",
+      "title": "若年層が描く、感情対処AIの責任ある姿",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2027-01-01T03:51:44+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "主に理論と、採用業務を模したオンライン実験による論文である。実際の職場での効果を確かめたものではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-c45517d2",
+      "language": "en",
+      "observed_at": "2027-01-01T03:51:44+09:00",
+      "published_at": "2024-05-02T17:15:30+00:00",
+      "role": "brief",
+      "selection_reason": "AIの推薦が人間の判断を補う形をどう設計するかという、業務手順の中でのAIの置き方に関する理論的な材料であるため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "人間の意思決定者を支援する推薦アルゴリズムの設計を、推薦が決定に与える影響について事前に強い仮定を置かずに定式化した論文で、2026年11月19日に第3版が出た。因果推論の潜在的結果の枠組みを使い、推薦と操作変数を結びつけている。採用業務を模したオンライン実験でその枠組みの有用性を示した。さらに、限られた訓練データで機械学習により実装できる、マキシミン最適な推薦アルゴリズムを導いている。",
+      "source_kind": "paper",
+      "source_title": "[2405.01484] Designing Algorithmic Recommendations to Achieve Human-AI Complementarity",
+      "source_url": "https://arxiv.org/abs/2405.01484",
+      "title": "人とAIの補完を狙う推薦アルゴリズム設計",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2027-01-01T03:51:44+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "準実験で、尺度は主に学生の自己申告である。1つの大学の1つの授業での結果で、他の授業や学習成果への一般化は示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-1389930a",
+      "language": "en",
+      "observed_at": "2027-01-01T03:51:44+09:00",
+      "published_at": "2025-06-22T19:30:47+00:00",
+      "role": "brief",
+      "selection_reason": "AIが授業という学びの場の手順に組み込まれたときの効果を、実際の教室での比較として示しているため。",
+      "source_domain": "arxiv.org",
+      "source_fact": "米国の大規模公立大学の、大人数のソフトウェア工学の授業で、準実験的な被験者内デザインによる研究が行われた。学生が対話型AIで議論する活動と、学生同士で議論する活動で、エンゲージメントを比べた。対話型AIの活動では、学習内容へのエンゲージメントが高く、自己申告の学習も高かった。学習への有用性も、対話型AIの条件で有意に高く報告された。著者らは、対話型AI（ChatGPT）が大人数授業での関与を支えうると結論づけている。",
+      "source_kind": "paper",
+      "source_title": "[2506.18941] A Quasi-experimental Study of Conversational AI-supported Engagement in Large CS Courses",
+      "source_url": "https://arxiv.org/abs/2506.18941",
+      "title": "大規模CS授業でAI対話を使った準実験",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2027-01-01T03:51:44+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2027-01-01T03:53:53+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "AI・埋め込み評価から推薦、教育まで6件の研究と動き",
+  "topics": [
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "music-delivery",
+      "label_ja": "音楽の届け方と収益"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}

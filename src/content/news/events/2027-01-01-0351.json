@@ -1,0 +1,22 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-d1a3163e",
+      "item-02-675650df",
+      "item-03-b0abbb1b",
+      "item-04-ed8e0296",
+      "item-05-c45517d2",
+      "item-06-1389930a"
+    ],
+    "edition_date": "2027-01-01",
+    "edition_id": "2027-01-01-0351",
+    "edition_url": "https://aoifuture.com/news/2027-01-01-0351/",
+    "event_id": "aoi-news-2027-01-01-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2027-01-01T03:53:53+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "埋め込みモデルの順位、リーマン予想の証明主張、AmuseとChaosのAPI、感情対処AI、人とAIの推薦設計、大規模授業でのAI対話を扱う。",
+    "title": "AI・埋め込み評価から推薦、教育まで6件の研究と動き"
+  }
+]
