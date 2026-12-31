@@ -17,6 +17,10 @@ const plans = [
   { key: 'solo_yearly', name: 'Standard Yearly', button: 'Standard $290/yr (14-day trial)', price: '290', period: 'P1Y' },
 ].map((plan) => ({ ...plan, url: `${relayBase}/checkout?plan=${plan.key}` }));
 
+// Words that ?ref= may carry to say where a link was placed. `test` marks our own checks.
+// The relay accepts the same list (REFS in business/checkout.py), so add a word in both places.
+const refs = ['github', 'book', 'article', 'test'];
+
 const roles = [
   {
     no: '01',
@@ -173,6 +177,30 @@ const structuredData = {
     <link rel="alternate" type="application/json" href="/.well-known/agent-card.json" title="AOI Future A2A Agent Discovery Card" />
     <link rel="alternate" type="application/json" href="/products.json" title="AOI Future Product Catalog" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <!-- Reads ?ref= from this page's own address. Stores nothing in the browser. -->
+    <script is:inline data-hs-ref define:vars={{ refs, checkout: `${relayBase}/checkout?` }}>
+      const params = new URLSearchParams(window.location.search);
+      const ref = refs.includes(params.get('ref')) ? params.get('ref') : '';
+
+      // Called by Vercel Analytics before each page view. It has already removed the query from
+      // event.url, and its Pages list has no query, so a listed ref is shown as a path instead.
+      window.webAnalyticsBeforeSend = (event) => {
+        // Our own checks, and people coming back from Stripe, are not new visits.
+        if (ref === 'test' || params.has('checkout')) return null;
+        if (!ref) return event;
+        const url = new URL(event.url);
+        url.pathname = `/apps/hardshell/from/${ref}`;
+        return { ...event, url: url.toString() };
+      };
+
+      if (ref) {
+        document.addEventListener('DOMContentLoaded', () => {
+          for (const link of document.querySelectorAll('a[href]')) {
+            if (link.href.startsWith(checkout)) link.href += `&ref=${ref}`;
+          }
+        });
+      }
+    </script>
   </Fragment>
 
   <a class="hs-skip" href="#content">Skip to main content</a>

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import LifeGame from '../components/LifeGame';
 
-const lastUpdated = '2026-12-26';
+const lastUpdated = '2026-12-31';
 ---
 
 <Layout title="Privacy Policy | Aoifuture">
@@ -103,6 +103,7 @@ const lastUpdated = '2026-12-26';
               <li>- ページ閲覧履歴、滞在時間、クリック等の行動データ（Google Analytics / Vercel Analytics経由）</li>
               <li>- Cookie識別子（_ga、_gid 等）</li>
               <li>- AOIFUTURE News（/news/）では、当方のサーバーのアクセスログと、Cookieを使わない閲覧計測（Umami）の記録（詳細は04）</li>
+              <li>- Hardshellの製品ページへのリンクに付いた、リンクを置いた場所を示す語（詳細は04）</li>
             </ul>
           </div>
           <div>
@@ -154,7 +155,13 @@ const lastUpdated = '2026-12-26';
           </div>
           <div>
             <h3 class="text-cyan-400/80 text-sm mb-2">Vercel Analytics</h3>
-            <p>ホスティングプロバイダーVercelが提供するパフォーマンス分析ツールです。ページ読み込み速度等の技術的な指標を収集します。</p>
+            <p>ホスティングプロバイダーVercelが提供するアクセス解析ツールです。Cookieは使わず、閲覧したページ、参照元、国・地域、ブラウザ・OS・端末の種類を集計します。</p>
+          </div>
+          <div id="hardshell-analytics">
+            <h3 class="text-cyan-400/80 text-sm mb-2">Hardshellの製品ページと申込画面の計測</h3>
+            <p>製品ページ（/apps/hardshell/）へのリンクには、置いた場所を示す決まった語（?ref=github など）を付けることがあります。この語を、ページ閲覧の集計（Vercel Analytics）、申込画面の日ごとの件数、お申し込みの契約の記録（Stripe）に残し、どの案内が役に立ったかを知るために使います。</p>
+            <p class="mt-1">Cookieやブラウザへの保存は使いません。申込画面の件数には、IPアドレスもUser-Agentの文字列も残しません。</p>
+            <p class="mt-1" lang="en">Links to the Hardshell product page may carry a fixed word that says where the link was placed (such as ?ref=github). We keep that word in our page view statistics (Vercel Analytics), in daily totals of checkout page requests, and, if you subscribe, on your subscription record in Stripe, to learn which links are useful. We use no cookies and store nothing in your browser for this. The daily totals contain no IP address or User-Agent string.</p>
           </div>
           <div id="news-analytics">
             <h3 class="text-cyan-400/80 text-sm mb-2">AOIFUTURE News の閲覧計測（Umami、当方のサーバーで運用）</h3>
@@ -222,7 +229,9 @@ const lastUpdated = '2026-12-26';
                 </thead>
                 <tbody class="text-cyan-400/70">
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Google Analytics</td><td class="pr-4">Google LLC</td><td>アクセス解析</td></tr>
-                  <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Vercel Analytics</td><td class="pr-4">Vercel Inc.</td><td>パフォーマンス分析</td></tr>
+                  <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Vercel Analytics</td><td class="pr-4">Vercel Inc.</td><td>アクセス解析</td></tr>
+                  <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Stripe</td><td class="pr-4">Stripe, Inc.</td><td>Hardshell Solo Guardianの決済と契約の管理</td></tr>
+                  <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Fly.io</td><td class="pr-4">Fly.io, Inc.</td><td>Hardshellの申込画面の配信と、日ごとの件数の保管</td></tr>
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Google Fonts</td><td class="pr-4">Google LLC</td><td>フォント配信</td></tr>
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Vercel</td><td class="pr-4">Vercel Inc.</td><td>ホスティング・API処理</td></tr>
                   <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Contabo（VPS）</td><td class="pr-4">Contabo GmbH</td><td>AOIFUTURE News の配信、アクセスログとUmamiの記録の保管（当方が運用するサーバー）</td></tr>
@@ -281,6 +290,7 @@ const lastUpdated = '2026-12-26';
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">AOIFUTURE News のサーバーアクセスログ（生ログ・集計用の明細）</td><td class="pr-4">30日</td><td>当方のサーバー（Contabo）</td></tr>
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">AOIFUTURE News の閲覧計測（Umamiの記録）</td><td class="pr-4">30日</td><td>当方のサーバー（Contabo）</td></tr>
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">上記の集計（日・ページ・種類ごとの件数など、個人を識別できない形）</td><td class="pr-4">定めなし</td><td>当方のサーバー（Contabo）</td></tr>
+                <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">Hardshellの申込画面の件数（日・プラン・リンクの場所ごとなど、個人を識別できない形）</td><td class="pr-4">定めなし</td><td>当方の申込サーバー（Fly.io）</td></tr>
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">お問い合わせ・初回相談（非アクティブ）</td><td class="pr-4">最終連絡から90日を目安に見直し・削除</td><td>Notion</td></tr>
                 <tr class="border-b border-cyan-400/10"><td class="py-2 pr-4">初回相談（契約へ移行）</td><td class="pr-4">必要事項を顧客記録へ移した後、契約開始から30〜90日以内に元の受付を削除</td><td>Notion</td></tr>
 
