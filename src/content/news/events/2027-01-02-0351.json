@@ -1,0 +1,22 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-acfde71f",
+      "item-02-7222d4f6",
+      "item-03-0f6a920b",
+      "item-04-f1ae40b8",
+      "item-05-646eee78",
+      "item-06-650159df"
+    ],
+    "edition_date": "2027-01-02",
+    "edition_id": "2027-01-02-0351",
+    "edition_url": "https://aoifuture.com/news/2027-01-02-0351/",
+    "event_id": "aoi-news-2027-01-02-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2027-01-02T03:54:20+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "Lean証明は平均66.9%短縮、JOR-Benchは1,319問を日本語化。Metaのデータセンター計画は拡大し、AI自動化の保守やAIへの依存を巡る投稿も紹介する。",
+    "title": "AI活用の成果と負担：証明書き直しから電力需要まで"
+  }
+]

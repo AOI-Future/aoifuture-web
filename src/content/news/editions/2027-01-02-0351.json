@@ -1,0 +1,229 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-f1ae40b8"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-05-646eee78",
+        "item-06-650159df"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-acfde71f",
+        "item-02-7222d4f6",
+        "item-03-0f6a920b"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2027-01-02T03:51:45+09:00",
+  "dek": "Lean証明は平均66.9%短縮、JOR-Benchは1,319問を日本語化。Metaのデータセンター計画は拡大し、AI自動化の保守やAIへの依存を巡る投稿も紹介する。",
+  "edition_date": "2027-01-02",
+  "edition_id": "2027-01-02-0351",
+  "generated_at": "2027-01-02T03:51:45+09:00",
+  "headline_ja": "Lean証明の短縮、日英OR問題集、報酬を重みから読む試み、データセンター電力、AI自動化の保守負担を取り上げる",
+  "items": [
+    {
+      "caveat": "arXiv のプレプリントで、数値は著者による報告。スコアは特定の競技セットでの結果で、他の問題群への一般化は本文から分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-acfde71f",
+      "language": "en",
+      "observed_at": "2027-01-02T03:51:45+09:00",
+      "published_at": "2026-11-24T01:06:35+00:00",
+      "role": "lead",
+      "selection_reason": "機械検証を組み込んだ作業で、何がどこまで測られているかを具体的な数字で示す資料として選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "Lean 4 の既存証明を、定理の主張とLeanの複数バージョンでの互換性を保ったまま、ソースの長さと検査コストを減らす形に書き直した。ファインチューニングなしでローカル提供した Qwen モデルを、オープンソースの Codex CLI 経由で使う。Lean Refactor Arena の60問では、モデル探索で証明が平均66.9%短くなり、検査に要する Lean heartbeats は79.3%減った。60件中57件が両指標で改善し、最終的な証明は必要な127件の検査をすべて通った。",
+      "source_kind": "paper",
+      "source_title": "[2611.31762] Verified Proof Refactoring with Codex and Qwen",
+      "source_url": "https://arxiv.org/abs/2611.31762",
+      "title": "Lean証明の書き直しで短縮と検査費削減",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2027-01-02T03:51:45+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "翻訳の等価性の確認にもLLM審査員を使っている。結果は評価した複数言語モデルと5つの元ベンチマークの範囲に限られる。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-7222d4f6",
+      "language": "en",
+      "observed_at": "2027-01-02T03:51:45+09:00",
+      "published_at": "2026-07-18T11:24:10+00:00",
+      "role": "brief",
+      "selection_reason": "平均的な精度だけでは見えない振る舞いの差を、日本語を含む設定で示した資料として選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "JOR-Bench は、大規模言語モデルがオペレーションズ・リサーチ問題を定式化して解く力を測る日英対訳のベンチマーク。IndustryOR など既存の英語ベンチマーク5つ、計1,319問を日本語に翻訳した。翻訳の等価性は、決定的な構造検査と3つのLLM審査員によるルーブリック監査で確認した。英語と日本語で集計精度は同程度だが、誤り分析では、言語に依存する実行上の誤りと答えの対象に関する誤りのモードが別々に見つかったという。EACL 2027 の Findings に採択されている。",
+      "source_kind": "paper",
+      "source_title": "[2607.16777] JOR-Bench: A Japanese-English Operations Research Benchmark Revealing Language-Conditioned Failure Modes in LLMs",
+      "source_url": "https://arxiv.org/abs/2607.16777",
+      "title": "日英OR問題集、精度同程度でも誤りの型が違う",
+      "topics": [
+        "domain-eval-robustness"
+      ],
+      "verification": {
+        "checked_at": "2027-01-02T03:51:45+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "単著の arXiv プレプリントで、結果は著者の自己報告。本文によると、Pure Muon では確認が成り立たず、場所の手がかりなしの120B探索は失敗し、LoRA では欠けたステップが見えない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-0f6a920b",
+      "language": "en",
+      "observed_at": "2027-01-02T03:51:45+09:00",
+      "published_at": "2026-12-28T18:56:44+00:00",
+      "role": "brief",
+      "selection_reason": "開発者の申告に頼らず、学習の実態を外部から確かめる方法を示す資料として選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "強化学習の途中で保存された重みのコピーから、モデルが実際に何を報酬として受けたかを読み取れるとする論文。12の罰則を主張する同じログで30Bモデルを4つ訓練し、罰則を全て、なし、半分のいずれかで実際に適用したところ、ログでは区別できないが、重みは48件の主張すべてを正しく判定した。封印された120B実行の試験では、場所を教えた場合、重みが200件の改ざんログのうち194件を見抜いた。著者は、重みはログと矛盾することはあっても、ログを証明はできないとする。",
+      "source_kind": "paper",
+      "source_title": "[2612.45376] RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+      "source_url": "https://arxiv.org/abs/2612.45376",
+      "title": "重みから強化学習の報酬の実態を読む試み",
+      "topics": [
+        "provenance-audit"
+      ],
+      "verification": {
+        "checked_at": "2027-01-02T03:51:45+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "取得できた本文は記事の途中までで、後半の内容は確認できていない。数字は記事が伝える計画段階のもの。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-f1ae40b8",
+      "language": "en",
+      "observed_at": "2027-01-02T03:51:45+09:00",
+      "published_at": "2026-12-31T12:00:00+00:00",
+      "role": "major",
+      "selection_reason": "計算資源の供給で電力が制約と費用の中心になりつつある様子を、具体的な事例で示す記事として選んだ。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "Meta のルイジアナ州の AI データセンターは、年初にはニューオーリンズ市の年間電力使用量の3倍を消費する見込みで、Entergy は新たなガス発電所3基を計画していた。その後、事業は500億ドル規模に拡大し、ピーク需要はニューオーリンズの4倍、Entergy の計画は10基になった。Wood Mackenzie の Chris Seiple は、テック企業はもはや電力の買い手にとどまらないと述べる。同氏は、Google による Intersect の買収を転機の一つとして挙げる。",
+      "source_kind": "original-reporting",
+      "source_title": "2026’s biggest power play | The Verge",
+      "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "title": "AIデータセンターの電力需要、計画が拡大",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2027-01-02T03:51:45+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "一人の投稿者の体験談で、コメントも1件のみ。広く当てはまるかは分からない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-646eee78",
+      "language": "en",
+      "observed_at": "2027-01-02T03:51:45+09:00",
+      "role": "major",
+      "selection_reason": "エージェントが組織の権限や承認の変更の影響を受ける現場の実感を伝える投稿として選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker News の投稿者は会社員の立場から、ワークフローや定期的なデータ取得を作るたびに、自分で保守するアプリを作っている感覚になると書く。組織が権限、MCPへのアクセス、トークン使用量を頻繁に変えるため、開発者のように自動化を更新し続ける必要がある。技術に明るくない従業員には大きな障壁になりうるとする。作ったエージェントの多くは数日で忘れられ、壊れるという。コメント1件は、保守がAI革命で見過ごされたコストだと述べる。",
+      "source_kind": "analysis",
+      "source_title": "Second Brain and Agent Maintenance Thoughts on AI Usage? | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=50581873",
+      "title": "AI自動化は作った本人が保守する負担になる",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2027-01-02T03:51:45+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "個人の自己申告で、AI利用と体調の因果関係は検証されていない。コメントは1件のみ。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-650159df",
+      "language": "en",
+      "observed_at": "2027-01-02T03:51:45+09:00",
+      "role": "brief",
+      "selection_reason": "AIに任せる作業が増えた後の学びや集中について、利用者自身の受け止めを伝える投稿として選んだ。",
+      "source_domain": "news.ycombinator.com",
+      "source_fact": "Hacker News の質問投稿で、投稿者は27歳で、周囲とともに思考をAIに任せすぎ、頭の切れが鈍ったと感じると書く。雑に書いた考えをAIに整えさせるため、基本的な文章も負担に感じるという。職場の期待で睡眠が崩れ、待ち時間や節約できた時間が短い動画などに消えるとも述べる。コメント1件は、週末に完全に休み、屋外のグループで体を動かすことを勧めている。",
+      "source_kind": "analysis",
+      "source_title": "Ask HN: Improving brain health and IQ in AI age | Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51129021",
+      "title": "AIへの思考の委ね過ぎに悩む投稿",
+      "topics": [
+        "ai-work-life"
+      ],
+      "verification": {
+        "checked_at": "2027-01-02T03:51:45+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2027-01-02T03:54:20+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "AI活用の成果と負担：証明書き直しから電力需要まで",
+  "topics": [
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "domain-eval-robustness",
+      "label_ja": "ドメイン評価と頑健性"
+    },
+    {
+      "id": "provenance-audit",
+      "label_ja": "生成物の来歴と監査"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "ai-work-life",
+      "label_ja": "AIと労働・生活の実感"
+    }
+  ]
+}
