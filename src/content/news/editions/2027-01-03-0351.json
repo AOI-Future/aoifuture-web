@@ -1,0 +1,316 @@
+{
+  "axes": [
+    {
+      "axis_id": "value-shift",
+      "core_question": "AIの価値は、モデル提供者・推論基盤・業務アプリ・利用組織のどこに集まるのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-04-ff2b33b4",
+        "item-05-9c272654",
+        "item-06-3afdf5a7"
+      ],
+      "label": "価値はどこに移るか",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "work-learning",
+      "core_question": "AIは仕事の手順や学び方のどこを置き換え、どこを補うのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-07-9e370122",
+        "item-08-6af0ef81",
+        "item-09-09491ce6"
+      ],
+      "label": "AIと仕事・学習",
+      "next_watch": [],
+      "unknowns": []
+    },
+    {
+      "axis_id": "eval-trust",
+      "core_question": "モデルの能力や安全性を測る評価は、実際の振る舞いをどこまで表しているのか",
+      "counter_signals": [],
+      "item_ids": [
+        "item-01-2dc34164",
+        "item-02-efd4bc21",
+        "item-03-d11b95cb"
+      ],
+      "label": "評価は信頼できるか",
+      "next_watch": [],
+      "unknowns": []
+    }
+  ],
+  "coverage_kind": "selection-snapshot",
+  "coverage_observed_at": "2027-01-03T03:51:47+09:00",
+  "dek": "評価の信頼性に関する論文3件、エージェントの安全性、米国の半導体輸出規制とデータセンター政策、暗黙知とLLMの研究を取り上げる。",
+  "edition_date": "2027-01-03",
+  "edition_id": "2027-01-03-0351",
+  "generated_at": "2027-01-03T03:51:47+09:00",
+  "headline_ja": "ベンチマーク漏洩・臨床LLMの失敗・輸出規制法案・データセンター課税発言など、一次資料9件",
+  "items": [
+    {
+      "caveat": "プレプリントで査読前。漏洩の判定は著者らの少数例継続の手法に依存し、調査対象は4つの公開ベースモデルに限られる。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-01-2dc34164",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-11-16T16:10:16+00:00",
+      "role": "lead",
+      "selection_reason": "公開ベースモデルで具体的な漏洩率と補正後スコアが示され、「標準的な評価で能力を測れているか」という問いに直接関わるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、ベンチマークの試験例そのものが訓練データに入り、スコアが能力でなく記憶を反映する場合を benchleaking と呼ぶ。少数例の継続生成を用いた20ベンチマーク・4つの公開ベースモデルの調査では、ERNIE-5.5-Flash-Base で HumanEval の96%、OpenBookQA の85%が漏洩し、DeepSeek-V4-Flash-Base では9%と「なし」だった。漏洩例を不正解にして再計算する Anti-Hack スコアでは、平均の低下が DeepSeek-V4-Flash-Base で1.5点、ERNIE-5.5-Flash-Base で16.6点。著者らは汚染除去報告と汚染補正スコアの標準化を求めている。",
+      "source_kind": "paper",
+      "source_title": "[2611.21315] Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models",
+      "source_url": "https://arxiv.org/abs/2611.21315",
+      "title": "公開ベースモデルでベンチマーク漏洩を確認",
+      "topics": [
+        "eval-contamination"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者自身による評価で、人間評価の評価者数や基準は抄録からは分からない。プレプリントで、改訂版（v2）を読んでいる。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-02-efd4bc21",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-09-28T11:45:27+00:00",
+      "role": "brief",
+      "selection_reason": "機械検証で研究水準の数学を形式化し、元資料の誤りまで見つけたという具体的な成果が示され、AIの証明と検証という論点に合うため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "ProofLoom は、公開済みのアルゴリズム・目標定理・元の証明から、Lean のモデルと支える理論を自動で構築するLLMエージェントのシステムである。15の教科書・論文の課題で人間評価の平均は6.3/7と6.4/7で、6つのベースラインのうち最良は4.9/7と5.0/7だった。33の開発で490,693行の Lean コードを sorry なしで生成した。形式化の過程で、22の開発にわたり公刊資料の28件の誤った式・証明の欠落・解析との不一致が見つかり、それぞれ検証済みの証拠が付くという。",
+      "source_kind": "paper",
+      "source_title": "[2609.34960] ProofLoom: Proof-Obligation-Driven Theory Construction for Autoformalizing Research-Level Stochastic Optimization",
+      "source_url": "https://arxiv.org/abs/2609.34960",
+      "title": "LLMエージェントがLeanで確率的最適化を自動形式化",
+      "topics": [
+        "proof-verification"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "事前登録した分析は弱い結果で、主要な知見は事後に設定した探索的分析に基づく。オラクル条件の結果は検索を使う実運用を表さない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-03-d11b95cb",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-11-14T11:26:01+00:00",
+      "role": "brief",
+      "selection_reason": "領域別の評価で、生の指標が能力を表さない可能性と、分析の設計上の限界を著者自身が示しており、評価の信頼性を考える材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、分子腫瘍ボードでの利用が提案される言語モデルについて、遺伝子の耐性の証拠があるのにがん治療を推奨する問題を調べた。5つのがん知識ベースの1,464の耐性症例で10モデルを評価し、58,910件の判定を集めた。耐性のある治療を支持した割合は21.8〜81.4%だった。ただし、あるオープンウェイトモデルは耐性症例の81.4%と感受性の対照症例の82.3%を支持しており、生の割合は同意しやすさの傾向も反映しうるという。マッチさせた群内での比較は、事前登録した分析の後に設定した探索的分析である。",
+      "source_kind": "paper",
+      "source_title": "[2611.19339] From Mutation to Medication: Characterizing Failures of Clinical LLMs to Respect Genomic Resistance",
+      "source_url": "https://arxiv.org/abs/2611.19339",
+      "title": "臨床向けLLM10モデルを遺伝子耐性の症例で評価",
+      "topics": [
+        "domain-eval-robustness"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "有料記事の一部のみを読んでおり、後半は欠けている。規制への評価は筆者らの意見で、署名の有無など本文に書かれていない点は確認していない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-04-ff2b33b4",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "role": "major",
+      "selection_reason": "計算資源の供給に直結する輸出規制の制度化について、日付と票数を含む経過がまとまっており、供給制約の政策面を追う材料になるため選んだ。",
+      "source_domain": "newsletter.semianalysis.com",
+      "source_fact": "筆者らは、12月20日に上院が MATCH、BLADE、Super RASA、AI OVERWATCH、Chip Security、ECRA罰則の4倍化を含む単独法案 S. 6088 を全会一致で可決し、12月21日に下院が331-0で可決して大統領の署名に送ったと記す。Super RASA は遠隔アクセス規制を法律に入れ、BIS に最終規則の発出まで60日を与える。12月18日にBISは12か国の47団体を追加した。筆者らは議会が行き過ぎる恐れがあると論じ、BISには新たな権限を執行する予算と技術人員が足りないとも懸念している。本文は有料記事の一部のみ。",
+      "source_kind": "analysis",
+      "source_title": "Congress Is Sleepwalking Into War With China",
+      "source_url": "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war",
+      "title": "米議会が輸出規制法案を可決、筆者は過剰と指摘",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "ワークショップ採択のプレプリントで、評価は著者設計のシミュレーション環境に基づく。対象は8モデルで、実際の取引での結果ではない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-05-9c272654",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-09-07T05:52:22+00:00",
+      "role": "brief",
+      "selection_reason": "エージェントが経済的判断を担う場面の安全性を数値で示しており、エージェント経済圏で信頼がどう築かれるかを考える材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、実行可能な経済環境でLLMエージェントの安全性を調べる EconSafeBench を提案した。5つの経済シナリオと4種類の安全違反にわたる828件からなり、利用者の明示的な依頼、他の主体からの圧力、エージェント自身の成果目標という3つの圧力を対にして評価する。8つのLLMすべてで静的ベンチマークに安全違反が見られ、全体の違反率は8.5%から40.6%だった。明示的に危険な依頼がなくても違反は起こり、当初は従っていたエージェントも成果圧力が時間とともに高まると違反し始めることがあるという。",
+      "source_kind": "paper",
+      "source_title": "[2611.18612] When Helpful Agents Cause Financial Harm: Evaluating LLM Agent Safety in Executable Economic Worlds",
+      "source_url": "https://arxiv.org/abs/2611.18612",
+      "title": "経済環境でのLLMエージェントの安全性ベンチマーク",
+      "topics": [
+        "agent-commerce-trust"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "大統領の口頭の発言を伝える報道で、制度の詳細や法案はない。実現性の見方は記者の分析である。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-06-3afdf5a7",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-11-20T18:50:00+00:00",
+      "role": "brief",
+      "selection_reason": "データセンターの立地に課税で影響を与える構想が示され、計算資源の供給と経済性を左右しうる政策発言として選んだ。",
+      "source_domain": "www.theverge.com",
+      "source_fact": "The Verge の報道によると、トランプ大統領は、習近平国家主席およびプーチン大統領との会談後の金曜日の記者会見で、米国外にデータセンターを建てる企業に「tremendous tax」を課すと述べた。同氏は自国企業の海外でのデータセンター建設を認めないとし、チップなどで同様のことを許したのは破壊的だったと語った。計画の詳細はほとんど示されず、同氏は側近にもまだ伝えていなかったと話した。記事は、数か月以内に就任する民主党多数の新議会のもとで実現は難しいかもしれず、州や市がデータセンターの新規申請に制限を設けていると伝える。",
+      "source_kind": "original-reporting",
+      "source_title": "Trump threatens ‘tremendous tax’ for moving AI data centers outside the US | The Verge",
+      "source_url": "https://www.theverge.com/policy/1038892/trump-foreign-data-centers-tax",
+      "title": "トランプ氏、海外のデータセンター建設に課税と発言",
+      "topics": [
+        "compute-supply-economics"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "概念実証の提案で、効果は測定されていない。著者は企業（Rakuten Group）の所属で、プレプリントである。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-07-9e370122",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-11-16T12:19:14+00:00",
+      "role": "major",
+      "selection_reason": "AIが組織内の暗黙知の共有を仲介する設計を、部門の境界という業務上の枠を含めて扱っており、仕事と学習の問いに合うため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者は、AIエージェントが利用者に代わって暗黙知を非同期に交換できる連合型プロトコル Hivemind を提案した。個々のAIの記憶システムが作業中の判断や文脈を蓄え、Hivemind がそれをチームや部門の境界を越えて流す場を作るという。集中型と分散型の設計を比較し、Nonaka と Takeuchi の SECI モデルに基づく連合型の構成を示し、Design Science Research の方法で概念実証を行った。連合型の暗黙知共有の企業への効果の測定は、今後の課題として残されている。",
+      "source_kind": "paper",
+      "source_title": "[2611.20988] Hivemind: A Federated Protocol for AI-Mediated Tacit Knowledge Sharing in Organisations",
+      "source_url": "https://arxiv.org/abs/2611.20988",
+      "title": "AIエージェントが暗黙知を共有する連合型プロトコル",
+      "topics": [
+        "tacit-knowledge"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "理論的な論考で、実証結果は抄録に示されていない。8つの予測は検証前で、版を重ねたプレプリント（v6）である。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-08-6af0ef81",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-10-12T03:12:47+00:00",
+      "role": "brief",
+      "selection_reason": "暗黙知と形式知の関係を記憶の仕組みとして定式化し、LLMと人間の役割分担まで提案しており、暗黙知の継承という論点の理論面を示すため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、暗黙知は別種の内容ではなく、単一の記憶基盤の動作様式として捉える方がよいと論じる。GF(2) 上の XOR とシフトによる超次元記憶 VaCoAl を用い、衝突をすべて修復すれば軌跡は正確に監査できるが経路に優劣はつかず、衝突を許容すれば経路を積算した信頼度 CR_2 が現れる、とする。AI生成の成果を根づかせるための分業として、LLMが生成し、VaCoAl/PyVaCoAl が監査可能な軌跡・信頼度・撤回の記録を保ち、人間の共同体が価値を判断する案を示す。最後に検証可能な8つの予測を挙げる。",
+      "source_kind": "paper",
+      "source_title": "[2610.16102] Where Polanyi Meets Galois: Tacit Knowing as an Algebro-Deterministic Operation, Toward Re-rooting AI-Generated Science",
+      "source_url": "https://arxiv.org/abs/2610.16102",
+      "title": "暗黙知を単一の記憶基盤の動作様式として捉える論考",
+      "topics": [
+        "tacit-knowledge"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    },
+    {
+      "caveat": "著者らの自己報告のプレプリント。改善は1つの基盤モデルと1つの評価環境（EDO）での結果で、他の環境への一般化は示されていない。",
+      "change": {
+        "kind": "new"
+      },
+      "context_ids": [],
+      "id": "item-09-09491ce6",
+      "language": "en",
+      "observed_at": "2027-01-03T03:51:47+09:00",
+      "published_at": "2026-11-15T21:32:08+00:00",
+      "role": "brief",
+      "selection_reason": "組織の文書に合わせてモデルを更新する手法で、基盤モデルを変えずに知識を足す点が、業務への組み込み方を考える材料になるため選んだ。",
+      "source_domain": "arxiv.org",
+      "source_fact": "著者らは、組織の非公開データに言語モデルを特化させる継続学習で、新しい更新が以前の知識を上書きする破滅的忘却が問題になると述べる。提案手法 microfitting は、文書ごとに小さなアダプタを学習してキャッシュする。各アダプタは、基盤モデルの弱点を狙った合成質問でオフラインで一度だけ学習され、その文書が問われるたびに再利用される。DeepSeek V4 Flash で、実企業文書に対するオープンブック質問応答環境 EDO において、基盤モデルに対し38.2%の相対的な改善を得た。",
+      "source_kind": "paper",
+      "source_title": "[2611.20258] Microfitting: Continual Learning via Cached Test-Time Training",
+      "source_url": "https://arxiv.org/abs/2611.20258",
+      "title": "文書ごとの小型アダプタで継続学習する手法",
+      "topics": [
+        "tacit-knowledge"
+      ],
+      "verification": {
+        "checked_at": "2027-01-03T03:51:47+09:00",
+        "status": "verified"
+      }
+    }
+  ],
+  "publication_status": "public",
+  "published_at": "2027-01-03T03:54:27+09:00",
+  "schema_version": "aoi.news.edition.v2",
+  "title": "評価の汚染と計算資源政策の動き",
+  "topics": [
+    {
+      "id": "eval-contamination",
+      "label_ja": "評価の汚染"
+    },
+    {
+      "id": "proof-verification",
+      "label_ja": "AIの証明と検証"
+    },
+    {
+      "id": "domain-eval-robustness",
+      "label_ja": "ドメイン評価と頑健性"
+    },
+    {
+      "id": "compute-supply-economics",
+      "label_ja": "計算資源の供給と経済性"
+    },
+    {
+      "id": "agent-commerce-trust",
+      "label_ja": "AIエージェントの経済圏と信頼"
+    },
+    {
+      "id": "tacit-knowledge",
+      "label_ja": "暗黙知の継承とLLM"
+    }
+  ]
+}

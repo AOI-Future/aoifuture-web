@@ -1,0 +1,25 @@
+[
+  {
+    "changed_signal_ids": [
+      "item-01-2dc34164",
+      "item-02-efd4bc21",
+      "item-03-d11b95cb",
+      "item-04-ff2b33b4",
+      "item-05-9c272654",
+      "item-06-3afdf5a7",
+      "item-07-9e370122",
+      "item-08-6af0ef81",
+      "item-09-09491ce6"
+    ],
+    "edition_date": "2027-01-03",
+    "edition_id": "2027-01-03-0351",
+    "edition_url": "https://aoifuture.com/news/2027-01-03-0351/",
+    "event_id": "aoi-news-2027-01-03-0351-r001",
+    "event_kind": "edition-published",
+    "published_at": "2027-01-03T03:54:27+09:00",
+    "revision": 1,
+    "schema_version": "aoi.news.edition-event.v1",
+    "summary": "評価の信頼性に関する論文3件、エージェントの安全性、米国の半導体輸出規制とデータセンター政策、暗黙知とLLMの研究を取り上げる。",
+    "title": "評価の汚染と計算資源政策の動き"
+  }
+]
